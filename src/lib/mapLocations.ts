@@ -602,6 +602,11 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Orca Brau: fixed UUIDs match sql/orca-brau-proposal.sql. Sources establish
+  // Nuremberg for the opening and expanded brewery; remote viewers are not
+  // assigned locations. Reuse the city reference; absent events add no markers.
+  { eventId: "549577ed-9c03-41af-992a-7009d09c33d2", placeId: "nuremberg", locationRole: "City where Orca Brau opened in 2017; city reference rather than an exact brewery site" },
+  { eventId: "482e79a6-6d51-4801-9737-c059549e55ac", placeId: "nuremberg", locationRole: "City of the expanded brewery celebrated online; not the locations of remote participants" },
   // Eisbock history: fixed UUIDs match the entry draft and SQL proposal.
   // Glauber's title page locates publication in Amsterdam; no laboratory site
   // is inferred. Absent proposed events produce no markers.
