@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // 120 Minute IPA: sql/quad-ipa-120-minute-research.json. The historical
+  // sources establish Delaware; the original brewing/launch site is unresolved.
+  // OSM Nominatim state relation 162110, retrieved 2026-12-01, is a regional
+  // reference, not a brewery position or a claim about a specific launch city.
+  delaware: { name: "Delaware, United States", latitude: 38.6920451, longitude: -75.4013315, precision: "region", locationRole: "State of Dogfish Head’s 2003 introduction of 120 Minute IPA; regional reference" },
   // Eisbock history proposal: sql/eisbock-history-draft.json and research.json.
   // The Niagara Falls Public Library's historical brewery image and the 2011
   // dapd interview establish the brewing cities. OSM Nominatim administrative
@@ -602,6 +607,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed UUID matches sql/quad-ipa-120-minute-proposal.sql. No marker is
+  // produced while this proposed event is absent from the supplied timeline.
+  { eventId: "73679e34-a82d-4e3d-af23-fcfab762c836", placeId: "delaware" },
   // Orca Brau: fixed UUIDs match sql/orca-brau-proposal.sql. Sources establish
   // Nuremberg for the opening and expanded brewery; remote viewers are not
   // assigned locations. Reuse the city reference; absent events add no markers.
