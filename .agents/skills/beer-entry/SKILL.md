@@ -152,9 +152,10 @@ Do not bundle unrelated corrections or related-entry opportunities into the tran
 
 ### Local SQL proposal file
 
-Whenever SQL is produced, also save the complete proposal in the repository at `sql/<descriptive-name>-proposal.sql`.
+Whenever SQL is produced, also save the complete proposal in the repository at `sql/<topic>/<descriptive-name>-proposal.sql`.
 
-- Use a concise, lowercase, hyphenated name that identifies the entry or update.
+- Keep each topic's proposal, preflight, verification, research, and execution records together in `sql/<topic>/`.
+- Use concise, lowercase, hyphenated topic and file names that identify the entry or update.
 - Put `-- UNEXECUTED SQL PROPOSAL — HUMAN REVIEW AND EXPLICIT EXECUTION APPROVAL REQUIRED` at the top of the file.
 - Include the transaction and read-only verification queries in the saved file, not only in the response.
 - Execute the saved SQL only after the user explicitly approves that exact proposal through the conversational backend approval gate.

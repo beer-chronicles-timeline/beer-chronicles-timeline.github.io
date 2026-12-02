@@ -58,7 +58,7 @@ Check a post package after Codex has created it:
 
 ```bash
 python3 .agents/skills/trier-festival-instagram/scripts/check_package.py \
-  --output social/trier-2026/blech-brut/v001
+  --output social/trier-bier-festival-2026/blech-brut/v001
 ```
 
 Use `--ready` only when publication-day facts, ticket checks, visual review and user approvals are complete. The checker is not a substitute for those reviews.

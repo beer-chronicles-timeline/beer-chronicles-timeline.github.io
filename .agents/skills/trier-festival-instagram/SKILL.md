@@ -137,7 +137,7 @@ Reserve **one modest blank sticker area** under the Story hook, not a large empt
 
 ## 6. Save files and verify them
 
-Use the repository's established social-output directory. Otherwise use `social/trier-2026/<subject-slug>/v001/`, incrementing versions rather than overwriting approved work. Keep private input notes out of public website assets and never commit them without review.
+Use the repository's established social-output directory. Otherwise use `social/trier-bier-festival-2026/<subject-slug>/v001/`, incrementing versions rather than overwriting approved work. Keep private input notes out of public website assets and never commit them without review.
 
 Required package:
 

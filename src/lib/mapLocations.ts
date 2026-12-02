@@ -48,30 +48,30 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
-  // 120 Minute IPA: sql/quad-ipa-120-minute-research.json. The historical
+  // 120 Minute IPA: audits/editorial-research/quad-ipa-120-minute/quad-ipa-120-minute-research.json. The historical
   // sources establish Delaware; the original brewing/launch site is unresolved.
   // OSM Nominatim state relation 162110, retrieved 2026-12-01, is a regional
   // reference, not a brewery position or a claim about a specific launch city.
   delaware: { name: "Delaware, United States", latitude: 38.6920451, longitude: -75.4013315, precision: "region", locationRole: "State of Dogfish Head’s 2003 introduction of 120 Minute IPA; regional reference" },
-  // Eisbock history proposal: sql/eisbock-history-draft.json and research.json.
+  // Eisbock history proposal: audits/editorial-research/eisbock-history/eisbock-history-draft.json and research.json.
   // The Niagara Falls Public Library's historical brewery image and the 2011
   // dapd interview establish the brewing cities. OSM Nominatim administrative
   // relations 2388057 and 1015096, retrieved 2026-11-27, provide city references,
   // not exact historical brewery positions or the nearby Niagara waterfalls.
   niagara_falls_ontario: { name: "Niagara Falls, Ontario, Canada", latitude: 43.1065603, longitude: -79.0639039, precision: "city", locationRole: "City of the documented Niagara Falls Brewing Company milestone" },
   gunzenhausen: { name: "Gunzenhausen, Germany", latitude: 49.1161362, longitude: 10.7406852, precision: "city", locationRole: "Municipality containing Schorschbräu's Oberasbach brewing location" },
-  // Bögli Bräu proposal: sql/bogli-brau-research.json. The brewery directories
+  // Bögli Bräu proposal: audits/editorial-research/bogli-brau/bogli-brau-research.json. The brewery directories
   // locate the founding-year record in Neukirch (Egnach), Thurgau. OSM
   // Nominatim village node 260276855, retrieved 2026-11-24, provides a locality
   // reference, not an exact historical home or brewery-building position.
   neukirch_egnach: { name: "Neukirch (Egnach), Thurgau, Switzerland", latitude: 47.5286538, longitude: 9.3699757, precision: "city", locationRole: "Documented village of Bögli Bräu; locality reference" },
-  // Australian Sparkling Ale entries: sql/australian-sparkling-ale-research.json.
+  // Australian Sparkling Ale entries: audits/editorial-research/australian-sparkling-ale/australian-sparkling-ale-research.json.
   // Historical sources locate the milestones in Norwood and Regency Park,
   // both within Adelaide. OSM Nominatim city relation 11381689, retrieved
   // 2026-11-17, represents metropolitan Adelaide, not Adelaide City Council
   // or an exact historical home, brewery building, or modern headquarters.
   adelaide: { name: "Adelaide, South Australia, Australia", latitude: -34.9281805, longitude: 138.5999312, precision: "city", locationRole: "City of the documented Coopers brewing milestone" },
-  // Belgian Beer World entries: sql/belgian-beer-world-entry-proposals.json.
+  // Belgian Beer World entries: audits/editorial-research/belgian-beer-world/belgian-beer-world-entry-proposals.json.
   // OSM Nominatim administrative references retrieved 2026-11-16:
   // Tournai 2162970, Poperinge 1561101, Aachen 62564, Magdeburg 62481.
   // The municipal building survey locates the Brewers' House at Grand-Place 10.
@@ -80,19 +80,19 @@ const MAP_PLACES = {
   aachen: { name: "Aachen, Germany", latitude: 50.7763510, longitude: 6.0838620, precision: "city", locationRole: "City of the reform council" },
   magdeburg: { name: "Magdeburg, Germany", latitude: 52.1314783, longitude: 11.6400789, precision: "city", locationRole: "City whose brewers' yeast-supply rights were recorded" },
   brussels_brewers_house: { name: "Brewers' House, Grand-Place 10, Brussels, Belgium", latitude: 50.84627, longitude: 4.35255, precision: "exact", locationRole: "Site of the reconstructed brewers' guildhall" },
-  // Sahti recognition: sql/sahti-international-recognition-research.json.
+  // Sahti recognition: audits/editorial-research/sahti-international-recognition/sahti-international-recognition-research.json.
   // Kraft Roku's 2023 schedule and results place the final gala in Kraków.
   // OSM Nominatim administrative relation 2768921, retrieved 2026-11-11.
   // Municipal area reference, not an exact gala venue or brewery location.
   krakow: { name: "Kraków, Poland", latitude: 50.0469432, longitude: 19.9971534, precision: "city", locationRole: "City hosting the Kraft Roku 2023 final gala" },
-  // Historical notes proposal: sql/historical-notes-coverage-research.json.
+  // Historical notes proposal: audits/editorial-research/historical-notes-coverage/historical-notes-coverage-research.json.
   // The medieval ordinances locate the Nuremberg milestone; CAMRA locates
   // Penrhos Court in Lyonshall. OSM Nominatim locality references retrieved
   // 2026-11-10: relations 62780 and 6192934. These locate the city/parish,
   // not an exact medieval cellar or historical brewery building.
   nuremberg: { name: "Nuremberg (Nürnberg), Germany", latitude: 49.4538720, longitude: 11.0772980, precision: "city", locationRole: "City whose medieval brewing ordinances distinguished cold beer from warm beer" },
   lyonshall: { name: "Lyonshall, Herefordshire, England", latitude: 52.1999644, longitude: -2.9796914, precision: "city", locationRole: "Parish containing Penrhos Court, where the porter was brewed; locality reference" },
-  // British Brown Ale proposal: sql/british-brown-ale-research.json.
+  // British Brown Ale proposal: audits/editorial-research/british-brown-ale/british-brown-ale-research.json.
   // Historical sources establish the settlements and distinct location roles.
   // OSM Nominatim locality references retrieved 2026-11-10: relation 142282;
   // nodes 20959520, 20913294, 33079336, 29343409; relation 4826426.
@@ -104,7 +104,7 @@ const MAP_PLACES = {
   stockport: { name: "Stockport, England", latitude: 53.407901, longitude: -2.160243, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
   houghton_le_spring: { name: "Houghton-le-Spring, England", latitude: 54.8406536, longitude: -1.4699279, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
   tadcaster: { name: "Tadcaster, England", latitude: 53.8852975, longitude: -1.2595975, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
-  // Three-style history proposal: sql/munich-dunkel-irish-red-sahti-research.json.
+  // Three-style history proposal: audits/editorial-research/munich-dunkel-irish-red-sahti/munich-dunkel-irish-red-sahti-research.json.
   // The entry sources establish brewery towns, test markets, and Turku's
   // dissertation examination. OpenStreetMap Nominatim locality references,
   // retrieved 2026-11-10: relations 539953, 5361973, 129814, 113141,
@@ -119,13 +119,13 @@ const MAP_PLACES = {
   monterey: { name: "Monterey, California, United States", latitude: 36.6002560, longitude: -121.8946388, precision: "city", locationRole: "Documented May 1981 test market for George Killian's Irish Red" },
   carlow: { name: "Carlow, Ireland", latitude: 52.8408344, longitude: -6.9261131, precision: "city", locationRole: "Town of Carlow Brewing Company's original Goods Store brewery" },
   turku: { name: "Turku (Åbo), Finland", latitude: 60.4515932, longitude: 22.2669991, precision: "city", locationRole: "University city of the 1780 brewing dissertation" },
-  // Cosmic Day: sql/les-intenables-cosmic-day-entry.json. Quaff's 2022 review
+  // Cosmic Day: audits/editorial-research/les-intenables-cosmic-day/les-intenables-cosmic-day-entry.json. Quaff's 2022 review
   // and the brewery history establish Rosheim as the organizing brewery's base.
   // French government municipality centre, retrieved 2026-11-10:
   // https://geo.api.gouv.fr/communes/67411?fields=nom,centre
   // Municipality reference only; partner bars hosted the multi-venue release.
   rosheim: { name: "Rosheim, France", latitude: 48.4873, longitude: 7.4167, precision: "city", locationRole: "Municipality of the brewery organizing the multi-venue Cosmic Day release" },
-  // Style additions: sql/style-gap-extension-review.txt and implementation.json.
+  // Style additions: audits/editorial-research/style-gap-extension/style-gap-extension-review.txt and implementation.json.
   paso_robles: { name: "Paso Robles, California, United States", latitude: 35.6262618, longitude: -120.6901319, precision: "city", locationRole: "Settlement of the documented beer-history milestone" },
   berkel_enschot: { name: "Berkel-Enschot, Netherlands", latitude: 51.5854521, longitude: 5.1422542, precision: "city", locationRole: "Settlement of the documented beer-history milestone" },
   forchheim: { name: "Forchheim, Germany", latitude: 49.7122951, longitude: 11.0664285, precision: "city", locationRole: "Settlement of the documented beer-history milestone" },
@@ -133,8 +133,8 @@ const MAP_PLACES = {
   arnhem: { name: "Arnhem, Netherlands", latitude: 51.984257, longitude: 5.9108573, precision: "city", locationRole: "Settlement of the documented beer-history milestone" },
   bend: { name: "Bend, Oregon, United States", latitude: 44.0581728, longitude: -121.3153096, precision: "city", locationRole: "Settlement of the documented beer-history milestone" },
   santa_rosa: { name: "Santa Rosa, California, United States", latitude: 38.4404925, longitude: -122.7141049, precision: "city", locationRole: "Settlement of the documented beer-history milestone" },
-  // Christmas-calendar breweries: sql/xmas-breweries-entries.json and
-  // sql/xmas-breweries-implementation.json. Producer histories and owner
+  // Christmas-calendar breweries: audits/editorial-research/xmas-breweries/xmas-breweries-entries.json and
+  // audits/editorial-research/xmas-breweries/xmas-breweries-implementation.json. Producer histories and owner
   // interviews establish the named settlements. OpenStreetMap Nominatim
   // municipal/village reference points retrieved 2026-11-04; lookup URLs
   // and OSM IDs are recorded in the implementation file. These are area
@@ -151,7 +151,7 @@ const MAP_PLACES = {
   botany_sydney: { name: "Botany, Sydney, Australia", latitude: -33.947829, longitude: 151.1990644, precision: "city", locationRole: "Settlement or municipality of the documented brewing milestone" },
   morris_plains: { name: "Morris Plains, New Jersey, USA", latitude: 40.8221007, longitude: -74.4811234, precision: "city", locationRole: "Settlement or municipality of the documented brewing milestone" },
   uberlandia: { name: "Uberlândia, Minas Gerais, Brazil", latitude: -18.9188041, longitude: -48.2767837, precision: "city", locationRole: "Settlement or municipality of the documented brewing milestone" },
-  // Oud Bruin: sql/oud-bruin-history-research.json. The brewery histories
+  // Oud Bruin: audits/editorial-research/oud-bruin-history/oud-bruin-history-research.json. The brewery histories
   // establish Bellegem and Oudenaarde; Van de Woestijne's 1906 article names
   // Oudenaarde's breweries and their drinking community in Ghent. OpenStreetMap
   // Nominatim reference points, retrieved 2026-11-04: Bellegem village node
@@ -161,7 +161,7 @@ const MAP_PLACES = {
   bellegem: { name: "Bellegem, Belgium", latitude: 50.7777862, longitude: 3.2799523, precision: "city", locationRole: "Village where Ouden Tripel was first brewed" },
   oudenaarde: { name: "Oudenaarde, Belgium", latitude: 50.8433705, longitude: 3.6041443, precision: "city", locationRole: "City of the Oudenaarde brown-beer tradition" },
   ghent: { name: "Ghent, Belgium", latitude: 51.0538286, longitude: 3.7250121, precision: "city", locationRole: "City of the drinking community described in the article" },
-  // Scotch Ale / Wee Heavy: sql/scotch-ale-history-research.json. Donnachie's
+  // Scotch Ale / Wee Heavy: audits/editorial-research/scotch-ale-history/scotch-ale-history-research.json. Donnachie's
   // account establishes Edinburgh and London for Younger's trade; the original
   // Lancet report identifies Fowler's Prestonpans beer at London's exhibition.
   // Traquair's history and HES GDL00378 identify Traquair House near Innerleithen.
@@ -171,13 +171,13 @@ const MAP_PLACES = {
   edinburgh: { name: "Edinburgh, Scotland", latitude: 55.95333, longitude: -3.18917, precision: "city", locationRole: "Brewing city of William Younger’s ale shipped to London" },
   prestonpans: { name: "Prestonpans, Scotland", latitude: 55.9597, longitude: -2.961, precision: "city", locationRole: "Town where Fowler brewed the Twelve Guinea Ale examined in the report" },
   traquair: { name: "Traquair, Scottish Borders, Scotland", latitude: 55.600, longitude: -3.067, precision: "city", locationRole: "Locality reference for Traquair House, where the historic brewhouse resumed production" },
-  // Luppolo di Mare registration: sql/luppolo-di-mare-research.json. The
+  // Luppolo di Mare registration: audits/editorial-research/luppolo-di-mare/luppolo-di-mare-research.json. The
   // company listing and official legal details establish Rosignano Marittimo.
   // Municipality reference coordinates, inspected 2026-11-02:
   // https://en.wikipedia.org/wiki/Rosignano_Marittimo. City scope only;
   // this does not identify exact 2017 premises or a brewing installation.
   rosignano_marittimo: { name: "Rosignano Marittimo, Italy", latitude: 43.4, longitude: 10.467, precision: "city", locationRole: "Municipality where Luppolo di Mare was registered as an agricultural business" },
-  // Saison history: sql/saison-history-research.json. The brewery histories
+  // Saison history: audits/editorial-research/saison-history/saison-history-research.json. The brewery histories
   // and founder interviews establish Blaugies (Dour), Soy (Érezée), and Kansas
   // City, Missouri for these milestones. OpenStreetMap Nominatim administrative
   // reference points, retrieved 2026-10-31: relations 20016623, 13071650, 141008.
@@ -185,7 +185,7 @@ const MAP_PLACES = {
   blaugies: { name: "Blaugies (Dour), Belgium", latitude: 50.3662081, longitude: 3.8249096, precision: "city", locationRole: "Village where the Carlier-Pourtois family began brewing at Brasserie de Blaugies" },
   soy_belgium: { name: "Soy (Érezée), Belgium", latitude: 50.2855770, longitude: 5.5100929, precision: "city", locationRole: "Village where Dany Prignon and his father founded Brasserie Fantôme" },
   kansas_city_missouri: { name: "Kansas City, Missouri, USA", latitude: 39.1001050, longitude: -94.5781416, precision: "city", locationRole: "City of Boulevard Brewing Company’s Tank 7 release" },
-  // Bière de Garde history: sql/biere-de-garde-history-research.json.
+  // Bière de Garde history: audits/editorial-research/biere-de-garde-history/biere-de-garde-history-research.json.
   // Evans's account locates the documented aged-beer tradition at Lille;
   // the Duyck and Ricour histories establish Jenlain and Saint-Sylvestre-Cappel.
   // French government commune centres, retrieved 2026-10-31:
@@ -196,7 +196,7 @@ const MAP_PLACES = {
   lille: { name: "Lille, France", latitude: 50.6311, longitude: 3.0468, precision: "city", locationRole: "City whose aged bière de garde tradition and changing consumption Evans documented" },
   jenlain: { name: "Jenlain, France", latitude: 50.3068, longitude: 3.6312, precision: "city", locationRole: "Village where Félix Duyck established his farm-brewery" },
   saint_sylvestre_cappel: { name: "Saint-Sylvestre-Cappel, France", latitude: 50.7768, longitude: 2.55, precision: "city", locationRole: "Village of the Ricour brewery where 3 Monts Blonde was introduced" },
-  // Halloween history proposal: sql/halloween-beer-history-proposal.sql.
+  // Halloween history entries.
   // Naso's original February 1771 manuscript identifies Buckingham County;
   // Buffalo Bill's producer history and Smithsonian locate Owens in Hayward;
   // the 2006 trade report and later interviews identify the Wychwood brewery
@@ -207,26 +207,26 @@ const MAP_PLACES = {
   buckingham_county_virginia: { name: "Buckingham County, Virginia, USA", latitude: 37.57, longitude: -78.53, precision: "region", locationRole: "County identified on Naso’s February 1771 pumpkin-ale manuscript" },
   hayward: { name: "Hayward, California, USA", latitude: 37.66882, longitude: -122.080796, precision: "city", locationRole: "City where Bill Owens developed Buffalo Bill’s pumpkin ale" },
   witney: { name: "Witney, England", latitude: 51.78, longitude: -1.49, precision: "city", locationRole: "Town of the brewery where Hobgoblin’s Halloween promotion was presented to the press" },
-  // Piggy launch proposal: sql/piggy-brewing-research.json. The May 2016
+  // Piggy launch proposal: audits/editorial-research/piggy-brewing/piggy-brewing-research.json. The May 2016
   // BODACC notice and December 2017 Les Tablettes Lorraines report establish
   // Châtel-Saint-Germain as the original business base. Settlement reference
   // coordinates: https://en.wikipedia.org/wiki/Ch%C3%A2tel-Saint-Germain,
   // inspected 2026-10-28. This does not mark a production brewery or the later
   // Liverdun premises, which opened in January 2019.
   chatel_saint_germain: { name: "Châtel-Saint-Germain, France", latitude: 49.1244, longitude: 6.0803, precision: "city", locationRole: "Original base of The Piggy Brewing Company's May 2016 launch" },
-  // Blackwatch IPA proposal: sql/blackwatch-ipa-proposal.sql. Curtin's 2010
+  // Blackwatch IPA proposal: sql/blackwatch-ipa/blackwatch-ipa-proposal.sql. Curtin's 2010
   // report establishes Burlington as the city of the first brew. OpenStreetMap
   // Nominatim city relation 199071, retrieved 2026-10-17:
   // https://nominatim.openstreetmap.org/search?q=Burlington%2C%20Vermont%2C%20USA&format=jsonv2&limit=3
   // City reference point; this does not mark the historical brewery premises.
   burlington_vermont: { name: "Burlington, Vermont, USA", latitude: 44.4761601, longitude: -73.2129060, precision: "city", locationRole: "City where Blackwatch IPA was first brewed" },
-  // KOMPAAN commercial-launch proposal: sql/kompaan-first-commercial-beer-proposal.sql.
+  // KOMPAAN commercial launch.
   // OpenStreetMap Nominatim city relation 192737, retrieved 2026-10-15:
   // https://nominatim.openstreetmap.org/search?q=The%20Hague%2C%20Netherlands&format=jsonv2&limit=3
   // City reference only. The 2016 AD-based account identifies the first sales
   // at De Paas in The Hague; no earliest production-site coordinate is claimed.
   the_hague: { name: "The Hague, Netherlands", latitude: 52.0799838, longitude: 4.3113461, precision: "city", locationRole: "City of KOMPAAN's commercial launch" },
-  // Bruges museum history proposal: sql/bruges-museum-history-proposal.sql.
+  // Bruges museum history.
   // Settlement reference coordinates inspected 2026-10-14:
   // https://nl.wikipedia.org/wiki/Mater,
   // https://en.wikipedia.org/wiki/Alken,_Belgium, and /wiki/Bruges.
@@ -237,26 +237,26 @@ const MAP_PLACES = {
   alken: { name: "Alken, Belgium", latitude: 50.87611, longitude: 5.30778, precision: "city", locationRole: "Town of the Cristal Pils launch" },
   bruges: { name: "Bruges, Belgium", latitude: 51.20889, longitude: 3.22417, precision: "city", locationRole: "City of the historical brewing milestone" },
   steenhuffel: { name: "Steenhuffel, Belgium", latitude: 50.9954209, longitude: 4.2683305, precision: "city", locationRole: "Village of Palm’s production brewery" },
-  // Schwarzbier proposal: sql/schwarzbier-history-proposal.sql.
+  // Schwarzbier history.
   // Settlement reference coordinates inspected 2026-10-10:
   // https://wiki.openstreetmap.org/wiki/Bad_K%C3%B6stritz and
   // https://en.wikipedia.org/wiki/Neuzelle. Entry sources establish the
   // historical towns; these reference points do not mark brewery premises.
   bad_koestritz: { name: "Bad Köstritz, Germany", latitude: 50.93, longitude: 12.01, precision: "city", locationRole: "Town of the Köstritzer brewery milestone" },
   neuzelle: { name: "Neuzelle, Germany", latitude: 52.083, longitude: 14.633, precision: "city", locationRole: "Town of the brewery whose Schwarzbier was the subject of the judgment" },
-  // Barley Wine proposal: sql/barley-wine-history-proposal.sql.
+  // Barley Wine history.
   // City reference coordinates inspected 2026-10-10: OpenStreetMap Nominatim
   // search for Sheffield, United Kingdom, and
   // https://en.wikipedia.org/wiki/Dorchester,_Dorset. Entry sources establish
   // the historical cities; these reference points do not mark brewery sites.
   sheffield: { name: "Sheffield, England", latitude: 53.3806626, longitude: -1.4702278, precision: "city", locationRole: "City where Gold Label was first brewed" },
   dorchester: { name: "Dorchester, England", latitude: 50.7154, longitude: -2.4367, precision: "city", locationRole: "City of the original Eldridge Pope release" },
-  // Prümer Brauhaus proposal: sql/pruemer-brauhaus-proposal.sql.
+  // Prümer Brauhaus.
   // City reference coordinates: https://en.wikipedia.org/wiki/Pr%C3%BCm,
   // inspected 2026-09-30. Tourist-Information Prümer Land establishes the
   // brewpub's location in Prüm; this reference point is not its exact premises.
   pruem: { name: "Prüm, Germany", latitude: 50.20806, longitude: 6.42444, precision: "city", locationRole: "Town where Prümer Brauhaus opened" },
-  // St. Scholastica proposal: sql/oxford-st-scholastica-riot-proposal.sql.
+  // St. Scholastica entries.
   // City reference coordinates: https://en.wikipedia.org/wiki/Oxford,
   // inspected 2026-09-29. Museum of Oxford and I. G. Philip establish the
   // historical town; this does not mark the tavern or the charter's issue site.
@@ -266,7 +266,7 @@ const MAP_PLACES = {
   // The entry sources establish the historical cities, not exact premises.
   utrecht: { name: "Utrecht, Netherlands", latitude: 52.09083, longitude: 5.12167, precision: "city", locationRole: "City that regulated the sale of kuit and Hamburg beer" },
   menen: { name: "Menen, Belgium", latitude: 50.8, longitude: 3.117, precision: "city", locationRole: "Flemish city whose sixteenth-century brewing industry is documented" },
-  // Zoigl proposal: sql/zoigl-history-proposal.sql. Reference coordinates from
+  // Zoigl reference coordinates from
   // German Wikipedia: Neuhaus_(Windischeschenbach), Windischeschenbach,
   // Falkenberg_(Oberpfalz); English Wikipedia: Mitterteich, Eslarn,
   // Upper_Palatinate. Inspected 2026-09-18. Settlement/region scope only.
@@ -276,36 +276,34 @@ const MAP_PLACES = {
   mitterteich: { name: "Mitterteich, Germany", latitude: 49.933, longitude: 12.233, precision: "city", locationRole: "Community named in the recognition of Upper Palatinate Zoigl culture" },
   eslarn: { name: "Eslarn, Germany", latitude: 49.58250, longitude: 12.52111, precision: "city", locationRole: "Community named in the recognition of Upper Palatinate Zoigl culture" },
   upper_palatinate: { name: "Upper Palatinate, Germany", latitude: 49.3, longitude: 12.2, precision: "region", locationRole: "Region of the communal brewing tradition represented by the registered trademark" },
-  // Göbekli Tepe / HBCon proposal: sql/gobekli-tepe-and-hbcon-proposal.sql.
+  // Göbekli Tepe / HBCon.
   // UNESCO, https://whc.unesco.org/en/list/1572/, inspected 2026-09-17:
   // N37 13 23.671 E38 55 20.51. Site reference point, not a vessel findspot.
   gobekli_tepe: { name: "Göbekli Tepe, Turkey", latitude: 37.2232419, longitude: 38.9223639, precision: "exact", locationRole: "Archaeological site of the grain-processing and possible brewing evidence" },
-  // Bremen proposal: sql/bremen-beer-history-proposal.sql. City reference point
+  // Bremen city reference point
   // from https://en.wikipedia.org/wiki/Bremen, inspected 2026-09-17. Historical
   // locations are supported by each entry's sources; this is not an exact site.
   bremen: { name: "Bremen, Germany", latitude: 53.07583, longitude: 8.80722, precision: "city", locationRole: "City of the brewery milestone" },
-  // Eremita and location-tag proposal: sql/eremita-and-brewery-locations-proposal.sql.
+  // Eremita and brewery locations.
   // Settlement coordinates: English Wikipedia articles /wiki/Mainz and
   // /wiki/Esmoriz, inspected 2026-09-15. Historical evidence and the distinction
   // between Tough Love's early homebrewing and later brewery are in the proposal.
   mainz: { name: "Mainz, Germany", latitude: 49.99944, longitude: 8.27361, precision: "city", locationRole: "City of Schwarze Rose's early contract-brewing partner" },
   esmoriz: { name: "Esmoriz, Portugal", latitude: 40.955, longitude: -8.627, precision: "city", locationRole: "Later brewery location described in entry; 2017 homebrewing site unconfirmed" },
-  // Baltic porter proposal: sql/baltic-porter-proposal.sql.
+  // Baltic porter.
   // Area coordinates: respective English Wikipedia articles, inspected 2026-09-14:
   // https://en.wikipedia.org/wiki/Żywiec, /wiki/Helsinki, /wiki/Russia.
   // Historical location evidence is included in the SQL sources and comments.
   zywiec: { name: "Żywiec, Poland", latitude: 49.68917, longitude: 19.20583, precision: "city", locationRole: "Town where the brewery introduced porter" },
   helsinki: { name: "Helsinki, Finland", latitude: 60.17083, longitude: 24.93750, precision: "city", locationRole: "City where the modern porter was developed" },
-  // Sahti update proposal: sql/sahti-heartlands-proposal.sql.
+  // Sahti locations.
   // The 2001 EU application names Suomen Sahtiseura ry at an address in Lammi:
   // https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C:2001:125:FULL
   // Municipality reference coordinates: https://en.wikipedia.org/wiki/Lammi,
   // inspected 2026-09-18; not the association's exact premises or the EU decision site.
   lammi: { name: "Lammi, Kanta-Häme, Finland", latitude: 61.07917, longitude: 25.01111, precision: "city", locationRole: "Municipality of the applicant association within the Sahti heartlands" },
   russia: { name: "Russia", latitude: 66, longitude: 94, precision: "country", locationRole: "Country of the porter launch; exact historical plant not established" },
-  // Seven-brewery proposal: sql/seven-breweries-proposal.sql.
-  // Coordinates: Wikipedia place articles, inspected 2026-09-14; full links and
-  // historical location evidence in sql/seven-breweries-research.md.
+  // Seven-brewery coordinates: Wikipedia place articles, inspected 2026-09-14.
   // These locate settlements/countries, not exact brewery premises.
   dordrecht: { name: "Dordrecht, Netherlands", latitude: 51.79583, longitude: 4.67833, precision: "city", locationRole: "Contract-brewing business base stated in entry" },
   birenbach: { name: "Birenbach, Germany", latitude: 48.74750, longitude: 9.66333, precision: "city", locationRole: "Town of the brewery receiving organic certification" },
@@ -314,13 +312,13 @@ const MAP_PLACES = {
   bingen_am_rhein: { name: "Bingen am Rhein, Germany", latitude: 49.967, longitude: 7.900, precision: "city", locationRole: "Town hosting the festival appearance" },
   portugal: { name: "Portugal", latitude: 39, longitude: -8, precision: "country", locationRole: "Country of the early homebrewing project" },
   // Croatia: city coordinates from the respective English Wikipedia articles,
-  // inspected 2026-09-11. Historical location evidence: sql/croatia-beer-history-research.md.
+  // inspected 2026-09-11.
   // These mark cities, not exact historical premises or modern brewery addresses.
   osijek: { name: "Osijek, Croatia", latitude: 45.55556, longitude: 18.69444, precision: "city", locationRole: "City stated in entry" },
   daruvar: { name: "Daruvar, Croatia", latitude: 45.592895, longitude: 17.223685, precision: "city", locationRole: "Town stated in entry" },
   karlovac: { name: "Karlovac, Croatia", latitude: 45.483, longitude: 15.550, precision: "city", locationRole: "City stated in entry" },
   zagreb: { name: "Zagreb, Croatia", latitude: 45.81306, longitude: 15.97750, precision: "city", locationRole: "City stated in entry" },
-  // Four Croatian breweries: sql/croatian-craft-breweries-proposal.sql.
+  // Four Croatian breweries.
   // Settlement coordinates: https://en.wikipedia.org/wiki/Dubrovnik and
   // https://en.wikipedia.org/wiki/Ku%C4%87an_Marof, inspected 2026-09-22.
   // These locate settlements, not brewery premises; roles distinguish origin,
@@ -329,11 +327,9 @@ const MAP_PLACES = {
   kucan_marof: { name: "Kučan Marof, Croatia", latitude: 46.29056, longitude: 16.37250, precision: "city", locationRole: "Settlement of the initial contract brewing" },
   // Settlement coordinates: https://en.wikipedia.org/wiki/Split,_Croatia and
   // https://en.wikipedia.org/wiki/Hvar_(city), inspected 2026-09-18.
-  // Historical scope and sources: sql/tap-b-and-hvar-brewing-proposal.sql.
   split: { name: "Split, Croatia", latitude: 43.51000, longitude: 16.44000, precision: "city", locationRole: "City where the brewery was founded" },
   hvar: { name: "Hvar, Croatia", latitude: 43.17139, longitude: 16.44333, precision: "city", locationRole: "Town of the company's establishment; not an exact brewing site" },
   // Settlement coordinates: respective English Wikipedia place articles, 2026-09-08.
-  // Sources and historical location evidence: sql/slovenia-beer-history-research.md.
   // City precision locates the settlement, not an exact historical brewery or hop garden.
   senozece: { name: "Senožeče, Slovenia", latitude: 45.7186583, longitude: 14.0395028, precision: "city", locationRole: "Settlement stated in entry" },
   lasko: { name: "Laško, Slovenia", latitude: 46.1563028, longitude: 15.2386167, precision: "city", locationRole: "Town stated in entry" },
@@ -607,14 +603,14 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
-  // Dunkles Weissbier: fixed UUID matches sql/dunkles-weissbier-erdinger-proposal.sql.
+  // Dunkles Weissbier: fixed UUID for this entry.
   // Erdinger's product and brewery histories establish Erding; reuse the city
   // reference. No marker appears while the proposed event is absent.
   { eventId: "323b33ca-f284-488e-9cb8-04df1118d3e3", placeId: "erding", locationRole: "City where Erdinger brews its dark wheat beer; city reference" },
-  // Fixed UUID matches sql/quad-ipa-120-minute-proposal.sql. No marker is
+  // Fixed UUID for this entry. No marker is
   // produced while this proposed event is absent from the supplied timeline.
   { eventId: "73679e34-a82d-4e3d-af23-fcfab762c836", placeId: "delaware" },
-  // Orca Brau: fixed UUIDs match sql/orca-brau-proposal.sql. Sources establish
+  // Orca Brau: fixed UUIDs for these entries. Sources establish
   // Nuremberg for the opening and expanded brewery; remote viewers are not
   // assigned locations. Reuse the city reference; absent events add no markers.
   { eventId: "549577ed-9c03-41af-992a-7009d09c33d2", placeId: "nuremberg", locationRole: "City where Orca Brau opened in 2017; city reference rather than an exact brewery site" },
@@ -625,7 +621,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "c7734c0a-6898-46c5-8e7a-87672a288dfb", placeId: "amsterdam", locationRole: "City of the 1660 publication describing beer concentration by freezing" },
   { eventId: "c0a5f0d2-1371-400b-ab61-7d6f2bf763d4", placeId: "niagara_falls_ontario", locationRole: "City of Niagara Falls Brewing Company's Eisbock production; locality reference" },
   { eventId: "282922dd-3128-42be-8579-290a6f18ed33", placeId: "gunzenhausen", locationRole: "Municipality whose Oberasbach district housed Schorschbräu's brewing operation" },
-  // Fixed UUID matches sql/bogli-brau-proposal.sql; absent events add no marker.
+  // Fixed UUID for this entry; absent events add no marker.
   { eventId: "fd1eddca-7ea0-4144-bf9b-8fac0386ef2f", placeId: "neukirch_egnach" },
   // Fixed entry UUIDs; absent events produce no markers.
   { eventId: "93c60dbe-9122-4f8f-bfb3-53c4058618f6", placeId: "adelaide", locationRole: "City whose Norwood suburb was the site of Thomas Cooper’s first brewing business" },
@@ -657,7 +653,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   // Fixed proposal UUIDs; absent events produce no markers.
   { eventId: "d21db5cc-04f8-4c80-883a-818a65cc1c12", placeId: "nuremberg" },
   { eventId: "09da8420-d19e-4ccc-bd4c-8ce8db0f342d", placeId: "lyonshall" },
-  // Fixed UUIDs match sql/british-brown-ale-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Roles distinguish cask launch, contract production, protected place and market.
   // Absent proposed events produce no markers. Existing Hobgoblin remains in Witney.
   { eventId: "38989cd1-5864-4784-8285-f16763b9e1b6", placeId: "newcastle_upon_tyne", locationRole: "City where Newcastle Brown Ale was developed and introduced" },
@@ -668,7 +664,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "e0537ca6-d91b-4646-bf7a-d2e30ee57e34", placeId: "houghton_le_spring", locationRole: "Town where the new Double Maxim brewery opened in 2007" },
   { eventId: "368ba32d-f899-4e80-ad0a-2344d8a62a0c", placeId: "tadcaster", locationRole: "Home brewery of the Nut Brown Ale exported in cans" },
   { eventId: "368ba32d-f899-4e80-ad0a-2344d8a62a0c", placeId: "united_states", locationRole: "National market for the documented 2018 can introduction" },
-  // Fixed UUIDs match sql/munich-dunkel-irish-red-sahti-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Proposed events produce no markers while absent from the supplied timeline.
   // Roles distinguish production, test markets, export destination, examination,
   // and the award-winning producer's home from the shipboard award ceremony.
@@ -688,7 +684,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "7279ed4f-7c47-4696-9678-907bc8167ccc", placeId: "lammi", locationRole: "Locality of Lammin Sahti's first official serving at the Pellavamarkkinat fair" },
   { eventId: "4f5b676f-dd05-44d1-9057-c32400571194", placeId: "lammi", locationRole: "Locality of the first national Sahti-brewing championship" },
   { eventId: "24b5eb70-eb19-45a9-a67a-b414427b7151", placeId: "lammi", locationRole: "Home locality of the award-winning Sahti producer; the award ceremony took place aboard Viking Grace" },
-  // Fixed UUIDs match sql/style-gap-extension-proposal.sql.
+  // Fixed UUIDs for these entries.
   { eventId: "7782bc1a-cb22-4904-a1f5-01dc33466d18", placeId: "grand_rapids", locationRole: "Home city of Founders' Backwoods Bastard" },
   { eventId: "43923ad5-806b-40e6-9121-da5a02630c91", placeId: "paso_robles", locationRole: "City named in the bottled-release announcement" },
   { eventId: "c9434c23-8130-4319-9020-ca7b43b2b27d", placeId: "chimay", locationRole: "Municipality of Scourmont Abbey and Chimay's brewery" },
@@ -703,7 +699,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "2e22a596-52e6-4a50-8e78-e745fc133e6c", placeId: "einbeck", locationRole: "Town where Einbecker began bottling Bock" },
   { eventId: "362cdbc5-b1f8-4895-a49d-58a5fd28c099", placeId: "santa_rosa", locationRole: "City of Russian River's original brewpub-era Younger releases" },
   { eventId: "c28465d4-2b1a-41b2-bba7-104115262ceb", placeId: "fraserburgh", locationRole: "Contemporaneous home town of BrewDog" },
-  // Fixed UUIDs: sql/xmas-breweries-proposal.sql (publication pending).
+  // Fixed UUIDs for these entries.
   // The 2011 Verzet project and Menno Olivier use country scope; Timber
   // uses its project home base. Captain Brew marks the brewery home city,
   // not the competition venue. Other points locate documented settlements.
@@ -729,7 +725,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "b6d67169-9c79-46ce-975c-f8ada550ca6d", placeId: "botany_sydney", locationRole: "Sydney suburb where One Drop opened its brewery and taproom" },
   { eventId: "82b83b9d-ceba-4409-829a-ad2fccd15735", placeId: "morris_plains", locationRole: "Town where Autodidact opened its brewery and taproom" },
   { eventId: "7008aa66-f868-45ac-a945-84aad5a928fb", placeId: "uberlandia", locationRole: "Home city of the medal-winning brewery; not the competition venue" },
-  // Fixed UUIDs: sql/oud-bruin-history-proposal.sql. The 1906 article's subject
+  // Fixed UUIDs for these entries. The 1906 article's subject
   // and drinking community have distinct roles. The remaining milestones use
   // the documented brewery village/city. Absent proposed events add no markers.
   { eventId: "3aefdbac-0149-469d-b11b-0fa8cddde461", placeId: "bellegem" },
@@ -738,7 +734,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "8cddd968-852d-4abb-98c9-c9b6bc124eea", placeId: "oudenaarde", locationRole: "City of the Liefmans brewery and the Goudenband name change" },
   { eventId: "24620ca7-3397-4321-bf5f-8036f83b74d1", placeId: "oudenaarde", locationRole: "City where Merckx assumed leadership of Liefmans" },
   { eventId: "f20a4c4b-ddc5-4a29-a799-d39b0e351cee", placeId: "oudenaarde", locationRole: "City of the acquired Liefmans brewery operations" },
-  // Fixed UUIDs: sql/scotch-ale-history-proposal.sql. Sales/brewing origin and
+  // Fixed UUIDs for these entries. Sales/brewing origin and
   // exhibition/brewery town have distinct roles. Gordon uses Belgium's country
   // scope for registration and market; Traquair uses a settlement reference.
   // The proposed events produce no markers until present in the supplied data.
@@ -748,25 +744,25 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "66e2dae4-2d9f-48d7-88b0-0eaad3566e22", placeId: "london", locationRole: "City of the Great International Exhibition whose beers The Lancet examined" },
   { eventId: "9eba1c83-21e3-4052-9f66-44677c26dd2b", placeId: "belgium", locationRole: "Country of the Gordon brand’s registration and intended beer market" },
   { eventId: "713ac201-fb3d-4e45-a668-5467493a750b", placeId: "traquair" },
-  // Fixed UUID: sql/luppolo-di-mare-proposal.sql. The 2017 agricultural
+  // Fixed UUID for this entry. The 2017 agricultural
   // business registration precedes the 2020 brewing start. No marker is
   // produced while the proposed event is absent from the supplied timeline.
   { eventId: "41d55a6d-992a-4675-979b-4bad9e45a537", placeId: "rosignano_marittimo" },
-  // Fixed UUIDs: sql/saison-history-proposal.sql. These are the first brew at
+  // Fixed UUIDs for these entries. These are the first brew at
   // Blaugies, the Fantôme founding, and Tank 7's commercial release. The existing
   // Tokyo and Noctem entries retain their existing assignments. Absent proposed
   // events produce no markers.
   { eventId: "2fa7cec4-6eda-452f-9096-6ed69069af59", placeId: "blaugies" },
   { eventId: "c01e55f7-b875-4490-90ea-739b36bb13f7", placeId: "soy_belgium" },
   { eventId: "8c13f767-50b4-4410-896e-2e5d7ebb84e2", placeId: "kansas_city_missouri" },
-  // Fixed UUIDs: sql/biere-de-garde-history-proposal.sql. Lille is the subject
+  // Fixed UUIDs for these entries. Lille is the subject
   // of Evans's account, not an inferred publication venue. The 2017 provision
   // uses France's country scope. Absent proposal events produce no markers.
   { eventId: "ccdb2fd3-9cf4-4fdd-b879-c383b6bc564b", placeId: "lille" },
   { eventId: "f09eaac3-2f5a-4df7-ab5e-bdeadd823a63", placeId: "jenlain" },
   { eventId: "87912592-2454-4e88-bae9-1531df6220a9", placeId: "saint_sylvestre_cappel" },
   { eventId: "c271db1a-d672-432f-b15b-aaf28a574f75", placeId: "france", locationRole: "National jurisdiction of the bière de garde labeling provision" },
-  // Fixed UUIDs: sql/halloween-beer-history-proposal.sql. The colonial
+  // Fixed UUIDs for these entries. The colonial
   // manuscript, modern pumpkin-ale revival, and Halloween promotion are
   // distinct milestones. Absent proposal events produce no markers.
   { eventId: "74b4896b-a84a-4b5b-a6ef-503848729eb9", placeId: "buckingham_county_virginia" },
@@ -775,10 +771,10 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   // Fixed proposal UUID; no marker is produced while the event is absent.
   // The launch town is distinct from the later production brewery in Liverdun.
   { eventId: "fac13a75-bf17-49e8-b4a2-4f8bbdafe68a", placeId: "chatel_saint_germain" },
-  // Fixed UUID: sql/blackwatch-ipa-proposal.sql. Dormant until the approved
+  // Fixed UUID: sql/blackwatch-ipa/blackwatch-ipa-proposal.sql. Dormant until the approved
   // Blackwatch entry is present in the supplied timeline data.
   { eventId: "5bc5d51c-2022-4303-90fb-2fc5e9b3cfbd", placeId: "burlington_vermont" },
-  // Food-pairing proposal: sql/food-pairing-proposal.sql. Ogilvy's agency
+  // Food-pairing entries. Ogilvy's agency
   // history establishes New York for the campaign; Louisiana's 2003 library
   // list records New York as the Ecco publication city. Jackson's article
   // appeared in a US newspaper; no writing-site pin is inferred. The study's
@@ -789,11 +785,11 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "3bf14f06-4d24-4a73-a89e-41730dff1785", placeId: "united_states", locationRole: "Country where the Thanksgiving pairing article was published" },
   { eventId: "94741194-c1cb-4034-8574-125826635e2a", placeId: "new_york_city", locationRole: "Publication city of Ecco’s original edition of The Brewmaster’s Table" },
   { eventId: "8a3db2c3-0047-402e-a9e1-ff3d71a8cce8", placeId: "italy", locationRole: "Country of the beer market and cuisine examined in the pairing study" },
-  // Fixed UUID: sql/kompaan-first-commercial-beer-proposal.sql. First sales in
+  // Fixed UUID for this entry. First sales in
   // The Hague are distinct from rented production elsewhere and the later
   // Binckhorst premises. Dormant while the proposed event is absent.
   { eventId: "2f72ca0d-43ea-4e5e-910a-66531148987f", placeId: "the_hague", locationRole: "City where KOMPAAN's first commercial beer went on sale" },
-  // Fixed draft UUIDs: sql/waldi-hofbraeuhaus-uiltje-hoppy-road-research.json.
+  // Fixed draft UUIDs for these entries.
   // Lieber Waldi's history and the October 13, 2020 Kölner Stadt-Anzeiger
   // report establish its Cologne origin; its rented Hürth brewhouse is a
   // separate location. Hofbräu's history establishes Munich's Alten Hof for
@@ -806,7 +802,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "77c516d8-db89-4076-b070-4bd550efb9a0", placeId: "munich", locationRole: "City of the Hofbräuhaus founding commission and original Alten Hof brewery" },
   { eventId: "3580f245-9944-402b-9c4d-a8f7da6ea1c6", placeId: "haarlem", locationRole: "City where Uiltje began as a contract-brewing venture" },
   { eventId: "65aa97a8-5cd6-4195-a300-025471f1090a", placeId: "maxeville", locationRole: "Town where Hoppy Road began commercial production in May 2017" },
-  // Fixed UUIDs shared with sql/bruges-museum-history-proposal.sql.
+  // Fixed UUIDs for these entries.
   // MGH's 1364 charter distinguishes Utrecht's tax jurisdiction from its issue
   // at Budweis. Meulemeester dates the Bruges guild's Carmelite agreement to
   // 1395; no disputed 1084 foundation pin is inferred. Roman's heritage record,
@@ -826,12 +822,12 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "bdbf2f49-69a9-431d-bce9-380dba8bfa03", placeId: "leuven", locationRole: "City where KU Leuven re-established its malting and brewing research center" },
   { eventId: "8b8db0b4-7c73-4e6e-b67e-6c9e734958ca", placeId: "bruges", locationRole: "City from which De Gouden Boom’s beer production departed" },
   { eventId: "8b8db0b4-7c73-4e6e-b67e-6c9e734958ca", placeId: "steenhuffel", locationRole: "Village to which production moved at Palm’s brewery" },
-  // Fixed UUID shared with sql/philly-beer-week-proposal.sql.
+  // Fixed UUID for this entry.
   // Monk's Café's 2008 event archive and the Oxford Companion to Beer establish
   // Philadelphia as the host city. Reuse its city reference point for this
   // distributed celebration; dormant until the reviewed event is supplied.
   { eventId: "59bb2f61-3619-4458-8298-21c2a0262369", placeId: "philadelphia", locationRole: "Host city of the inaugural citywide beer week" },
-  // Fixed UUIDs shared with sql/schwarzbier-history-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Bad Köstritz's municipal history and Köstritzer/Bitburger establish the
   // brewery town. The 2005 judgment and contemporary reporting establish
   // Neuzelle as the brewery town and Leipzig as the court city.
@@ -841,7 +837,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "6ec3d07d-e039-4a6d-b0a8-9cf4d1efbcd9", placeId: "bad_koestritz", locationRole: "Town of the brewery behind the nationwide Schwarzbier relaunch" },
   { eventId: "e7146e26-aff0-439d-96bd-51ed1bd9a11c", placeId: "neuzelle" },
   { eventId: "e7146e26-aff0-439d-96bd-51ed1bd9a11c", placeId: "leipzig", locationRole: "City of the Federal Administrative Court judgment" },
-  // Fixed UUIDs shared with sql/doppelbock-history-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Paulaner records and Munich's municipal history establish the Au and
   // Nockherberg milestones; Schneider's history and BJCP establish Munich
   // for Aventinus in 1907, before production moved to Kelheim. The DPMA
@@ -852,7 +848,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "2bd3b6ab-84b0-4513-a801-b14a7ec3acb5", placeId: "munich", locationRole: "City where Salvator service moved to the Nockherberg festival venue" },
   { eventId: "7848dbc0-39d9-4555-b062-bb79a04b9ef6", placeId: "berlin", locationRole: "City of the Imperial Patent Office that registered the Salvator trademark" },
   { eventId: "9b5802fc-3287-4b18-9546-a70cc951849e", placeId: "munich", locationRole: "City of Schneider's brewery when Aventinus was introduced in 1907" },
-  // Fixed UUIDs shared with sql/barley-wine-history-proposal.sql.
+  // Fixed UUIDs for these entries.
   // BMJ's 1870 table identifies the London sample outlet, not an invention
   // site. The remaining entry sources establish each historical brewery city.
   // Dormant until the corresponding proposed events are supplied to the map.
@@ -861,27 +857,27 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "cba73a8f-a4a1-4d1c-98db-47871c10e869", placeId: "dorchester" },
   { eventId: "08e16cae-a75c-4296-a594-402b511c880b", placeId: "san_francisco", locationRole: "City where Old Foghorn was first brewed" },
   { eventId: "faa23103-701b-4939-b854-20e04414f554", placeId: "chico", locationRole: "City where Bigfoot was introduced" },
-  // Fixed UUID shared with sql/pruemer-brauhaus-proposal.sql.
+  // Fixed UUID for this entry.
   // Dormant until the proposed event is supplied to the map builder.
   { eventId: "e2ae6534-fa48-4b5e-90ab-bba733ac3d6c", placeId: "pruem" },
-  // Fixed UUID shared with sql/oxford-st-scholastica-riot-proposal.sql.
+  // Fixed UUID for this entry.
   // Dormant until the proposed event is supplied to the map builder.
   { eventId: "d1dd5116-41d1-462c-bdc1-7b9947bc6cc2", placeId: "oxford" },
-  // Fixed UUIDs shared with sql/bruges-museum-kuit-and-menen-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Utrecht's 1397 ordinance and the Menen municipal/scholarly histories
   // establish the cities. Dormant until the proposed events are supplied.
   { eventId: "9311b710-80b4-4c23-82b8-f946eaedfdb3", placeId: "utrecht" },
   { eventId: "2fa09077-213c-49a9-8cbe-d84a0c4ba9ea", placeId: "menen" },
-  // Fixed UUID shared with sql/oktoberfest-early-local-beer-rule-proposal.sql.
+  // Fixed UUID for this entry.
   // Eymold's Oktoberfest history and the EU application establish Munich.
   // City precision; dormant until the proposed event exists.
   { eventId: "d3718567-2b7c-4cad-a8c7-5fcb67eae41e", placeId: "munich", locationRole: "City that regulated beer service at its Oktoberfest" },
-  // Fixed UUIDs shared with sql/oktoberfest-brewery-restriction-and-wiesn-edelstoff-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Municipal ruling account and Augustiner chronology establish Munich;
   // city reference point only. Dormant until the reviewed events are supplied.
   { eventId: "a2f5b9bc-36ea-4118-8b7e-928f80d563e0", placeId: "munich", locationRole: "City of the court ruling and the festival whose brewery admission policy it upheld" },
   { eventId: "debac075-7a70-4f04-952b-417c8e6ad9db", placeId: "munich", locationRole: "City where Augustiner introduced its Wiesn-Edelstoff festival beer" },
-  // Fixed UUIDs shared with sql/croatian-craft-breweries-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Dormant until the reviewed events exist; modern brewery addresses are not
   // substituted for the historical production, origin, or launch locations.
   { eventId: "7849aa7f-20a5-4165-8454-af67edf130a3", placeId: "dubrovnik", locationRole: "Home city of Niko Čučković and the Maskeron homebrewing project" },
@@ -891,7 +887,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "df8ac41f-f0bb-4f68-a5f9-8aa9ee246f62", placeId: "zagreb", locationRole: "City of Nova Runda APA's public launch at Tolkien's House" },
   { eventId: "df8ac41f-f0bb-4f68-a5f9-8aa9ee246f62", placeId: "kucan_marof", locationRole: "Settlement where Kahli brewed Nova Runda's first commercial beer" },
   { eventId: "77bb3ade-9523-4ba7-adc8-47a6d8db247f", placeId: "zagreb", locationRole: "City where Medvedgrad opened its original brewery and beer hall in 1994" },
-  // Fixed UUIDs shared with sql/zoigl-history-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Dormant until the corresponding reviewed entries are supplied to the map.
   { eventId: "c9999fe1-a93c-497d-9423-168347b203f8", placeId: "neuhaus_windischeschenbach", locationRole: "Community granted brewing and serving rights in 1415" },
   { eventId: "d3be5918-faa1-461e-a97c-dfd0f253e29e", placeId: "upper_palatinate" },
@@ -900,11 +896,11 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "bd44f2f5-aaff-4557-82a2-266bd90e1e00", placeId: "falkenberg_oberpfalz" },
   { eventId: "bd44f2f5-aaff-4557-82a2-266bd90e1e00", placeId: "mitterteich" },
   { eventId: "bd44f2f5-aaff-4557-82a2-266bd90e1e00", placeId: "eslarn" },
-  // Fixed UUIDs shared with sql/gobekli-tepe-and-hbcon-proposal.sql.
+  // Fixed UUIDs for these entries.
   // Dormant until the reviewed events are supplied to the map.
   { eventId: "30c2c88a-a0af-4ddb-9c92-61726dd04126", placeId: "gobekli_tepe" },
   { eventId: "f7b19453-1f7e-40ef-b149-bbf87de7afb5", placeId: "romrod", locationRole: "Town hosting the first Heimbrau Convention at Schloss Romrod" },
-  // Bremen proposal: fixed UUIDs shared with sql/bremen-beer-history-proposal.sql.
+  // Bremen entries use fixed UUIDs.
   // Dormant until the corresponding reviewed events are supplied to the map.
   { eventId: "0c560802-d039-4324-85df-d6215d8ed955", placeId: "bremen", locationRole: "City where Haake established his brewery" },
   { eventId: "af2711cd-7dd3-4198-a018-4dac729cf215", placeId: "bremen", locationRole: "City where Beck & May was founded" },
@@ -918,7 +914,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   // Founder interview: Hochzeitsfieber, 2023, p. 30 (see SQL sources).
   // Dormant until this proposed event is present in the supplied timeline data.
   { eventId: "05d253b1-b069-43b7-ae8a-7d238df1a27b", placeId: "birenbach", locationRole: "Town of Eremita's brewing business" },
-  // Baltic porter proposal: fixed UUIDs shared with sql/baltic-porter-proposal.sql.
+  // Baltic porter entries use fixed UUIDs.
   // These assignments remain dormant until the corresponding events are supplied.
   { eventId: "0e1cf876-c68e-4886-b594-547887334167", placeId: "zywiec" },
   { eventId: "bddf826a-5248-4560-b2eb-293445e6356a", placeId: "helsinki" },
@@ -926,7 +922,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "77b797dc-ea74-47d7-901f-28b52165d664", placeId: "poland", locationRole: "Country of the first distributed pub celebration" },
   // 7c150f95-7d1b-4042-984e-3e702819118a: BJCP publication has no supported
   // physical publication location in the consulted guideline; no pin assigned.
-  // Seven-brewery proposal: fixed UUIDs shared with sql/seven-breweries-proposal.sql.
+  // Seven-brewery entries use fixed UUIDs.
   // Dormant until the matching reviewed events are imported and supplied.
   { eventId: "d7b75096-bc6a-4df0-a2b8-81d9c4df532d", placeId: "dordrecht" },
   // Early production at Kuehn Kunz Rosen in Mainz: craftbeer-shop.com/schwarze-rose.
@@ -939,7 +935,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "95971b79-0e71-4b7c-ab20-a8f9a89ea696", placeId: "esmoriz" },
   { eventId: "8fead782-da2c-4ffe-add3-64b3f8f28ebf", placeId: "bingen_am_rhein" },
   { eventId: "21ae7432-4368-4ca3-81b0-92aac1aa0d28", placeId: "breukelen" },
-  // Croatia proposal: sql/croatia-beer-history-proposal.sql. IDs must match the SQL.
+  // Croatia entries use fixed UUIDs.
   // Assignments remain dormant until these events are present in the supplied data.
   { eventId: "c6f97e80-e344-4fc9-9c98-b69584b432eb", placeId: "osijek", locationRole: "City whose brewing is documented in the tax records" },
   { eventId: "99c474ca-6874-4977-9d49-ab0a74a1fdd2", placeId: "daruvar", locationRole: "Town where the brewery was founded" },
@@ -948,11 +944,11 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "f234c630-5c3c-4bfe-b847-9c6e14b431ad", placeId: "zagreb", locationRole: "City where the brewery company was founded" },
   { eventId: "ec06bb3f-4743-467f-95cb-737f827708e0", placeId: "zagreb", locationRole: "City where Zmajska launched its first beers" },
   { eventId: "e4b84784-c9b7-4552-8eb2-4554a53a2015", placeId: "zagreb", locationRole: "City where The Garden Brewery and taproom opened" },
-  // Tap B and Hvar Brewing proposal: sql/tap-b-and-hvar-brewing-proposal.sql.
+  // Tap B and Hvar Brewing.
   // Dormant until the corresponding approved events are present in supplied data.
   { eventId: "f5700d69-3bd2-4623-be6c-9abd05385e94", placeId: "split" },
   { eventId: "3cb71caa-3bfd-4345-9d80-381527118fcb", placeId: "hvar" },
-  // Slovenia proposal: sql/slovenia-beer-history-proposal.sql.
+  // Slovenia.
   // Assignments activate only when the matching manually imported events are supplied.
   { eventId: "e5a21214-2ff3-47b5-a978-8da7c44ab85a", placeId: "senozece", locationRole: "Settlement where the brewery began operating" },
   { eventId: "9441d930-2db3-4ea3-a5c2-7ebfdab10349", placeId: "lasko", locationRole: "Town where Geyer began brewing" },
@@ -960,7 +956,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "b59ae14d-370c-4366-996b-2cfda918c204", placeId: "zalec", locationRole: "Town of the documented 1876 hop planting in the Lower Savinja Valley" },
   { eventId: "c25fd91f-77d7-423a-ab7a-8d556ab267d8", placeId: "zalec", locationRole: "Town where the hop and brewing research institute was established" },
   { eventId: "40d977f8-3eec-4f7e-b24e-6fef6314e73a", placeId: "ajdovscina", locationRole: "Town of Pelicon’s brewery and beer launch" },
-  // Reviewed modern brewery technology batch: sql/modern-brewery-technology-proposal.sql.
+  // Reviewed modern brewery technology batch.
   // These assignments appear only when the matching manually approved events are supplied.
   { eventId: "8940c34b-36f2-47de-8a71-b756769d478b", placeId: "denmark", locationRole: "Country of equipment manufacturer; first installation site is not established" },
   { eventId: "90a0d491-a4cb-4996-bed6-043b7dd1b93f", placeId: "s_hertogenbosch", locationRole: "City of Heineken brewhouse installation" },
@@ -996,7 +992,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "6ad45ce1-f9df-4d30-a1d5-43ada7d4db3b", placeId: "bavaria" },
   { eventId: "2fdb1cf0-c9d7-4568-8e31-93bed1db0d86", placeId: "munich" },
   { eventId: "2cb540fd-25c3-47df-8838-e79f68f5b8c3", placeId: "bavaria" },
-  // sql/bavarian-brewing-rules-1616-proposal.sql; Rupprecht and Liebhart identify
+  // Rupprecht and Liebhart identify
   // the Duchy of Bavaria as the jurisdiction. Reuse the regional locator.
   { eventId: "be2d2c28-eee8-4469-8f81-5e0be984140d", placeId: "bavaria", locationRole: "Regional locator for the Duchy of Bavaria's brewing regulation" },
   { eventId: "fc252325-4204-4381-b718-234fa91110dc", placeId: "bavaria" },
@@ -1209,7 +1205,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "74f54c44-c34f-4f38-b2ee-3fc5657f058c", placeId: "bavaria" },
   { eventId: "d88c67e8-ef4f-40e4-b108-78f5f7f43112", placeId: "germany" },
   { eventId: "a2ac9d6a-00b5-4265-b5f8-082be730255d", placeId: "bayreuth" },
-  // Zum WØL: sql/zum-wol-saarbruecken-tag-proposal.sql; brewery location,
+  // Zum WØL: brewery location,
   // not the award judging or ceremony venue.
   { eventId: "c194a104-d0e8-452c-aa31-a8b2758b4830", placeId: "saarbrucken", locationRole: "Home city of the award-winning brewery" },
   { eventId: "7837692b-6c5c-4374-98fd-88cfd39c1979", placeId: "ingolstadt" },
@@ -1221,7 +1217,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "959de442-726a-4aa1-a2d4-0d7c52234698", placeId: "sundbyberg" },
   { eventId: "b639f7c7-1677-4ee6-82b3-797588ca76ed", placeId: "bayreuth" },
   { eventId: "d94fbc2f-8337-42ae-a55a-f61e7598a151", placeId: "mundolsheim" },
-  // Fixed UUID shared with sql/les-intenables-cosmic-day-proposal.sql.
+  // Fixed UUID for this entry.
   // No marker is produced until the reviewed Cosmic Day entry is present.
   { eventId: "728a4a34-3b29-4011-90ad-3c0cb5bc6f17", placeId: "rosheim" },
   { eventId: "45d269b9-83fc-474a-853e-e25d90d58572", placeId: "connecticut" },
@@ -1509,11 +1505,11 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "28e573d1-cc5f-4a4b-a8c7-f3eb5c32e5c2", placeId: "berlin" },
   { eventId: "ab79b574-6844-4d0e-a1f6-5ad50520bc67", placeId: "berlin" },
   { eventId: "5b1fddba-8460-42a7-91d1-72a7cc551b67", placeId: "berlin" },
-  // Lemke opening proposal: sql/lemke-opening-entry.json. The brewery history
+  // Lemke opening proposal: sql/lemke-opening/lemke-opening-entry.json. The brewery history
   // and BeerVisits establish Berlin; reuse the city reference, not an exact pin.
   // This assignment produces no marker until the approved event is published.
   { eventId: "8064fd39-5f7a-4b81-9247-5e99bd6b06f2", placeId: "berlin", locationRole: "City where Brauhaus Lemke opened near Hackescher Markt" },
-  // Editorial gap proposals: fixed UUIDs shared with sql/beer-history-gaps-proposal.sql.
+  // Editorial gap entries use fixed UUIDs.
   // Assignments only produce markers once the human-reviewed events exist.
   { eventId: "68a21222-c9dc-4217-a588-44e6cc1c5976", placeId: "gothenburg", locationRole: "City of the documented local porter production" },
   { eventId: "926dd3d4-8c49-4cbf-b596-ac8399a4d44d", placeId: "freising", locationRole: "City containing Weihenstephan, where the brewing course was established" },
@@ -1523,7 +1519,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "4dd99583-d78b-452f-995f-b9a71c1bf2a1", placeId: "united_states", locationRole: "Country of Meilgaard’s Stroh Brewery affiliation in the published paper" },
   { eventId: "4dd99583-d78b-452f-995f-b9a71c1bf2a1", placeId: "united_kingdom", locationRole: "Country of Dalgliesh and Clapperton’s Brewing Research Foundation affiliation" },
   { eventId: "895f440c-8e6d-4bbc-acb8-0891be88f35c", placeId: "brazil", locationRole: "Country of the Brahma–Antarctica combination" },
-  // Weihenstephan proposals: sql/weihenstephan-three-entries.json. The cited
+  // Weihenstephan proposals: audits/editorial-research/weihenstephan-three-entries/weihenstephan-three-entries.json. The cited
   // institutional and brewery sources establish Freising; reuse its city
   // reference for the college and brewery. No marker appears until publication.
   { eventId: "5f745223-1f28-4a4d-ae48-f6b2034a5bc7", placeId: "freising", locationRole: "City containing Weihenstephan’s brewing college incorporated into TH Munich" },

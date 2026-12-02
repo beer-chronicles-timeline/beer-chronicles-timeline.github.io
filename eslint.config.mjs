@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "output/**", // Generated review artifacts, not application source.
     "build/**",
     "public/maplibre/**",
+    "social/**", // Separate social tools and their generated/vendor files.
+    "audits/**", // Ignored local evidence and historical code copies.
     "next-env.d.ts",
   ]),
 ]);

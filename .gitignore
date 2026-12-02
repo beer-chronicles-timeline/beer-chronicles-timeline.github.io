@@ -56,10 +56,22 @@ next-env.d.ts
 # Local post-review task prompts
 /next-actions-prompts-after-review/
 
-# Temporary editorial SQL proposals
-/sql/*-proposal.sql
+# Temporary editorial SQL proposals, including topic bundles
+/sql/**/*-proposal.sql
+
+# Generated review output
 /output/
 
 # Shared build-time publication snapshot
 /.cache/
 /artifacts/performance/
+
+# Recreate social delivery packages only when needed
+/social/campaigns/**/*.zip
+/social/trier-bier-festival-2026/**/*.zip
+
+# Decoded video review frames (retain reports and contact sheets)
+/social/campaigns/**/qa/decoded/*.png
+
+# Editor backup copies
+*~
