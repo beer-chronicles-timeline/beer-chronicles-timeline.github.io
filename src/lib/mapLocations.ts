@@ -607,6 +607,10 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Dunkles Weissbier: fixed UUID matches sql/dunkles-weissbier-erdinger-proposal.sql.
+  // Erdinger's product and brewery histories establish Erding; reuse the city
+  // reference. No marker appears while the proposed event is absent.
+  { eventId: "323b33ca-f284-488e-9cb8-04df1118d3e3", placeId: "erding", locationRole: "City where Erdinger brews its dark wheat beer; city reference" },
   // Fixed UUID matches sql/quad-ipa-120-minute-proposal.sql. No marker is
   // produced while this proposed event is absent from the supplied timeline.
   { eventId: "73679e34-a82d-4e3d-af23-fcfab762c836", placeId: "delaware" },
