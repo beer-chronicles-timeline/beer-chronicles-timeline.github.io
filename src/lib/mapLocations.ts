@@ -48,6 +48,13 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // All My Friends / Escafandrista: sql/all-my-friends-escafandrista/brewery-entries-research.json.
+  // The Wellington Times locates the May 2022 opening in Bloomfield; Catalisi's
+  // December 2020 report establishes São Paulo state for Escafandrista. OSM
+  // Nominatim references retrieved 2026-12-02: village node 284006125 and state
+  // relation 298204. These are locality/region references, not brewery pins.
+  bloomfield_ontario: { name: "Bloomfield, Ontario, Canada", latitude: 43.9863908, longitude: -77.2300533, precision: "city", locationRole: "Village where All My Friends Beer Co. opened; locality reference" },
+  sao_paulo_state: { name: "São Paulo state, Brazil", latitude: -22.0702705, longitude: -48.4333875, precision: "region", locationRole: "State of Escafandrista’s documented activity in 2020; regional reference" },
   // 120 Minute IPA: audits/editorial-research/quad-ipa-120-minute/quad-ipa-120-minute-research.json. The historical
   // sources establish Delaware; the original brewing/launch site is unresolved.
   // OSM Nominatim state relation 162110, retrieved 2026-12-01, is a regional
@@ -603,6 +610,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed proposal UUIDs; absent entries produce no markers before publication.
+  { eventId: "8ffb31fc-0a8d-466c-aef9-eeaa63fc329e", placeId: "bloomfield_ontario" },
+  { eventId: "e4eaa4f0-6fea-414c-94bb-34e3e193afcd", placeId: "sao_paulo_state" },
   // Dunkles Weissbier: fixed UUID for this entry.
   // Erdinger's product and brewery histories establish Erding; reuse the city
   // reference. No marker appears while the proposed event is absent.
