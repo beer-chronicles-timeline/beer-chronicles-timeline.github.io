@@ -615,6 +615,11 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Bayreuther proposal: sql/bayreuther-bierbrauerei/bayreuther-research.json.
+  // The brewery history and the municipal 1891 guide locate the original site
+  // on the Herzog in Bayreuth. Reuse the city reference, not a modern plant pin.
+  // The fixed UUID produces no marker while this proposed entry is absent.
+  { eventId: "e76d8370-3184-4837-bd1e-5ca0dde292d3", placeId: "bayreuth", locationRole: "City where Hugo Bayerlein founded the brewery on the Herzog hill; city reference" },
   // Fixed DosKiwis proposal UUID; absent entries produce no marker.
   { eventId: "19314748-d768-43a8-b938-c9045fd37e69", placeId: "rupia" },
   // Fixed proposal UUIDs; absent entries produce no markers before publication.
