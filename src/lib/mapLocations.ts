@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // DosKiwis: sql/doskiwis-brewing/doskiwis-research.json. The brewery history
+  // and independent reports locate the February 2019 opening in Rupià.
+  // OSM Nominatim administrative relation 344927, retrieved 2026-12-03,
+  // supplies a municipality reference, not an exact brewery position.
+  rupia: { name: "Rupià, Catalonia, Spain", latitude: 42.0153691, longitude: 3.0092668, precision: "city", locationRole: "Municipality where DosKiwis opened its brewery and taproom; locality reference" },
   // All My Friends / Escafandrista: sql/all-my-friends-escafandrista/brewery-entries-research.json.
   // The Wellington Times locates the May 2022 opening in Bloomfield; Catalisi's
   // December 2020 report establishes São Paulo state for Escafandrista. OSM
@@ -610,6 +615,8 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed DosKiwis proposal UUID; absent entries produce no marker.
+  { eventId: "19314748-d768-43a8-b938-c9045fd37e69", placeId: "rupia" },
   // Fixed proposal UUIDs; absent entries produce no markers before publication.
   { eventId: "8ffb31fc-0a8d-466c-aef9-eeaa63fc329e", placeId: "bloomfield_ontario" },
   { eventId: "e4eaa4f0-6fea-414c-94bb-34e3e193afcd", placeId: "sao_paulo_state" },
