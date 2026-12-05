@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { getPublicationSnapshot } from "@/lib/publicationSnapshot";
 import { getOpenGraphImageMetadata } from "@/lib/siteMetadata";
+import { THEME_BOOTSTRAP } from "@/lib/theme";
 import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -50,9 +51,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${manrope.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <head>
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <meta name="bc-publication" content={`${publication.commit}:${publication.generatedAt}`} />
         {/* Cloudflare Web Analytics */}
         <script

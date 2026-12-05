@@ -90,20 +90,20 @@ export default function HistogramExplorer({ years, currentYear, undatedCount }: 
       }} onClick={(event) => selectAt(event.clientX)}>
         <title id={`histogram-chart-title${suffix}`}>{`Timeline entry counts, ${histogramRangeLabel(from, to)}`}</title>
         <desc id={`histogram-chart-description${suffix}`}>Time is on the horizontal axis. Number of entries is on the vertical axis, starting at zero. Exact counts are also available in the table below.</desc>
-        <text x="0" y="14" fontSize="12" fill="#57534e">Number of entries</text>
+        <text x="0" y="14" fontSize="12" fill="var(--chart-label)">Number of entries</text>
         {ticks.map((tick) => <g key={tick}>
-          <line x1={left} x2={chartWidth - right} y1={y(tick)} y2={y(tick)} stroke="#e7e5e4" />
-          <text x={left - 10} y={y(tick) + 4} textAnchor="end" fontSize="12" fill="#57534e">{tick}</text>
+          <line x1={left} x2={chartWidth - right} y1={y(tick)} y2={y(tick)} stroke="var(--chart-grid)" />
+          <text x={left - 10} y={y(tick) + 4} textAnchor="end" fontSize="12" fill="var(--chart-label)">{tick}</text>
         </g>)}
         {bins.map((bin) => {
           const barX = x(yearCoordinate(bin.from));
           const barWidth = x(yearCoordinate(bin.to) + 1) - barX;
-          return <rect key={bin.from} x={barX} y={y(bin.count)} width={barWidth} height={bottom - y(bin.count)} fill={active === bin ? "#a16207" : "#57534e"} stroke="#ffffff" strokeWidth={barWidth > 3 ? 0.7 : 0} />;
+          return <rect key={bin.from} x={barX} y={y(bin.count)} width={barWidth} height={bottom - y(bin.count)} fill={active === bin ? "var(--chart-accent)" : "var(--chart-label)"} stroke="var(--color-white)" strokeWidth={barWidth > 3 ? 0.7 : 0} />;
         })}
-        {active && <rect x={x(yearCoordinate(active.from))} y={top} width={x(yearCoordinate(active.to) + 1) - x(yearCoordinate(active.from))} height={bottom - top} fill="#a16207" fillOpacity="0.08" stroke="#a16207" strokeWidth="1" />}
-        <line x1={left} x2={chartWidth - right} y1={bottom} y2={bottom} stroke="#78716c" />
-        {labelIndices.map((index, position) => <text key={index} x={position === labelIndices.length - 1 && bins.length > 1 ? chartWidth - right : x(yearCoordinate(bins[index].from))} y={bottom + 23} textAnchor={position === 0 ? "start" : position === labelIndices.length - 1 ? "end" : "middle"} fontSize="12" fill="#57534e">{histogramYearLabel(position === labelIndices.length - 1 && bins.length > 1 ? to : bins[index].from)}</text>)}
-        <text x={left + plotWidth / 2} y="346" textAnchor="middle" fontSize="12" fill="#57534e">Year</text>
+        {active && <rect x={x(yearCoordinate(active.from))} y={top} width={x(yearCoordinate(active.to) + 1) - x(yearCoordinate(active.from))} height={bottom - top} fill="var(--chart-accent)" fillOpacity="0.08" stroke="var(--chart-accent)" strokeWidth="1" />}
+        <line x1={left} x2={chartWidth - right} y1={bottom} y2={bottom} stroke="var(--chart-axis)" />
+        {labelIndices.map((index, position) => <text key={index} x={position === labelIndices.length - 1 && bins.length > 1 ? chartWidth - right : x(yearCoordinate(bins[index].from))} y={bottom + 23} textAnchor={position === 0 ? "start" : position === labelIndices.length - 1 ? "end" : "middle"} fontSize="12" fill="var(--chart-label)">{histogramYearLabel(position === labelIndices.length - 1 && bins.length > 1 ? to : bins[index].from)}</text>)}
+        <text x={left + plotWidth / 2} y="346" textAnchor="middle" fontSize="12" fill="var(--chart-label)">Year</text>
       </svg>
     );
   }

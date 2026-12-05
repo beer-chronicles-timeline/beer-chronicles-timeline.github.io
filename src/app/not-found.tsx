@@ -1,17 +1,19 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import MainContentStart from "@/components/MainContentStart";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col bg-stone-50 p-4 md:p-10">
-      <header className="mb-8">
+      <header className="mb-8 flex items-center justify-between gap-2">
         <Link
           href="/"
           className="rounded-sm font-serif text-2xl font-semibold tracking-tight text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 sm:text-3xl"
         >
           BEER CHRONICLES
         </Link>
+        <ThemeToggle />
       </header>
 
       <MainContentStart />

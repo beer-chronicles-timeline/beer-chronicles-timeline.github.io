@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function HeaderMenu() {
   const [open, setOpen] = useState(false);
@@ -64,7 +65,8 @@ export default function HeaderMenu() {
   }, [open]);
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div className="relative flex shrink-0 items-center gap-2" ref={menuRef}>
+      <ThemeToggle />
       {/* Hamburger button */}
       <button
         ref={buttonRef}
@@ -97,7 +99,7 @@ export default function HeaderMenu() {
         <nav
           id={navigationId}
           aria-label="Main navigation"
-          className="absolute right-0 z-30 mt-2 w-52 rounded-lg border bg-white py-1 text-sm shadow-lg"
+          className="absolute right-0 top-full z-30 mt-2 w-52 rounded-lg border bg-white py-1 text-sm shadow-lg"
         >
           <div>
             <Link

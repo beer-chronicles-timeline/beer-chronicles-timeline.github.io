@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import { loadMapLibre, type MapLibreEngine } from "@/lib/mapLibreLoader";
 import type { MapPlaceGroup } from "@/lib/mapPlaceGroups";
+import { getTheme, subscribeToTheme } from "@/lib/theme";
 import styles from "./MapExplorer.module.css";
 
 type MapMarkerGroup = {
@@ -17,6 +18,9 @@ type MapCanvasProps = {
   focusedPlaceId: string | null;
   onSelectPlace: (placeId: string) => void;
 };
+
+const getMapStyle = () =>
+  `https://tiles.openfreemap.org/styles/${getTheme() === "dark" ? "dark" : "positron"}`;
 
 function clusterVisibleGroups(
   groups: MapPlaceGroup[],
@@ -75,6 +79,9 @@ export default function MapCanvas({
     if (!mapContainerRef.current || mapRef.current) return;
 
     let active = true;
+    const unsubscribe = subscribeToTheme(() => {
+      mapRef.current?.setStyle(getMapStyle());
+    });
     void loadMapLibre().then((engine) => {
       if (!active || !mapContainerRef.current) return;
       let map: MapLibreMap;
@@ -86,7 +93,7 @@ export default function MapCanvas({
           minZoom: 1,
           maxZoom: 12,
           attributionControl: false,
-          style: "https://tiles.openfreemap.org/styles/positron",
+          style: getMapStyle(),
         });
       } catch {
         // Keep search and the place index usable without a working renderer.
@@ -110,6 +117,7 @@ export default function MapCanvas({
 
     return () => {
       active = false;
+      unsubscribe();
       markersRef.current.forEach((marker) => marker.remove());
       markersRef.current = [];
       mapRef.current?.remove();

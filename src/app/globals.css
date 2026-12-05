@@ -1,13 +1,89 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #f5f5f4;
   --foreground: #171717;
+  --chart-label: #57534e;
+  --chart-grid: #e7e5e4;
+  --chart-axis: #78716c;
+  --chart-accent: #a16207;
+  --map-background: #e7e5e4;
+  --map-label: #57534e;
+  --map-marker-focus: #292524;
+}
+
+/* Theme the existing shared palette so cards, controls, tags and reading pages
+   stay consistent. White/black represent surface/ink; fixed scrims and vivid
+   amber buttons use their own colors. Images retain their original colors. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #171514;
+  --foreground: #eee9e4;
+  --color-white: #262220;
+  --color-black: #f5f0eb;
+  --color-stone-50: #1c1917;
+  --color-stone-100: #302b28;
+  --color-stone-200: #49413b;
+  --color-stone-300: #86786d;
+  --color-stone-400: #a08d80;
+  --color-stone-500: #baada2;
+  --color-stone-600: #ccc1b8;
+  --color-stone-700: #ddd5ce;
+  --color-stone-800: #ebe4de;
+  --color-stone-900: #f5f0eb;
+  --color-gray-50: #2c2724;
+  --color-gray-100: #332d29;
+  --color-gray-200: #49413b;
+  --color-gray-300: #86786d;
+  --color-gray-400: #a08d80;
+  --color-gray-500: #baada2;
+  --color-gray-600: #ccc1b8;
+  --color-gray-700: #ddd5ce;
+  --color-gray-800: #ebe4de;
+  --color-gray-900: #f5f0eb;
+  --color-amber-50: #302516;
+  --color-amber-100: #453319;
+  --color-amber-200: #6c4d27;
+  --color-amber-800: #f0cb8b;
+  --color-red-50: #391d1d;
+  --color-red-100: #482221;
+  --color-red-200: #743530;
+  --color-red-700: #ffaaa3;
+  --color-red-800: #ffc8c2;
+  --color-yellow-100: #423416;
+  --color-yellow-800: #f7dc91;
+  --color-blue-100: #1c304a;
+  --color-blue-800: #b8d7ff;
+  --color-green-50: #182d22;
+  --color-green-100: #213c2d;
+  --color-green-200: #356146;
+  --color-green-800: #b0e2bf;
+  --color-orange-100: #462a1a;
+  --color-orange-800: #ffd0a6;
+  --color-pink-100: #402132;
+  --color-pink-800: #ffbfdd;
+  --color-purple-100: #332442;
+  --color-purple-800: #dfc5fa;
+  --chart-label: #ccc1b8;
+  --chart-grid: #49413b;
+  --chart-axis: #8b7b70;
+  --chart-accent: #f0cb8b;
+  --map-background: #302b28;
+  --map-label: #ccc1b8;
+  --map-marker-focus: #f5f0eb;
+}
+
+:where([data-theme="dark"] *) {
+  --tw-ring-offset-color: var(--background);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-scrim: rgb(0 0 0 / 50%);
+  --color-modal-ring: rgb(0 0 0 / 10%);
+  --color-accent-foreground: #1c1917;
   --font-sans: var(--font-manrope);
   --font-serif: var(--font-playfair);
 }
@@ -21,12 +97,12 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background: #f5f5f4;
+  background: var(--background);
   overflow-x: hidden;
 }
 
 body {
-  background: #f5f5f4;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   touch-action: pan-y pinch-zoom;

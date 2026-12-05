@@ -3,7 +3,7 @@
   min-height: 34rem;
   overflow: hidden;
   border-radius: 1rem;
-  background: #e7e5e4;
+  background: var(--map-background);
 }
 
 .mapCanvas {
@@ -16,7 +16,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: rgb(87 83 78);
+  color: var(--map-label);
   font-size: 0.875rem;
 }
 
@@ -33,6 +33,29 @@
 
 .mapCanvas :global(.maplibregl-ctrl-attrib) {
   font-size: 0.6875rem;
+}
+
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-group),
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-attrib) {
+  background: var(--color-white);
+  color: var(--foreground);
+}
+
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-group button + button) {
+  border-color: var(--color-stone-200);
+}
+
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-attrib a) {
+  color: inherit;
+}
+
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-attrib-button) {
+  background-color: transparent;
+}
+
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-icon),
+:global([data-theme="dark"]) .mapCanvas :global(.maplibregl-ctrl-attrib-button) {
+  filter: invert(1);
 }
 
 .marker {
@@ -65,7 +88,7 @@
 
 .marker:focus-visible {
   border-radius: 9999px;
-  outline: 3px solid #292524;
+  outline: 3px solid var(--map-marker-focus);
   outline-offset: 2px;
 }
 
