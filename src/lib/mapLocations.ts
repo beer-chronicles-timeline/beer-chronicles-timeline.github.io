@@ -48,6 +48,13 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Seven Island / Revenant: sql/seven-island-revenant/brewery-entries-research.json.
+  // Contemporary reports locate Seven Island's 2017 home on Corfu and the
+  // brewing of Revenant's debut beer in Lappeenranta. OSM Nominatim references
+  // retrieved 2026-12-05: island relation 966358 and city relation 2273016.
+  // These locate the island/city, not brewery buildings or release venues.
+  corfu_island: { name: "Corfu (Kerkyra), Greece", latitude: 39.5913370, longitude: 19.8596189, precision: "region", locationRole: "Island home of Seven Island at its commercial debut; regional reference, not a production-site pin" },
+  lappeenranta: { name: "Lappeenranta, Finland", latitude: 61.0583417, longitude: 28.1862293, precision: "city", locationRole: "City where Revenant's debut beer Dawn was brewed; city reference, not a launch-venue pin" },
   // DosKiwis: sql/doskiwis-brewing/doskiwis-research.json. The brewery history
   // and independent reports locate the February 2019 opening in Rupià.
   // OSM Nominatim administrative relation 344927, retrieved 2026-12-03,
@@ -615,6 +622,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Seven Island / Revenant proposal UUIDs; absent events add no markers.
+  { eventId: "d0b2746b-894e-4693-b5cb-70b01d829668", placeId: "corfu_island" },
+  { eventId: "06753210-e039-4951-ad87-dc79e8d1acbe", placeId: "lappeenranta" },
   // Bayreuther proposal: sql/bayreuther-bierbrauerei/bayreuther-research.json.
   // The brewery history and the municipal 1891 guide locate the original site
   // on the Herzog in Bayreuth. Reuse the city reference, not a modern plant pin.
