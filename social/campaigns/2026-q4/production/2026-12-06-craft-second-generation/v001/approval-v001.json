@@ -1,0 +1,18 @@
+{
+  "owner_message": "Push and publish",
+  "recorded_on": "2026-12-06",
+  "scope": "Exact presented v001 Reel, cover, caption and one Story approved for the social campaign package and Git push. Instagram publication is manual by the owner.",
+  "approved_assets_sha256": {
+    "reel.mp4": "527bd057010412ed949922ea4398fc200ea1f5c3f47ffb085a756fe8b833e0ba",
+    "cover.png": "de268c8079a09d1ec2b0c6a97d9f3573f522367a35c9dd4f49dd4c224e26da0d",
+    "story.png": "1648bb4866dc00fc15571cbb08c8284f0c22b0bd56bd1a736e6dee3edcec4547",
+    "caption.md": "79970ab20f0e7ab0b97bdbcb2c428b3ea586b66af293530477dd19acc8fa7b72"
+  },
+  "instagram_account": "beerchronicles.timeline",
+  "actual_publication_confirmed": false,
+  "supabase_actions_authorized": false,
+  "cockpit_changes_authorized": false,
+  "owner_clarification": "the reel will be published by myself as usual on Insta. Put in the socila campaign folder as usual",
+  "publishing_owner": "user",
+  "automatic_publishing_authorized": false
+}
