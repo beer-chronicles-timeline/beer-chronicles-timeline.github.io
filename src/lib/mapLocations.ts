@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Blackout Brewing: sql/blackout-brewing/blackout-research.json. Contemporary
+  // launch reports locate the April 5, 2019 event in Cluj-Napoca. OSM Nominatim
+  // administrative relation 3277038, retrieved 2026-12-06, supplies a city
+  // reference, not an exact launch-venue or brewery-building position.
+  cluj_napoca: { name: "Cluj-Napoca, Romania", latitude: 46.7693790, longitude: 23.5899542, precision: "city", locationRole: "City hosting Blackout Brewing’s public own-range launch at Planetarium; city reference" },
   // Seven Island / Revenant: sql/seven-island-revenant/brewery-entries-research.json.
   // Contemporary reports locate Seven Island's 2017 home on Corfu and the
   // brewing of Revenant's debut beer in Lappeenranta. OSM Nominatim references
@@ -622,6 +627,8 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Blackout proposal UUID; the absent event produces no marker.
+  { eventId: "0755b205-7e68-49eb-bfe5-36028212284f", placeId: "cluj_napoca" },
   // Fixed Seven Island / Revenant proposal UUIDs; absent events add no markers.
   { eventId: "d0b2746b-894e-4693-b5cb-70b01d829668", placeId: "corfu_island" },
   { eventId: "06753210-e039-4951-ad87-dc79e8d1acbe", placeId: "lappeenranta" },
