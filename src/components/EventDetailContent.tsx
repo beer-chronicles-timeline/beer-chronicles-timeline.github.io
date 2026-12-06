@@ -12,6 +12,7 @@ import { getStorylinesForEvent } from "@/lib/eventStorylines";
 import { getStorylineHref } from "@/lib/storylines";
 import {
   getSourceLinkLabel,
+  getSourceLinkRel,
   normalizeSourceUrl,
   parseSourceCitations,
 } from "@/lib/sourceCitations";
@@ -219,7 +220,7 @@ export default function EventDetailContent({
                           href={normalizeSourceUrl(url)}
                           title={url}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel={getSourceLinkRel(citation)}
                           className="break-all rounded-sm text-xs font-medium text-stone-600 underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
                         >
                           {getSourceLinkLabel(url)}

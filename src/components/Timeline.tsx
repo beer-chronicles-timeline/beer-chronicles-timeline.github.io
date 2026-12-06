@@ -97,14 +97,14 @@ function TimelineSearch({ value, onChange }: TimelineSearchProps) {
             draftValue: event.target.value,
           })
         }
-        className="h-10 w-36 rounded-full border border-gray-300 bg-white px-3 py-1 pr-10 text-base md:text-sm text-stone-700 outline-none placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:ring-stone-500"
+        className="h-10 w-36 rounded-full border border-gray-300 bg-white px-3 py-1 pr-10 text-base md:text-sm text-stone-700 outline-none placeholder:text-gray-500 focus:border-transparent focus:ring-2 focus:ring-stone-500"
       />
 
       {draftValue && (
         <button
           type="button"
           onClick={clearSearch}
-          className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-xs text-gray-400 hover:bg-stone-100 hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
+          className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-xs text-gray-500 hover:bg-stone-100 hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
           aria-label="Clear search"
         >
           ✕

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   getSourceLinkLabel,
+  getSourceLinkRel,
   normalizeSourceUrl,
   parseSourceCitations,
 } from "../src/lib/sourceCitations.ts";
@@ -128,4 +129,34 @@ test("creates readable labels and normalizes www URLs", () => {
     getSourceLinkLabel("https://www.example.com/article"),
     "View source on example.com"
   );
+});
+
+test("qualifies disclosed affiliate citations without affecting other references", () => {
+  const citations = parseSourceCitations(
+    'Book reference.\n\nhttps://amzn.to/example (affiliate link)\n\n' +
+    'Independent reference.\nhttps://example.org/article\n\n' +
+    'Organization. "A Brewery Sponsors an Event."\nhttps://example.org/sponsorship\n\n' +
+    'Book catalogue.\nhttps://www.amazon.de/dp/EXAMPLE'
+  );
+
+  assert.deepEqual(
+    citations.flatMap((citation) => citation.urls.map((url) => ({
+      url,
+      rel: getSourceLinkRel(citation),
+    }))),
+    [
+      { url: "https://amzn.to/example", rel: "noopener noreferrer sponsored" },
+      { url: "https://example.org/article", rel: "noopener noreferrer" },
+      { url: "https://example.org/sponsorship", rel: "noopener noreferrer" },
+      { url: "https://www.amazon.de/dp/EXAMPLE", rel: "noopener noreferrer" },
+    ]
+  );
+});
+
+test("recognizes an affiliate disclosure in a legacy structured citation", () => {
+  const [citation] = parseSourceCitations(JSON.stringify([
+    { title: "Book reference (Affiliate Link)", url: "https://example.org/book" },
+  ]));
+
+  assert.equal(getSourceLinkRel(citation), "noopener noreferrer sponsored");
 });

@@ -149,6 +149,16 @@ export function normalizeSourceUrl(url: string): string {
   return /^www\./i.test(url) ? `https://${url}` : url;
 }
 
+export function getSourceLinkRel(citation: SourceCitation): string {
+  // Use the explicit disclosure, including on shortened links. A source title
+  // about brewery sponsorship does not establish an affiliate relationship.
+  const affiliate = citation.text.some((text) =>
+    /\(\s*affiliate(?:\s+link)?\s*\)/i.test(text)
+  );
+
+  return affiliate ? "noopener noreferrer sponsored" : "noopener noreferrer";
+}
+
 export function getSourceLinkLabel(url: string): string {
   try {
     const hostname = new URL(normalizeSourceUrl(url)).hostname.replace(
