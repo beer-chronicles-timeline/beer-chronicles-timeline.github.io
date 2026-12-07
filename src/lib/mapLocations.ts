@@ -48,6 +48,13 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Scottish Ale coverage: sql/scottish-ale-coverage/scottish-ales-research.json.
+  // The head brewer's 1984 letter and brewery history locate Greenmantle's
+  // production in Broughton; the 2012 Best interview identifies Dunbar.
+  // OSM Nominatim settlement nodes 30271671 and 29541385, retrieved 2026-12-07,
+  // supply village/town references rather than exact brewery or launch sites.
+  broughton_scottish_borders: { name: "Broughton, Scottish Borders, Scotland", latitude: 55.6117846, longitude: -3.4097785, precision: "city", locationRole: "Village where Broughton Brewery began brewing Greenmantle; locality reference" },
+  dunbar: { name: "Dunbar, East Lothian, Scotland", latitude: 56.0021385, longitude: -2.5158237, precision: "city", locationRole: "Brewing town of Belhaven Best at its 1991 launch; town reference, not a launch-pub pin" },
   // Seoul Brewery: sql/seoul-brewery/seoul-brewery-research.json. The 2018
   // first beer release is documented at the Hapjeong brewery in Seoul.
   // OSM Nominatim administrative relation 2297418, retrieved 2026-12-07,
@@ -632,6 +639,12 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Scottish Ale proposal UUIDs; absent entries produce no markers.
+  // Edinburgh and Traquair mark brewing origins, not canning/bottling sites.
+  { eventId: "63dd4b32-65ac-49d8-9208-5f3ddfdcd542", placeId: "edinburgh", locationRole: "Brewing city of McEwan's Export at its 1975 national sales milestone; not a canning-site or sales-venue pin" },
+  { eventId: "854961d0-4179-49a3-bf04-d49d735fb40e", placeId: "broughton_scottish_borders" },
+  { eventId: "8e395f05-52b0-497c-971f-6dea5b90c400", placeId: "dunbar" },
+  { eventId: "a256dccf-be7c-4486-815a-16f355bd94bc", placeId: "traquair", locationRole: "Brewing locality of Bear Ale at its first bottled release; the bottling site is not identified" },
   // Fixed Seoul Brewery proposal UUID; absent entries produce no marker.
   { eventId: "5110b055-c06c-4874-ac8e-d966d52576da", placeId: "seoul" },
   // Fixed Blackout proposal UUID; the absent event produces no marker.
