@@ -639,6 +639,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Dark Mild proposal UUID; the award was held at Olympia in London.
+  // Reuse the host-city reference rather than an exact venue or brewery pin.
+  { eventId: "4ee21aae-ce7b-4168-8e19-510030b8608c", placeId: "london", locationRole: "Host city of the 2000 Champion Beer of Britain award at Olympia; city reference" },
   // Fixed Scottish Ale proposal UUIDs; absent entries produce no markers.
   // Edinburgh and Traquair mark brewing origins, not canning/bottling sites.
   { eventId: "63dd4b32-65ac-49d8-9208-5f3ddfdcd542", placeId: "edinburgh", locationRole: "Brewing city of McEwan's Export at its 1975 national sales milestone; not a canning-site or sales-venue pin" },
