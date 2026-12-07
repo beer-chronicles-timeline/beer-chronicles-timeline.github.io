@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Women beer sommelier champions: sql/women-beer-sommelier-champions/women-beer-sommelier-research.json.
+  // Doemens and independent local reporting locate the 2024 championship in
+  // Gräfelfing. OSM Nominatim relation 2168243, retrieved 2026-12-07,
+  // supplies a municipality reference rather than an exact Doemens-building pin.
+  graefelfing: { name: "Gräfelfing, Germany", latitude: 48.1212042, longitude: 11.4299784, precision: "city", locationRole: "Host municipality of the German Beer Sommelier Championship at Doemens; locality reference" },
   // Scottish Ale coverage: sql/scottish-ale-coverage/scottish-ales-research.json.
   // The head brewer's 1984 letter and brewery history locate Greenmantle's
   // production in Broughton; the 2012 Best interview identifies Dunbar.
@@ -639,6 +644,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Jutta Knoll proposal UUID; the assignment stays dormant until the
+  // reviewed entry exists. The competition location is distinct from Bonn.
+  { eventId: "05effdd5-1369-435a-8b22-a38c98e2b633", placeId: "graefelfing" },
   // Fixed Dark Mild proposal UUID; the award was held at Olympia in London.
   // Reuse the host-city reference rather than an exact venue or brewery pin.
   { eventId: "4ee21aae-ce7b-4168-8e19-510030b8608c", placeId: "london", locationRole: "Host city of the 2000 Champion Beer of Britain award at Olympia; city reference" },
