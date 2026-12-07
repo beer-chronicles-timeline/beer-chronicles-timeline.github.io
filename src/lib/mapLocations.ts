@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Seoul Brewery: sql/seoul-brewery/seoul-brewery-research.json. The 2018
+  // first beer release is documented at the Hapjeong brewery in Seoul.
+  // OSM Nominatim administrative relation 2297418, retrieved 2026-12-07,
+  // supplies a city reference rather than an exact brewery-building pin.
+  seoul: { name: "Seoul, South Korea", latitude: 37.5666791, longitude: 126.9782914, precision: "city", locationRole: "City of Seoul Brewery’s first beer release at its Hapjeong brewery; city reference" },
   // Blackout Brewing: sql/blackout-brewing/blackout-research.json. Contemporary
   // launch reports locate the April 5, 2019 event in Cluj-Napoca. OSM Nominatim
   // administrative relation 3277038, retrieved 2026-12-06, supplies a city
@@ -627,6 +632,8 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Seoul Brewery proposal UUID; absent entries produce no marker.
+  { eventId: "5110b055-c06c-4874-ac8e-d966d52576da", placeId: "seoul" },
   // Fixed Blackout proposal UUID; the absent event produces no marker.
   { eventId: "0755b205-7e68-49eb-bfe5-36028212284f", placeId: "cluj_napoca" },
   // Fixed Seven Island / Revenant proposal UUIDs; absent events add no markers.
