@@ -48,6 +48,14 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Lichtenhainer proposal: sql/lichtenhainer-history/lichtenhainer-research.json.
+  // The sources locate the drinking culture in Jena, the 1983/1997 brewing
+  // milestones in Wöllnitz, and the April 2022 presentation in Lichtenhain.
+  // OSM Nominatim administrative relations 62693, 3371320, and 3556555,
+  // retrieved 2026-12-08, provide locality references, not exact event sites.
+  jena: { name: "Jena, Germany", latitude: 50.9281717, longitude: 11.5879359, precision: "city", locationRole: "Documented locality of the Lichtenhainer-history milestone" },
+  woellnitz_jena: { name: "Wöllnitz, Jena, Germany", latitude: 50.9046518, longitude: 11.5937697, precision: "city", locationRole: "Documented locality of the Lichtenhainer-history milestone" },
+  lichtenhain_jena: { name: "Lichtenhain, Jena, Germany", latitude: 50.9141637, longitude: 11.5482692, precision: "city", locationRole: "Documented locality of the Lichtenhainer-history milestone" },
   // Gravensteen occupation: sql/gravensteen-occupation/gravensteen-research.json.
   // Huis van Alijn and UGentMemorie identify the occupied castle. Visit Gent
   // confirms Sint-Veerleplein 11; OSM Nominatim way 493778720, retrieved
@@ -649,6 +657,13 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Lichtenhainer proposal UUIDs; absent entries produce no markers.
+  // Jena locates the beer culture described in 1886, not an inferred laboratory.
+  // The 2022 marker identifies the presentation locality, not the brewing site.
+  { eventId: "18b15c3d-06fe-4a71-9d92-91e40cedc6d0", placeId: "jena", locationRole: "City whose Lichtenhainer drinking culture is described in the 1886 report; locality context, not an identified laboratory site" },
+  { eventId: "7deac328-9a11-42d1-bf5d-2cb95db869e9", placeId: "woellnitz_jena", locationRole: "Wöllnitz district where Brauerei Ed. Barfuss Söhne stopped brewing in 1983; locality reference" },
+  { eventId: "985eec8a-559f-4680-8b49-a7a59a815245", placeId: "woellnitz_jena", locationRole: "Wöllnitz district where Kai Michael Hoppe resumed Wöllnitzer Weißbier production at the Talschänke in 1997; locality reference" },
+  { eventId: "6f3d0167-838b-41f2-8df4-9bf05614b2f3", placeId: "lichtenhain_jena", locationRole: "Lichtenhain district where Lichtenhainer Weisse was presented in April 2022; launch locality, not a production-site pin" },
   // Fixed Gravensteen proposal UUID; absent entries produce no marker.
   { eventId: "947cca8d-9e48-4a4b-b480-6fabf59919bf", placeId: "gravensteen" },
   // Fixed Jutta Knoll proposal UUID; the assignment stays dormant until the
