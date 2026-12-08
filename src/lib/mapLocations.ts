@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Gravensteen occupation: sql/gravensteen-occupation/gravensteen-research.json.
+  // Huis van Alijn and UGentMemorie identify the occupied castle. Visit Gent
+  // confirms Sint-Veerleplein 11; OSM Nominatim way 493778720, retrieved
+  // 2026-12-08, supplies a reference point within that castle's footprint.
+  gravensteen: { name: "Gravensteen (Castle of the Counts), Ghent, Belgium", latitude: 51.0571809, longitude: 3.7207652, precision: "exact", locationRole: "Castle occupied by Ghent students on November 16, 1949" },
   // Women beer sommelier champions: sql/women-beer-sommelier-champions/women-beer-sommelier-research.json.
   // Doemens and independent local reporting locate the 2024 championship in
   // Gräfelfing. OSM Nominatim relation 2168243, retrieved 2026-12-07,
@@ -644,6 +649,8 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Gravensteen proposal UUID; absent entries produce no marker.
+  { eventId: "947cca8d-9e48-4a4b-b480-6fabf59919bf", placeId: "gravensteen" },
   // Fixed Jutta Knoll proposal UUID; the assignment stays dormant until the
   // reviewed entry exists. The competition location is distinct from Bonn.
   { eventId: "05effdd5-1369-435a-8b22-a38c98e2b633", placeId: "graefelfing" },
