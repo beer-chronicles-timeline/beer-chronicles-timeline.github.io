@@ -396,7 +396,7 @@ export default function SourcesPage() {
             </a>, 
             Nicole Renken, 
             Simon Stevens, 
-            Johannes Thürauf, and{" "}
+            Johannes Thürauf, {" "}
             <a
               href="http://www.brauerstern.de/"
               target="_blank"
@@ -412,7 +412,15 @@ export default function SourcesPage() {
               className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
             >
               Schlenkerla
-            </a>)
+            </a>), and{" "}
+            <a
+              href="https://www.instagram.com/diebierologin/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            >
+              Julia Trunz
+            </a>
             {" "}for their valuable feedback during the development of this
             website.
           </p>
