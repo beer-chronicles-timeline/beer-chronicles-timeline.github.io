@@ -280,6 +280,15 @@ export const STORYLINES: Storyline[] = [
     tagNames: ["Italy"],
     featuredEventId: "af607e05-c072-4b9b-8b98-4d8d44c337da",
   },
+  {
+    slug: "christmas-beer",
+    sectionId: "styles-and-traditions",
+    title: "Christmas Beer",
+    description:
+      "Explore Christmas beer through Belgian brewing, American seasonal ales, Brazilian holiday releases, and the stories behind festive beer marketing.",
+    tagNames: ["Christmas Beer"],
+    featuredEventId: "89e0bea5-399f-48c4-b14b-9e14861fc8ce",
+  },
 
   {
     slug: "measurement-and-quality-control",

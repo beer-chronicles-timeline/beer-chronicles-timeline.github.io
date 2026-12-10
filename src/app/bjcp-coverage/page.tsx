@@ -47,6 +47,7 @@ export default async function BjcpCoveragePage() {
         <section aria-labelledby="bjcp-coverage-heading">
           <h1 id="bjcp-coverage-heading" className="font-serif text-3xl font-semibold text-stone-900">BJCP Coverage</h1>
           <p className="mt-4 leading-7 text-stone-700">Explore the beer styles in the <a href={BJCP_2021_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="rounded-sm underline underline-offset-2 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500">BJCP 2021 Beer Style Guidelines</a> and their related entries in <span className="whitespace-nowrap">Beer Chronicles.</span></p>
+          <p className="mt-3 leading-7 text-stone-700">Christmas beers span several styles. Follow their seasonal traditions and marketing stories in the <Link href="/storylines/christmas-beer" className="rounded-sm underline underline-offset-2 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500">Christmas Beer Storyline</Link>.</p>
         </section>
         <BjcpCoverageExplorer categories={buildBjcpCoverage(events)} />
         <Footer />

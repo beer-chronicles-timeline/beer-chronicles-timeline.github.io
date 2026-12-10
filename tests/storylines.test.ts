@@ -67,7 +67,7 @@ test("every Storyline uses its existing editorial description as an introduction
 });
 
 test("the Storyline collection includes the labor and consolidation narratives", () => {
-  assert.equal(STORYLINES.length, 40);
+  assert.equal(STORYLINES.length, 41);
 
   const labor = STORYLINES.find(
     ({ slug }) => slug === "beer-labor-and-workers"

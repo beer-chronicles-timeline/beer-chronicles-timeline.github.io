@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Het Anker: sql/gouden-carolus/gouden-carolus-research.json. The brewery
+  // history and product sources locate the 1872 and 2002 milestones in Mechelen.
+  // OSM Nominatim relation 412864, retrieved 2026-12-09, supplies a city
+  // reference rather than an exact historic brewery-building position.
+  mechelen: { name: "Mechelen, Belgium", latitude: 51.0281381, longitude: 4.4803453, precision: "city", locationRole: "City of the documented Het Anker brewing milestone" },
   // Lichtenhainer proposal: sql/lichtenhainer-history/lichtenhainer-research.json.
   // The sources locate the drinking culture in Jena, the 1983/1997 brewing
   // milestones in Wöllnitz, and the April 2022 presentation in Lichtenhain.
@@ -657,6 +662,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed Het Anker proposal UUIDs; absent entries produce no markers.
+  { eventId: "261b2567-5195-4e00-bf52-76431aca3a11", placeId: "mechelen", locationRole: "City of the brewery acquired by the Van Breedam family in 1872; city reference" },
+  { eventId: "89e0bea5-399f-48c4-b14b-9e14861fc8ce", placeId: "mechelen", locationRole: "Brewing city of the 2002 Gouden Carolus Christmas revival; city reference" },
   // Fixed Lichtenhainer proposal UUIDs; absent entries produce no markers.
   // Jena locates the beer culture described in 1886, not an inferred laboratory.
   // The 2022 marker identifies the presentation locality, not the brewing site.
