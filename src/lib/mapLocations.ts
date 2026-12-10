@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Elisa Raus: sql/elisa-raus/elisa-raus-research.json. Doemens and a
+  // finalist's account locate the 2019 world championship in Rimini.
+  // OSM Nominatim city relation 42791, retrieved 2026-12-10, supplies a
+  // locality reference rather than an exact Grand Hotel building position.
+  rimini: { name: "Rimini, Italy", latitude: 44.0593886, longitude: 12.5684371, precision: "city", locationRole: "Host city of the 2019 World Championship of Beer Sommeliers" },
   // Het Anker: sql/gouden-carolus/gouden-carolus-research.json. The brewery
   // history and product sources locate the 1872 and 2002 milestones in Mechelen.
   // OSM Nominatim relation 412864, retrieved 2026-12-09, supplies a city
@@ -677,6 +682,8 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   // Fixed Jutta Knoll proposal UUID; the assignment stays dormant until the
   // reviewed entry exists. The competition location is distinct from Bonn.
   { eventId: "05effdd5-1369-435a-8b22-a38c98e2b633", placeId: "graefelfing" },
+  // Fixed Elisa Raus proposal UUID; absent entries produce no marker.
+  { eventId: "c0533c42-c991-4db0-b842-b23971694733", placeId: "rimini", locationRole: "City hosting the World Championship of Beer Sommeliers won by Elisa Raus" },
   // Fixed Dark Mild proposal UUID; the award was held at Olympia in London.
   // Reuse the host-city reference rather than an exact venue or brewery pin.
   { eventId: "4ee21aae-ce7b-4168-8e19-510030b8608c", placeId: "london", locationRole: "Host city of the 2000 Champion Beer of Britain award at Olympia; city reference" },
