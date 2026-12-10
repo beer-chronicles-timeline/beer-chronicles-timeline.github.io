@@ -818,6 +818,9 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "dba04823-2fb0-430c-a531-ee31c38c72ff", placeId: "anzegem", locationRole: "Town where ’t Verzet began operating its own brewery" },
   { eventId: "83e4eeb6-8591-4319-b143-091117c68fff", placeId: "melle_belgium", locationRole: "Town where Leon Huyghe acquired the existing brewery" },
   { eventId: "caef868d-1daa-4545-bf12-64d344e34752", placeId: "melle_belgium", locationRole: "Town where Delirium Tremens was first brewed at Huyghe" },
+  // Delirium Christmas: Huyghe's 2000 chronology; city reference, not an exact
+  // brewery-building pin. Dormant until the reviewed event is supplied.
+  { eventId: "6ae5636f-5c4e-4bbb-bc5b-0a70e02388a2", placeId: "melle_belgium", locationRole: "Town where Huyghe introduced and brewed Delirium Christmas" },
   { eventId: "be050728-4b0e-45d3-8dd0-a2ec79895c58", placeId: "reckendorf", locationRole: "Town where Georg Dirauf leased the brewery and inn" },
   { eventId: "c15c65c1-820c-4c8e-af88-fbd7d7e5917c", placeId: "merkendorf_memmelsdorf", locationRole: "Village where the Hummel family acquired its brewing property" },
   { eventId: "af2f914c-b820-4224-a980-9c52a066badf", placeId: "burgkunstadt", locationRole: "Town whose communal brewhouse supported the Günther brothers’ first brewing" },
