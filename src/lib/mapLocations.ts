@@ -667,6 +667,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Lolev Beer: sql/lolev-beer/lolev-research.json documents the 2022 opening
+  // in Lawrenceville. Reuse Pittsburgh's city reference, not an exact site pin.
+  { eventId: "21ee7141-4fad-4d85-a7d1-67bf7007aef0", placeId: "pittsburgh", locationRole: "City where Lolev Beer opened its brewery and taproom on December 2, 2022; city reference" },
   // Fixed Het Anker proposal UUIDs; absent entries produce no markers.
   { eventId: "261b2567-5195-4e00-bf52-76431aca3a11", placeId: "mechelen", locationRole: "City of the brewery acquired by the Van Breedam family in 1872; city reference" },
   { eventId: "89e0bea5-399f-48c4-b14b-9e14861fc8ce", placeId: "mechelen", locationRole: "Brewing city of the 2002 Gouden Carolus Christmas revival; city reference" },
