@@ -283,10 +283,11 @@ export const STORYLINES: Storyline[] = [
   {
     slug: "christmas-beer",
     sectionId: "styles-and-traditions",
-    title: "Christmas Beer",
+    title: "Christmas and Winter Beers",
     description:
-      "Explore Christmas beer through Belgian brewing, American seasonal ales, Brazilian holiday releases, and the stories behind festive beer marketing.",
-    tagNames: ["Christmas Beer"],
+      "Explore distinct Nordic Yule and Christmas brewing customs, British winter strong ales, Belgian festive beer, German Christmas Bock, and American seasonal brewing, alongside Brazilian holiday releases and modern marketing rituals. Their histories intersect at documented points and retain different roots.",
+    tagNames: ["Christmas Beer", "Winter Beer"],
+    tagMode: "any",
     featuredEventId: "89e0bea5-399f-48c4-b14b-9e14861fc8ce",
   },
 

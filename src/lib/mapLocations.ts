@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Christmas and winter beer proposal: sql/christmas-winter-beers-2026-12-11/proposal.json.
+  // Historical sources establish the cities; Wikipedia coordinate references,
+  // inspected December 11, 2026, locate the cities rather than brewery buildings.
+  charleroi: { name: "Charleroi, Belgium", latitude: 50.40806, longitude: 4.4475, precision: "city", locationRole: "City of the documented Christmas beer advertisement" },
+  ludwigshafen: { name: "Ludwigshafen am Rhein, Germany", latitude: 49.48111, longitude: 8.43528, precision: "city", locationRole: "Brewing city named in the Weihnachtsbock advertisement" },
   // Elisa Raus: sql/elisa-raus/elisa-raus-research.json. Doemens and a
   // finalist's account locate the 2019 world championship in Rimini.
   // OSM Nominatim city relation 42791, retrieved 2026-12-10, supplies a
@@ -667,6 +672,13 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed UUIDs shared with the six-entry seasonal-beer SQL proposal.
+  { eventId: "aa6010a0-01fb-48b5-8e5a-e1a15f873376", placeId: "norway", locationRole: "Country reference for the western Norwegian Gulathing legal tradition; not an enactment site" },
+  { eventId: "a5d0eb5a-1f5b-4b21-9c41-1c83dc42e7a9", placeId: "charleroi", locationRole: "City of the cafés advertising Christmas beer in 1896; city reference" },
+  { eventId: "0e9f3037-dee0-4e84-9776-544a71993a70", placeId: "ludwigshafen", locationRole: "City of the Bürgerbräu brewery named in the Christmas Bock advertisement; city reference" },
+  { eventId: "0538a37b-f3ab-465f-9b0e-983a964f35b1", placeId: "london", locationRole: "City reference for Young’s Ram Brewery in Wandsworth; not an exact brewery pin" },
+  { eventId: "bf7bffb7-a45c-4f9c-9cf2-777fb4b84d99", placeId: "chico", locationRole: "Brewing city of Sierra Nevada Celebration’s 1981 introduction; city reference" },
+  { eventId: "603c553a-7de8-4820-b0c9-19f1276f7a78", placeId: "denmark", locationRole: "Country scope of the coordinated J-dag Christmas beer release ritual" },
   // Lolev Beer: sql/lolev-beer/lolev-research.json documents the 2022 opening
   // in Lawrenceville. Reuse Pittsburgh's city reference, not an exact site pin.
   { eventId: "21ee7141-4fad-4d85-a7d1-67bf7007aef0", placeId: "pittsburgh", locationRole: "City where Lolev Beer opened its brewery and taproom on December 2, 2022; city reference" },
