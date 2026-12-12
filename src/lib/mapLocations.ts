@@ -48,6 +48,12 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Approved follow-up: sql/christmas-winter-beers-2026-12-12/proposal.json.
+  // Historical sources establish the cities. Wikipedia coordinate references
+  // inspected December 12, 2026 locate cities, not exact brewery buildings.
+  zurich: { name: "Zurich, Switzerland", latitude: 47.37444, longitude: 8.54111, precision: "city", locationRole: "City of the original Samichlaus brewing milestone" },
+  boston: { name: "Boston, Massachusetts, United States", latitude: 42.36028, longitude: -71.05778, precision: "city", locationRole: "City of Harpoon Winter Warmer’s introduction" },
+  cleveland: { name: "Cleveland, Ohio, United States", latitude: 41.4992, longitude: -81.6947, precision: "city", locationRole: "City of Great Lakes Christmas Ale’s introduction" },
   // Christmas and winter beer proposal: sql/christmas-winter-beers-2026-12-11/proposal.json.
   // Historical sources establish the cities; Wikipedia coordinate references,
   // inspected December 11, 2026, locate the cities rather than brewery buildings.
@@ -672,6 +678,12 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Fixed UUIDs shared with the five-entry approved seasonal follow-up.
+  { eventId: "572de776-7e71-4067-b4c5-cd2eb92e805e", placeId: "london", locationRole: "Publication city of Herrick’s Hesperides in 1648; city reference, not an origin site for wassailing" },
+  { eventId: "4679db7c-625f-47db-afd2-4f2e36443e90", placeId: "london", locationRole: "Publication city of A Christmas Carol in 1843; city reference, not a fictional party location" },
+  { eventId: "b16a25a1-466d-4977-a69e-1beb9097edf1", placeId: "zurich", locationRole: "City of Hürlimann’s original Samichlaus launch; not its later Austrian production site" },
+  { eventId: "3d15ac1c-9b02-4d12-8202-97d589065875", placeId: "boston", locationRole: "Brewing city of Harpoon Winter Warmer at its 1988 introduction; city reference" },
+  { eventId: "4008dcde-33ad-4eab-a8e4-aa3f6c75348a", placeId: "cleveland", locationRole: "City of Great Lakes Christmas Ale’s 1992 introduction; city reference, not a later production-facility pin" },
   // Fixed UUIDs shared with the six-entry seasonal-beer SQL proposal.
   { eventId: "aa6010a0-01fb-48b5-8e5a-e1a15f873376", placeId: "norway", locationRole: "Country reference for the western Norwegian Gulathing legal tradition; not an enactment site" },
   { eventId: "a5d0eb5a-1f5b-4b21-9c41-1c83dc42e7a9", placeId: "charleroi", locationRole: "City of the cafés advertising Christmas beer in 1896; city reference" },
