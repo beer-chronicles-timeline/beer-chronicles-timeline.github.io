@@ -48,6 +48,8 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Bradford city coordinates from https://en.wikipedia.org/wiki/Bradford (December 13, 2026).
+  bradford: { name: "Bradford, England", latitude: 53.79444, longitude: -1.75194, precision: "city", locationRole: "City where Northern Monk held its launch at The Sparrow" },
   // Approved follow-up: sql/christmas-winter-beers-2026-12-12/proposal.json.
   // Historical sources establish the cities. Wikipedia coordinate references
   // inspected December 12, 2026 locate cities, not exact brewery buildings.
@@ -678,6 +680,8 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "13d87082-a30d-420e-afd1-187ef21fbb30", placeId: "tartu", locationRole: "City of the Pühaste brewery behind the Silver Series" },
+  { eventId: "9df03796-1ee9-422b-a352-cfdc18372802", placeId: "bradford" },
   // Fixed UUIDs shared with the five-entry approved seasonal follow-up.
   { eventId: "572de776-7e71-4067-b4c5-cd2eb92e805e", placeId: "london", locationRole: "Publication city of Herrick’s Hesperides in 1648; city reference, not an origin site for wassailing" },
   { eventId: "4679db7c-625f-47db-afd2-4f2e36443e90", placeId: "london", locationRole: "Publication city of A Christmas Carol in 1843; city reference, not a fictional party location" },
