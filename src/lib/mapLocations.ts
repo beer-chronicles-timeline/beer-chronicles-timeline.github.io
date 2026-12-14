@@ -680,6 +680,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "1f4fc1fa-245e-4848-a7e1-e9df2f433d8e", placeId: "stavanger", locationRole: "City where Salikatt Bryggeri was founded in 2015" },
   { eventId: "3f4e4e7b-5a25-42ed-be7d-f90d2b9f3640", placeId: "brazil", locationRole: "Country of Abracerva, which held its 2020 election online" },
   { eventId: "13d87082-a30d-420e-afd1-187ef21fbb30", placeId: "tartu", locationRole: "City of the Pühaste brewery behind the Silver Series" },
   { eventId: "9df03796-1ee9-422b-a352-cfdc18372802", placeId: "bradford" },
