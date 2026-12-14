@@ -48,6 +48,8 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Town coordinates from https://en.wikipedia.org/wiki/Zevenbergen (December 14, 2026).
+  zevenbergen: { name: "Zevenbergen, Netherlands", latitude: 51.64528, longitude: 4.59972, precision: "city", locationRole: "Town where Brouwerij Halve Tamme was founded" },
   // Bradford city coordinates from https://en.wikipedia.org/wiki/Bradford (December 13, 2026).
   bradford: { name: "Bradford, England", latitude: 53.79444, longitude: -1.75194, precision: "city", locationRole: "City where Northern Monk held its launch at The Sparrow" },
   // Approved follow-up: sql/christmas-winter-beers-2026-12-12/proposal.json.
@@ -680,6 +682,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "fae6a324-d48f-4538-b4dc-6d8bf0aa130a", placeId: "zevenbergen" },
   { eventId: "1f4fc1fa-245e-4848-a7e1-e9df2f433d8e", placeId: "stavanger", locationRole: "City where Salikatt Bryggeri was founded in 2015" },
   { eventId: "3f4e4e7b-5a25-42ed-be7d-f90d2b9f3640", placeId: "brazil", locationRole: "Country of Abracerva, which held its 2020 election online" },
   { eventId: "13d87082-a30d-420e-afd1-187ef21fbb30", placeId: "tartu", locationRole: "City of the Pühaste brewery behind the Silver Series" },
