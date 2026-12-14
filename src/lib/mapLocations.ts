@@ -48,6 +48,8 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // City coordinates from https://en.wikipedia.org/wiki/Set%C3%BAbal (December 14, 2026).
+  setubal: { name: "Setúbal, Portugal", latitude: 38.524306, longitude: -8.892611, precision: "city", locationRole: "City where Ophiussa Brewing Company launched" },
   // Town coordinates from https://en.wikipedia.org/wiki/Zevenbergen (December 14, 2026).
   zevenbergen: { name: "Zevenbergen, Netherlands", latitude: 51.64528, longitude: 4.59972, precision: "city", locationRole: "Town where Brouwerij Halve Tamme was founded" },
   // Bradford city coordinates from https://en.wikipedia.org/wiki/Bradford (December 13, 2026).
@@ -682,6 +684,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "d87d432e-20b0-4786-86fa-c34f531dd20e", placeId: "setubal" },
   { eventId: "fae6a324-d48f-4538-b4dc-6d8bf0aa130a", placeId: "zevenbergen" },
   { eventId: "1f4fc1fa-245e-4848-a7e1-e9df2f433d8e", placeId: "stavanger", locationRole: "City where Salikatt Bryggeri was founded in 2015" },
   { eventId: "3f4e4e7b-5a25-42ed-be7d-f90d2b9f3640", placeId: "brazil", locationRole: "Country of Abracerva, which held its 2020 election online" },
