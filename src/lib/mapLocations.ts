@@ -48,6 +48,16 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // City reference from https://en.wikipedia.org/wiki/Groningen (December 14, 2026).
+  groningen: { name: "Groningen, Netherlands", latitude: 53.21889, longitude: 6.5675, precision: "city", locationRole: "City of Folkingebrew’s first public beer presentation" },
+  // City reference from https://en.wikipedia.org/wiki/Rio_de_Janeiro (December 14, 2026).
+  rio_de_janeiro: { name: "Rio de Janeiro, Brazil", latitude: -22.91111, longitude: -43.20556, precision: "city", locationRole: "City where Cervejaria Octopus launched its brand" },
+  // City reference from https://en.wikipedia.org/wiki/Purcellville,_Virginia (December 14, 2026).
+  purcellville: { name: "Purcellville, Virginia, United States", latitude: 39.13444, longitude: -77.71111, precision: "city", locationRole: "Town where Adroit Theory opened its brewery and tasting room" },
+  // City reference from https://en.wikipedia.org/wiki/Dania_Beach,_Florida (December 14, 2026).
+  dania_beach: { name: "Dania Beach, Florida, United States", latitude: 26.05778, longitude: -80.1375, precision: "city", locationRole: "City where 3 Sons opened its brewery and tasting room" },
+  // City reference from https://en.wikipedia.org/wiki/Caxias_do_Sul (December 14, 2026).
+  caxias_do_sul: { name: "Caxias do Sul, Brazil", latitude: -29.16778, longitude: -51.17889, precision: "city", locationRole: "City where Salvador Brewing opened its first brewpub" },
   // City coordinates from https://en.wikipedia.org/wiki/Set%C3%BAbal (December 14, 2026).
   setubal: { name: "Setúbal, Portugal", latitude: 38.524306, longitude: -8.892611, precision: "city", locationRole: "City where Ophiussa Brewing Company launched" },
   // Town coordinates from https://en.wikipedia.org/wiki/Zevenbergen (December 14, 2026).
@@ -684,6 +694,11 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "95b2f9e4-dd30-4c12-99bb-0602fa71d4a1", placeId: "groningen" },
+  { eventId: "7342e1f8-f14d-48f5-ace8-e3976461c235", placeId: "rio_de_janeiro" },
+  { eventId: "301caebc-ecea-48bb-9498-1e62d5945cf0", placeId: "purcellville" },
+  { eventId: "d1e97865-596d-4bec-95cf-a07fbeff9e30", placeId: "dania_beach" },
+  { eventId: "9e72b284-128f-4ad7-8d62-514e4a272467", placeId: "caxias_do_sul" },
   { eventId: "d87d432e-20b0-4786-86fa-c34f531dd20e", placeId: "setubal" },
   { eventId: "fae6a324-d48f-4538-b4dc-6d8bf0aa130a", placeId: "zevenbergen" },
   { eventId: "1f4fc1fa-245e-4848-a7e1-e9df2f433d8e", placeId: "stavanger", locationRole: "City where Salikatt Bryggeri was founded in 2015" },
