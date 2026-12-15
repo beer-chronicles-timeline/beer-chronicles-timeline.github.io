@@ -3780,6 +3780,328 @@
         "detail": null,
         "fragmentStatus": "not-applicable"
       }
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10133815/",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": null,
+        "detail": "Automated-client challenge or access-denied page returned with a successful HTTP status.",
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://api.pageplace.de/preview/DT0400.9781501513121_A39568170/preview-9781501513121_A39568170.pdf#page=18",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed the PDF page target during the December 15, 2026 review. User-confirmed current state. Codex also verified the cited page in the downloaded PDF.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": null,
+        "detail": "Fragment could not be verified (non-HTML response, truncated body, unsupported entity, or access barrier).",
+        "fragmentStatus": "unverified"
+      }
+    },
+    {
+      "url": "https://www.uspto.gov/web/trademarks/tmog/20050802_OG.pdf#page=621",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed the PDF page target during the December 15, 2026 review. User-confirmed current state. Codex also verified the cited page in the downloaded PDF.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": null,
+        "detail": "Fragment could not be verified (non-HTML response, truncated body, unsupported entity, or access barrier).",
+        "fragmentStatus": "unverified"
+      }
+    },
+    {
+      "url": "https://greatermanchester.camra.org.uk/wp-content/uploads/WD109.pdf#page=16",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed the PDF page target during the December 15, 2026 review. User-confirmed current state. Codex also verified the cited page in the downloaded PDF.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": null,
+        "detail": "Fragment could not be verified (non-HTML response, truncated body, unsupported entity, or access barrier).",
+        "fragmentStatus": "unverified"
+      }
+    },
+    {
+      "url": "https://ssm.camra.org.uk/dl.php?id=190367#page=1",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed the PDF page target during the December 15, 2026 review. User-confirmed current state. Codex also verified the cited page in the downloaded PDF.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": "https://www.ssm.camra.org.uk/dl.php?id=190367",
+        "detail": "Fragment could not be verified (non-HTML response, truncated body, unsupported entity, or access barrier).",
+        "fragmentStatus": "unverified"
+      }
+    },
+    {
+      "url": "https://www.bayreuth.de/wp-content/uploads/2019/02/Bayreuth-Wegweiser-1891.pdf#page=26",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed the PDF page target during the December 15, 2026 review. User-confirmed current state. Codex also verified the cited page in the downloaded PDF.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": null,
+        "detail": "Fragment could not be verified (non-HTML response, truncated body, unsupported entity, or access barrier).",
+        "fragmentStatus": "unverified"
+      }
+    },
+    {
+      "url": "https://www.breweryhistory.com/newsletter/NL105_June2024forwebsite.pdf#page=11",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed the PDF page target during the December 15, 2026 review. User-confirmed current state. Codex also verified the cited page in the downloaded PDF.",
+      "expectedFinding": {
+        "status": "needs-review",
+        "httpStatus": 200,
+        "finalUrl": null,
+        "detail": "Fragment could not be verified (non-HTML response, truncated body, unsupported entity, or access barrier).",
+        "fragmentStatus": "unverified"
+      }
+    },
+    {
+      "url": "https://kompaanbier.nl/about/",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://archives.bruxelles.be/sous-les-paves-la-senne",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "network-error",
+        "httpStatus": null,
+        "finalUrl": null,
+        "detail": "fetch failed (unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca)",
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://def.finanze.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+35&codiceOrdinamento=200003500000000&id=%7BF2DF1F29-D478-4C9D-AED1-6F46E8EA20CA%7D",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "network-error",
+        "httpStatus": null,
+        "finalUrl": null,
+        "detail": "fetch failed (unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca)",
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://doi.org/10.3368/aeh.51.1.48",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": "https://aeh.uwpress.org/lookup/doi/10.3368/aeh.51.1.48",
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/j.2050-0416.2008.tb00777.x",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.academia.edu/11075005/Boire_et_manger_num%C3%A9ro_sp%C3%A9cial_des_Cahiers_de_la_Fonderie_40_juin_2009_",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.brejas.com.br/cervejaria/microcervejaria/captain-brew-cervejaria",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.doria.fi/bitstream/10024/51778/1/fv12541.pdf",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033397406",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000357138",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.maine.gov/legis/general/history/hstry8.htm",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.munich.travel/artikel/essen-trinken/sieben-fakten-hofbraeuhaus",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.portal.hr/novosti/aktualnosti/34286-hrvoje-pastar-covjek-koji-je-ljubav-prema-pivu-pretvorio-u-posao",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.state.lib.la.us/empowerlibrary/new_books_july2003.pdf",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "network-error",
+        "httpStatus": null,
+        "finalUrl": null,
+        "detail": "fetch failed (unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca)",
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.ufficiocamerale.it/3913/luppolo-di-mare-societa-semplice-societa-agricola",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "blocked",
+        "httpStatus": 403,
+        "finalUrl": null,
+        "detail": null,
+        "fragmentStatus": "not-applicable"
+      }
+    },
+    {
+      "url": "https://www.washingtonpost.com/archive/lifestyle/food/1983/11/16/a-twist-on-tradition-the-right-beer-dish-by-dish/7baf1e3b-1747-4f80-9391-fe317e46aad5/",
+      "reviewedOn": "2026-12-15",
+      "reviewAfter": "2027-06-13",
+      "reviewedBy": "site owner",
+      "note": "Site owner confirmed access during the December 15, 2026 source-link review. User-confirmed current state; not independently verified by Codex.",
+      "expectedFinding": {
+        "status": "transient-error",
+        "httpStatus": null,
+        "finalUrl": null,
+        "detail": "The operation was aborted due to timeout",
+        "fragmentStatus": "not-applicable"
+      }
     }
   ]
 }
