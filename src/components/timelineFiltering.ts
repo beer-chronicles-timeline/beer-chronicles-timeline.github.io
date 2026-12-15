@@ -11,6 +11,53 @@ import { getStorylineBySlug } from "@/lib/storylines";
 
 export type TagFilterMode = "all" | "any";
 
+// Keep ordinary prefixes useful while typing, but avoid "ale" in "Alex"
+// and "USA" in "usage". Match plurals of the beer terms as well.
+const wholeWordTerms = new Set(["ale", "ipa", "esb", "usa"]);
+
+function searchWords(text: string): string[] {
+  return normalizeSearchText(text).match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+function matchesWord(words: string[], token: string): boolean {
+  if (wholeWordTerms.has(token)) {
+    return words.includes(token) || (token !== "usa" && words.includes(token + "s"));
+  }
+  return words.some((word) => word.startsWith(token));
+}
+
+function createTimelineSearch(query: string, tagNamesById: Map<string, string>) {
+  const tokens = searchWords(query);
+  if (!tokens.length) {
+    // A symbol-only query such as "&" should still search for that literal.
+    const literal = query.trim();
+    return (event: TimelineEvent) =>
+      !literal || event.title.includes(literal) || !!event.description?.includes(literal);
+  }
+
+  // Only a complete tag can supply words missing from the text. For example,
+  // "United Kingdom" can match the tag, but "United" alone cannot.
+  const phrase = ` ${tokens.join(" ")} `;
+  const matchingTagWords = new Map<string, string[]>();
+  function tagMatches(tag: Tag, token: string) {
+    const name = tag.name || tagNamesById.get(tag.id) || "";
+    let words = matchingTagWords.get(name);
+    if (!words) {
+      const parts = searchWords(name);
+      words = phrase.includes(` ${parts.join(" ")} `) ? parts : [];
+      matchingTagWords.set(name, words);
+    }
+    return words.includes(token);
+  }
+
+  return (event: TimelineEvent) => {
+    const words = searchWords(`${event.title} ${event.description ?? ""}`);
+    return tokens.every((token) =>
+      matchesWord(words, token) || event.tags?.some((tag) => tagMatches(tag, token))
+    );
+  };
+}
+
 type FilterTimelineEventsArgs = {
   events: TimelineEvent[];
   activeCategory: string | null;
@@ -38,7 +85,7 @@ export function filterTimelineEvents({
 }: FilterTimelineEventsArgs): TimelineEvent[] {
   const storyline = storylineSlug ? getStorylineBySlug(storylineSlug) : undefined;
   const tagNamesById = new Map(urlTags.map((tag) => [tag.id, tag.name]));
-  const tokens = normalizeSearchText(searchQuery).split(/\s+/).filter(Boolean);
+  const matchesSearch = createTimelineSearch(searchQuery, tagNamesById);
   const filtered = events.filter((event) => {
     if (storyline) {
       // The initial homepage preview has tag IDs but omits most tag names.
@@ -81,20 +128,7 @@ export function filterTimelineEvents({
       }
     }
 
-    if (tokens.length > 0) {
-      const title = normalizeSearchText(event.title || "");
-      const description = normalizeSearchText(event.description || "");
-
-      const allTokensMatch = tokens.every(
-        (token) => title.includes(token) || description.includes(token)
-      );
-
-      if (!allTokensMatch) {
-        return false;
-      }
-    }
-
-    return true;
+    return matchesSearch(event);
   });
 
   return filtered.sort(

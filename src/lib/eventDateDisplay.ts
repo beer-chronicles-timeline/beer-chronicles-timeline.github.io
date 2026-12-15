@@ -153,6 +153,29 @@ const REVIEWED_APPROXIMATE_DATES: readonly ReviewedEventDate[] = [
 const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
   datePrecision: DatePrecision;
 })[] = [
+  // Dietrich et al. (2019), doi:10.1371/journal.pone.0215214, date the
+  // cereal-processing context to these millennia. Brewing remains uncertain.
+  {
+    eventId: "30c2c88a-a0af-4ddb-9c92-61726dd04126",
+    timelineYear: -9600,
+    datePrecision: "century",
+    descriptionPrefix: "During excavations at Göbekli Tepe in southeastern Anatolia,",
+    label: "10th–9th millennia BCE",
+  },
+  {
+    eventId: "c9287f0d-4968-491d-b6d8-abb83ce5e51d",
+    timelineYear: -6800,
+    datePrecision: "century",
+    descriptionPrefix: "By approximately 7000–6600 BCE, people at Jiahu",
+    label: "ca. 7000–6600 BCE",
+  },
+  {
+    eventId: "8d3c9f41-6b72-4c8e-a6e5-1f9b27d043ac",
+    timelineYear: -3600,
+    datePrecision: "decade",
+    descriptionPrefix: "Around 3600 BCE, brewers at Hierakonpolis",
+    label: "ca. 3600 BCE",
+  },
   {
     eventId: "62fd544d-9240-4e6b-8787-7aa72be3b5b6",
     timelineYear: 990,

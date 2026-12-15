@@ -44,6 +44,24 @@ test("all twenty reviewed year labels retain their uncertainty and chronology", 
 
 const reviewedPeriods = [
   {
+    id: "30c2c88a-a0af-4ddb-9c92-61726dd04126",
+    historical_year: -9600, event_date: null, date_precision: "century",
+    description: "During excavations at Göbekli Tepe in southeastern Anatolia, in modern-day Turkey, archaeologists uncovered six large limestone vessels",
+    expected: "10th–9th millennia BCE", year: -9600,
+  },
+  {
+    id: "c9287f0d-4968-491d-b6d8-abb83ce5e51d",
+    historical_year: -6800, event_date: null, date_precision: "century",
+    description: "By approximately 7000–6600 BCE, people at Jiahu in China’s Henan province",
+    expected: "ca. 7000–6600 BCE", year: -6800,
+  },
+  {
+    id: "8d3c9f41-6b72-4c8e-a6e5-1f9b27d043ac",
+    historical_year: null, event_date: "3599-01-01 BC", date_precision: "decade",
+    description: "Around 3600 BCE, brewers at Hierakonpolis in Upper Egypt",
+    expected: "ca. 3600 BCE", year: -3600,
+  },
+  {
     id: "51cfd1be-6bb3-4187-8004-6de627ded7fc",
     historical_year: -8000, event_date: null, date_precision: "century",
     description: "Between approximately 8000 and 7000 BCE, people at Shangshan",

@@ -5,7 +5,7 @@ import HeaderMenu from "@/components/HeaderMenu";
 import MainContentStart from "@/components/MainContentStart";
 import Footer from "@/components/Footer";
 import { getTwitterMetadata } from "@/lib/siteMetadata";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactEmailLink from "@/components/ContactEmailLink";
 
 export const metadata: Metadata = {
   title: "Beer Tastings with a Trier Beer Sommelier | Beer Chronicles",
@@ -37,8 +37,6 @@ export const metadata: Metadata = {
 };
 
 export default function TastingsPage() {
-  const tastingRequestHref = `mailto:${CONTACT_EMAIL}?subject=Beer%20tasting%20request`;
-
   const tastingElements = [
     "appearance, aroma, flavor, mouthfeel, and finish",
     "malt, hops, yeast, fermentation, water, and other ingredients",
@@ -165,12 +163,7 @@ export default function TastingsPage() {
             </div>
           </dl>
 
-          <a
-            href={tastingRequestHref}
-            className="inline-flex rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
-          >
-            Request a Tasting
-          </a>
+          <ContactEmailLink variant="tasting" />
         </div>
 
         <div className="mt-12 pt-6 border-t border-stone-200">
@@ -312,12 +305,7 @@ export default function TastingsPage() {
               beer, sensory discovery, and a journey through beer history.
             </p>
 
-            <a
-              href={tastingRequestHref}
-              className="inline-flex rounded-md bg-stone-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
-            >
-              Request a Tasting
-            </a>
+            <ContactEmailLink variant="tasting" />
           </div>
         </div>
 

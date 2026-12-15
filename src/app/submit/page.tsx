@@ -32,7 +32,7 @@ const DATE_FIELD_CONFIG: Record<
 > = {
   date: {
     label: "Exact date",
-    placeholder: "e.g., April 23, 1516 or July 1, 449 BCE",
+    placeholder: "e.g., November 11, 1842 or July 1, 449 BCE",
     helpText:
       "Include the day, month, and year only when all three are supported.",
   },

@@ -6,7 +6,7 @@ import HeaderMenu from "@/components/HeaderMenu";
 import MainContentStart from "@/components/MainContentStart";
 import Footer from "@/components/Footer";
 import { getTwitterMetadata } from "@/lib/siteMetadata";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactEmailLink from "@/components/ContactEmailLink";
 
 export const metadata: Metadata = {
   title: "About Beer Chronicles | Beer Chronicles",
@@ -177,12 +177,7 @@ export default function AboutPage() {
             Disclaimer: This timeline is, of course, not meant to be
             comprehensive. Moreover, although I tried to be as careful as
             possible, there can be mistakes! If you detect any bug:{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Mistake%20in%20the%20beer%20history%20timeline`}
-              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
-            >
-              just let me know
-            </a>{" "}
+            <ContactEmailLink variant="correction" />{" "}
             and I will correct. Additionally, if you have an entry in mind that
             needs to be included, please{" "}
             <Link
