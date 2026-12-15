@@ -196,6 +196,8 @@ const MAP_PLACES = {
   york: { name: "York, England", latitude: 53.9590555, longitude: -1.0815361, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
   stockport: { name: "Stockport, England", latitude: 53.407901, longitude: -2.160243, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
   houghton_le_spring: { name: "Houghton-le-Spring, England", latitude: 54.8406536, longitude: -1.4699279, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
+  // Schönram village, OpenStreetMap node 278081161 via https://mapcarta.com/18018660.
+  schoenram: { name: "Schönram, Bavaria, Germany", latitude: 47.88578, longitude: 12.85059, precision: "city", locationRole: "Village where Jakob Köllerer acquired the brewery and tavern" },
   tadcaster: { name: "Tadcaster, England", latitude: 53.8852975, longitude: -1.2595975, precision: "city", locationRole: "Settlement of the documented British Brown Ale milestone" },
   // Three-style history proposal: audits/editorial-research/munich-dunkel-irish-red-sahti/munich-dunkel-irish-red-sahti-research.json.
   // The entry sources establish brewery towns, test markets, and Turku's
@@ -696,6 +698,9 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "caac7340-8d5c-4782-bb1a-d687242f6bed", placeId: "schoenram" },
+  { eventId: "2c4f7bcb-9519-4f5b-88e8-7acb9aa8c256", placeId: "bamberg", locationRole: "City of the Wunderburg brewery acquired by Elise Michel" },
+  { eventId: "9e34094d-218f-41db-9faa-ec87ffd73ba1", placeId: "munich", locationRole: "City where Tilman Ludwig started Tilmans Biere" },
   { eventId: "561b6123-adc0-4b37-b5ef-f459404a1bd7", placeId: "kyiv" },
   { eventId: "95b2f9e4-dd30-4c12-99bb-0602fa71d4a1", placeId: "groningen" },
   { eventId: "7342e1f8-f14d-48f5-ace8-e3976461c235", placeId: "rio_de_janeiro" },
