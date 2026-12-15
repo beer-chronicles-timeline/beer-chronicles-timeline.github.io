@@ -48,6 +48,8 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // City reference from https://en.wikipedia.org/wiki/Kyiv (December 15, 2026).
+  kyiv: { name: "Kyiv, Ukraine", latitude: 50.45, longitude: 30.52333, precision: "city", locationRole: "City where Mykhailo Platonov founded Volta Brewery" },
   // City reference from https://en.wikipedia.org/wiki/Groningen (December 14, 2026).
   groningen: { name: "Groningen, Netherlands", latitude: 53.21889, longitude: 6.5675, precision: "city", locationRole: "City of Folkingebrew’s first public beer presentation" },
   // City reference from https://en.wikipedia.org/wiki/Rio_de_Janeiro (December 14, 2026).
@@ -694,6 +696,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "561b6123-adc0-4b37-b5ef-f459404a1bd7", placeId: "kyiv" },
   { eventId: "95b2f9e4-dd30-4c12-99bb-0602fa71d4a1", placeId: "groningen" },
   { eventId: "7342e1f8-f14d-48f5-ace8-e3976461c235", placeId: "rio_de_janeiro" },
   { eventId: "301caebc-ecea-48bb-9498-1e62d5945cf0", placeId: "purcellville" },
