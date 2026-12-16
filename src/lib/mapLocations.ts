@@ -1697,6 +1697,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "5f745223-1f28-4a4d-ae48-f6b2034a5bc7", placeId: "freising", locationRole: "City containing Weihenstephan’s brewing college incorporated into TH Munich" },
   { eventId: "cb322b2a-757e-49c7-9db2-e7fa9737d468", placeId: "freising", locationRole: "City containing the Weihenstephan brewery that introduced the alcohol-free wheat beer" },
   { eventId: "fbb1bd3b-1b49-4297-907e-0e9e03a4b3f1", placeId: "freising", locationRole: "City containing the Weihenstephan brewery that first brewed the anniversary Kellerbier" },
+  { eventId: "323eebbe-3729-4b3f-81cf-8a3f31dfec5d", placeId: "dublin", locationRole: "City where Shane Kelly launched DOT Brew" },
 ];
 
 export function buildMapLocations(
