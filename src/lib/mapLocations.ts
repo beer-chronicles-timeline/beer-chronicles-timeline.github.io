@@ -48,6 +48,12 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // OpenStreetMap node 1599870196 via https://mapcarta.com/17995286 (December 17, 2026).
+  sulzbach_an_der_murr: { name: "Sulzbach an der Murr, Germany", latitude: 49.00421, longitude: 9.49992, precision: "city", locationRole: "Town where Daniel Singh leased brewing equipment for SinghBräu" },
+  // OpenStreetMap node 26032499 via https://mapcarta.com/fr/17920504 (December 17, 2026).
+  saint_gilles_brussels: { name: "Saint-Gilles, Brussels, Belgium", latitude: 50.825, longitude: 4.3455, precision: "city", locationRole: "Brussels municipality where Fugu held the Fugushima launch party" },
+  // OpenStreetMap node 26692062 via https://mapcarta.com/Angoul%C3%AAme (December 17, 2026).
+  angouleme: { name: "Angoulême, France", latitude: 45.6485, longitude: 0.1562, precision: "city", locationRole: "City where La Débauche began brewing on Boulevard Besson Bey" },
   // City reference from https://en.wikipedia.org/wiki/Kyiv (December 15, 2026).
   kyiv: { name: "Kyiv, Ukraine", latitude: 50.45, longitude: 30.52333, precision: "city", locationRole: "City where Mykhailo Platonov founded Volta Brewery" },
   // City reference from https://en.wikipedia.org/wiki/Groningen (December 14, 2026).
@@ -698,6 +704,10 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "6ce5b1d2-372a-45f0-8a03-d01395ed4c2e", placeId: "spalt", locationRole: "Town that took over and operated the former Lammsbrauerei" },
+  { eventId: "7dddffb0-d5de-4864-9fd4-4972a5aa4793", placeId: "sulzbach_an_der_murr" },
+  { eventId: "2cc4f6f2-4dc1-4070-9d68-bedde7d5ccea", placeId: "saint_gilles_brussels" },
+  { eventId: "d7d0afe3-3efc-452a-885c-ef7b6f4b054b", placeId: "angouleme" },
   { eventId: "caac7340-8d5c-4782-bb1a-d687242f6bed", placeId: "schoenram" },
   { eventId: "2c4f7bcb-9519-4f5b-88e8-7acb9aa8c256", placeId: "bamberg", locationRole: "City of the Wunderburg brewery acquired by Elise Michel" },
   { eventId: "9e34094d-218f-41db-9faa-ec87ffd73ba1", placeId: "munich", locationRole: "City where Tilman Ludwig started Tilmans Biere" },
