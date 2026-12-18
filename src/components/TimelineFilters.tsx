@@ -54,6 +54,7 @@ export function TimelineFilters({
   urlTags = allTags,
   selectedTagIds,
   setSelectedTagIds,
+  tagFilterMode,
   setTagFilterMode,
   tagCounts,
   minYear,
@@ -298,6 +299,27 @@ ${isActive ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100"}`}
           )}
         </div>
       </div>
+
+      {selectedCount > 1 && (
+        <fieldset className="flex min-w-0 flex-wrap justify-center gap-1">
+          <legend className="sr-only">Match selected tags</legend>
+          {(["all", "any"] as const).map((mode) => (
+            <label
+              key={mode}
+              className="flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-stone-800 hover:bg-stone-100 has-checked:bg-stone-200 has-focus-visible:ring-2 has-focus-visible:ring-stone-500 has-focus-visible:ring-offset-2"
+            >
+              <input
+                type="radio"
+                name={`${tagDropdownId}-mode`}
+                checked={tagFilterMode === mode}
+                onChange={() => setTagFilterMode(mode)}
+                className="h-4 w-4 accent-stone-800"
+              />
+              {mode === "all" ? "Match all tags" : "Match any tag"}
+            </label>
+          ))}
+        </fieldset>
+      )}
 
       <YearRangeSlider
         startYear={startYear}

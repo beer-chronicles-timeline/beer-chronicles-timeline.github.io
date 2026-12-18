@@ -120,7 +120,7 @@ test("@journey mobile year handles remain reachable beside the random action", a
     }
     expect(Number(await end.getAttribute("aria-valuenow"))).toBeLessThan(before);
     await expect(page.getByRole("dialog")).toBeHidden();
-    const random = page.getByRole("button", { name: "Open random event", exact: true });
+    const random = page.getByRole("button", { name: "Surprise Me – Open random event", exact: true });
     await expect(random).toHaveCSS("position", "static");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await random.click();
@@ -130,6 +130,6 @@ test("@journey mobile year handles remain reachable beside the random action", a
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Open random event", exact: true })).toHaveCSS("position", "fixed");
+  await expect(page.getByRole("button", { name: "Surprise Me – Open random event", exact: true })).toHaveCSS("position", "fixed");
   await page.screenshot({ path: test.info().outputPath("desktop-controls.png") });
 });

@@ -1,6 +1,27 @@
 import { expect, test } from "./fixtures";
 import type { TimelineTransport } from "../src/lib/timelineTransport";
 
+test("tag match mode is visible, keyboard accessible and restored on reload @journey", async ({ page }) => {
+  await page.goto("/?tags=Christmas+Beer%2CWinter+Beer&tagMode=any");
+  const any = page.getByRole("radio", { name: "Match any tag" });
+  const all = page.getByRole("radio", { name: "Match all tags" });
+  await expect(any).toBeChecked();
+  await any.press("ArrowLeft");
+  await expect(all).toBeChecked();
+  await expect(page).toHaveURL(url => !url.searchParams.has("tagMode"));
+  expect(new URL(page.url()).searchParams.getAll("tags")).toEqual(["Christmas Beer", "Winter Beer"]);
+  await page.reload();
+  await expect(all).toBeChecked();
+  await any.check();
+  await expect(page).toHaveURL(url => url.searchParams.get("tagMode") === "any");
+  await page.reload();
+  await expect(any).toBeChecked();
+  await page.getByRole("button", { name: /^Tags/ }).click();
+  await page.getByRole("button", { name: "Clear tags", exact: true }).click();
+  await expect(any).toHaveCount(0);
+  await expect(page).toHaveURL(url => !url.searchParams.has("tagMode") && !url.searchParams.has("tags"));
+});
+
 test("tag search includes infrequent tags without expanding the default list @journey", async ({ page, request }) => {
   const index: TimelineTransport = await (await request.get("/timeline-index.json")).json();
   const rareTag = index.tags.find((_, i) =>

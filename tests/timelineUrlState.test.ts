@@ -58,6 +58,25 @@ test("timeline URL parser clamps and orders years and ignores unknown tags", () 
   assert.equal(state.tagFilterMode, "all");
 });
 
+test("comma-bearing names survive old lists, direct links and repeated parameters", () => {
+  const name = "Spice, Herb, or Vegetable Beer";
+  const settings = { ...options, urlTags: [
+    ...options.urlTags, { id: "spice", name: "Spice" }, { id: "style", name },
+  ] };
+  const encoded = encodeURIComponent(name);
+  assert.deepEqual(parseTimelineUrlState(`?tags=${encoded}`, settings).selectedTagIds, ["style"]);
+  for (const mode of ["all", "any"]) {
+    const state = parseTimelineUrlState(
+      `?tags=Porter%2C${encoded}%2CHidden+Tag&tags=Porter&tagMode=${mode}`, settings
+    );
+    assert.deepEqual(state.selectedTagIds, ["tag-porter", "style", "tag-hidden"]);
+    assert.equal(state.tagFilterMode, mode);
+    const query = serializeTimelineUrlState(state, "?tags=Spice&ref=test", settings);
+    assert.deepEqual(new URLSearchParams(query).getAll("tags"), ["Porter", name, "Hidden Tag"]);
+    assert.deepEqual(parseTimelineUrlState(query, settings), state);
+  }
+});
+
 test("timeline URL serializer preserves unrelated parameters and normalizes state", () => {
   const query = serializeTimelineUrlState(
     {

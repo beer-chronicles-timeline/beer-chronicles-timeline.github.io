@@ -17,7 +17,7 @@ test("server HTML exposes the real timeline before JavaScript runs", async ({ br
   ).toHaveCount(60);
   await expect(noJavaScriptNotice.getByText(/events in total/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Show more events/ })).toBeHidden();
-  await expect(page.getByRole("button", { name: "Open random event" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Surprise Me – Open random event" })).toBeHidden();
   await expect(page.getByRole("link", { name: "Beer Storylines" })).toHaveAttribute(
     "href",
     "/storylines"

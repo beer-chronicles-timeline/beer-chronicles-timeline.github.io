@@ -34,18 +34,26 @@ export function parseTimelineUrlState(
   const params =
     typeof search === "string" ? new URLSearchParams(search) : search;
   const tagNameToId = new Map(options.urlTags.map((tag) => [tag.name, tag.id]));
-  const tagNames = params
-    .getAll("tags")
-    .flatMap((value) => value.split(","))
-    .map((value) => value.trim())
-    .filter(Boolean);
-  const selectedTagIds = Array.from(
-    new Set(
-      tagNames
-        .map((name) => tagNameToId.get(name))
-        .filter((id): id is string => id !== undefined)
-    )
+  // Old shared URLs joined names with commas, including commas inside a
+  // single name. Prefer the longest known name at each position.
+  const maxParts = options.urlTags.reduce(
+    (max, tag) => Math.max(max, tag.name.split(",").length), 1
   );
+  const selected = new Set<string>();
+  for (const value of params.getAll("tags")) {
+    const parts = value.split(",");
+    for (let start = 0; start < parts.length; start++) {
+      for (let end = Math.min(start + maxParts, parts.length); end > start; end--) {
+        const id = tagNameToId.get(parts.slice(start, end).join(",").trim());
+        if (id) {
+          selected.add(id);
+          start = end - 1;
+          break;
+        }
+      }
+    }
+  }
+  const selectedTagIds = [...selected];
   const parsedStartYear = clampYear(params.get("from"), options.minYear, options);
   const parsedEndYear = clampYear(params.get("to"), options.maxYear, options);
 
@@ -88,7 +96,7 @@ export function serializeTimelineUrlState(
     .filter((name): name is string => name !== undefined);
 
   if (tagNames.length > 0) {
-    params.set("tags", tagNames.join(","));
+    for (const name of tagNames) params.append("tags", name);
     if (state.tagFilterMode === "any") params.set("tagMode", "any");
   }
 

@@ -34,6 +34,14 @@ const REVIEWED_EVENT_CONNECTIONS: readonly ReviewedEventConnection[] = [
     laterLabel: "Later history at the same site",
     sourceUrl: "https://brauerei-bremen.de/union-brauerei/",
   },
+  {
+    // A comparison of beer rating platforms, with no corporate succession implied.
+    earlierEventId: "92c22e47-5e44-4287-8741-57102f7b5b64",
+    laterEventId: "7eae534c-aaae-4609-8054-2710a92c7c22",
+    earlierLabel: "Earlier beer rating community",
+    laterLabel: "Later beer rating app",
+    sourceUrl: "https://beertoday.co.uk/2025/01/25/ratebeer-closing-0125/",
+  },
 ];
 
 export function getConnectedEvents(

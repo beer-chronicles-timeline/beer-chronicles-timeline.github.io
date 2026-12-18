@@ -81,7 +81,7 @@ test("the Storyline collection includes the labor and consolidation narratives",
   assert.deepEqual(consolidation?.tagNames, ["Industry Consolidation"]);
 });
 
-test("existing filtered-Timeline Storyline URLs remain available", () => {
+test("filtered Timeline links keep each Storyline tag in its own parameter", () => {
   const storyline = STORYLINES.find(
     ({ slug }) => slug === "porter-stout-and-guinness"
   );
@@ -89,7 +89,7 @@ test("existing filtered-Timeline Storyline URLs remain available", () => {
   assert.ok(storyline);
   assert.equal(
     getStorylineTimelineHref(storyline),
-    "/?tags=Porter%2CStout%2CGuinness%2CImperial+Stout%2CRussian+Imperial+Stout&tagMode=any"
+    "/?tags=Porter&tags=Stout&tags=Guinness&tags=Imperial+Stout&tags=Russian+Imperial+Stout&tagMode=any"
   );
 });
 

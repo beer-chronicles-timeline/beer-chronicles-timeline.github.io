@@ -86,3 +86,20 @@ test("connected history uses a permanent link on pages and a button in modals", 
   assert.ok(modal.includes("<h3"));
   assert.ok(!modal.includes("href="));
 });
+
+test("the two beer rating platforms link to each other only when published", () => {
+  const rateBeer = fixture("92c22e47-5e44-4287-8741-57102f7b5b64", 2000);
+  const untappd = fixture("7eae534c-aaae-4609-8054-2710a92c7c22", 2010);
+  const events = [rateBeer, untappd];
+  for (const [current, target, label] of [
+    [untappd, rateBeer, "Earlier beer rating community"],
+    [rateBeer, untappd, "Later beer rating app"],
+  ] as const) {
+    const connections = getConnectedEvents(current, events);
+    assert.deepEqual(connections, [{ event: target, label }]);
+    const html = renderToStaticMarkup(createElement(ConnectedHistory, { connections }));
+    assert.ok(html.includes(`href="${getEventPath(target.id, target.title)}"`));
+    assert.deepEqual(getConnectedEvents(current, [current]), []);
+    assert.deepEqual(getRelatedEvents(current, events), []);
+  }
+});

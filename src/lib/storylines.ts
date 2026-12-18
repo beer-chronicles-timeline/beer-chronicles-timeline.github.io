@@ -484,7 +484,7 @@ export function getStorylineTimelineHref(
     return `/?${params.toString()}`;
   }
 
-  params.set("tags", storyline.tagNames.join(","));
+  for (const name of storyline.tagNames) params.append("tags", name);
 
   if (
     storyline.tagMode === "any" &&
