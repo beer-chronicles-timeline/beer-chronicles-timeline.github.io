@@ -48,6 +48,10 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Locality reference from https://mapcarta.com/de/18040140 (December 18, 2026).
+  riedenburg: { name: "Riedenburg, Bavaria, Germany", latitude: 48.96228, longitude: 11.6836, precision: "city", locationRole: "Town of Riedenburger Brauhaus" },
+  // Regional reference from https://mapcarta.com/Cornwall (December 18, 2026).
+  cornwall: { name: "Cornwall, England", latitude: 50.4167, longitude: -4.75, precision: "region", locationRole: "Region where Verdant began brewing" },
   // Locality coordinates from https://en.wikipedia.org/wiki/Lembeek (December 18, 2026).
   lembeek: { name: "Lembeek, Belgium", latitude: 50.717, longitude: 4.217, precision: "city", locationRole: "Village where Boon brewed its first lambic" },
   // Locality coordinates from https://en.wikipedia.org/wiki/Grimstad_(town) (December 18, 2026).
@@ -714,6 +718,13 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "af3a2d74-b7c3-47c9-a8c3-fc415d1074f1", placeId: "chico", locationRole: "City where Sierra Nevada brewed its first batch" },
+  { eventId: "1bc4006a-ffff-43de-bc51-10d09a946365", placeId: "riedenburg", locationRole: "Town where the brewery completed its conversion to organic production" },
+  { eventId: "c2f3c08e-928c-4cbc-b48d-e0354c51a43c", placeId: "cornwall", locationRole: "Region where Verdant began near Falmouth" },
+  { eventId: "d7625b4d-6534-4fa0-9441-efac6d091959", placeId: "berlin", locationRole: "Home city of BRLO, the brewery that supplied Air Berlin" },
+  { eventId: "d207a532-2697-45c7-a1e6-270df0adbd81", placeId: "dublin", locationRole: "City of the Whiplash brewhouse in Ballyfermot" },
+  { eventId: "b87924ff-43d1-4ae2-96b3-bda88dadde25", placeId: "chico", locationRole: "Home of Sierra Nevada’s California barrel program" },
+  { eventId: "bc371897-2f10-49af-b11d-0abcf160070a", placeId: "riedenburg", locationRole: "Home town of the brewery behind the winning porter" },
   { eventId: "476be491-f981-474d-b3c4-4e0c0521374b", placeId: "lembeek" },
   { eventId: "2c07d11c-0cf4-4539-8022-048a20aa9da1", placeId: "grimstad" },
   { eventId: "c523e693-7757-45b0-87c2-49ee25d39a70", placeId: "breda" },
