@@ -136,3 +136,56 @@ test("@journey leaving during module loading allows a clean return to the map", 
   await expect(page.getByRole("complementary", { name: "Selected map entry" })).toContainText("Žatec");
   expect(errors).toEqual([]);
 });
+
+test("@journey country search lists places and offers the national marker separately", async ({ page }) => {
+  await page.goto("/map");
+  const input = page.getByLabel("Find a reviewed place");
+  await input.fill("U.K.");
+  await input.press("Enter");
+  const results = page.getByRole("list", { name: "Matching reviewed places" });
+  await expect(results).toContainText("United Kingdom");
+  await expect(results).toContainText("Country-level entries only");
+  await expect(results).not.toContainText("Ukraine");
+  await input.fill("München");
+  await input.press("Enter");
+  await expect(page.getByRole("complementary", { name: "Selected map entry" })).toContainText("Munich");
+});
+
+test("@journey overlapping markers at maximum zoom offer a keyboard-accessible place chooser", async ({ page }) => {
+  // Deterministic projection with coincident markers, including on devices without WebGL.
+  await page.route(`**/maplibre/${version}/maplibre-gl.mjs`, route => route.fulfill({
+    contentType: "text/javascript",
+    body: `
+      export function setWorkerUrl() {}
+      export class NavigationControl {}
+      export class AttributionControl {}
+      export class Map {
+        constructor({container, maxZoom}) { this.container = container; this.zoom = maxZoom; }
+        addControl() {} on() {} off() {} remove() {} easeTo() {}
+        getZoom() { return this.zoom; }
+        project() { return {x: 0, y: 0}; }
+      }
+      export class Marker {
+        constructor({element}) { this.button = element; }
+        setLngLat() { return this; }
+        addTo(map) { map.container.append(this.button); return this; }
+        remove() { this.button.remove(); }
+      }
+    `,
+  }));
+  await page.goto("/map");
+  const cluster = page.getByRole("button", { name: /^Choose from .* nearby places/ });
+  await cluster.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Choose a nearby place" });
+  const first = dialog.getByRole("button").first();
+  await expect(first).toBeFocused();
+  await first.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(cluster).toBeFocused();
+  await cluster.press("Enter");
+  await expect(first).toBeFocused();
+  const place = await first.innerText();
+  await first.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("complementary", { name: "Selected map entry" })).toContainText(place);
+});

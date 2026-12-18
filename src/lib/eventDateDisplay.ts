@@ -7,6 +7,7 @@ type ReviewedEventDate = {
   timelineYear: number;
   descriptionPrefix: string;
   label: string;
+  range?: readonly [number, number];
 };
 
 // Display qualifications from the existing entry text, reviewed on 2026-11-15.
@@ -139,6 +140,7 @@ const REVIEWED_APPROXIMATE_DATES: readonly ReviewedEventDate[] = [
     timelineYear: 1158,
     descriptionPrefix: "Between about 1151 and 1158,",
     label: "1151–1158",
+    range: [1151, 1158],
   },
   {
     eventId: "7b9ed8c2-2db7-4ad8-a067-9cc37d748e4b",
@@ -149,7 +151,7 @@ const REVIEWED_APPROXIMATE_DATES: readonly ReviewedEventDate[] = [
 ];
 
 // Keep reviewed period ranges and uncertain decades separate from the numeric
-// year used to order and filter them.
+// year used to order them. Only explicit ranges widen a qualified date.
 const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
   datePrecision: DatePrecision;
 })[] = [
@@ -161,6 +163,7 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "century",
     descriptionPrefix: "During excavations at Göbekli Tepe in southeastern Anatolia,",
     label: "10th–9th millennia BCE",
+    range: [-10000, -8001],
   },
   {
     eventId: "c9287f0d-4968-491d-b6d8-abb83ce5e51d",
@@ -168,6 +171,7 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "century",
     descriptionPrefix: "By approximately 7000–6600 BCE, people at Jiahu",
     label: "ca. 7000–6600 BCE",
+    range: [-7000, -6600],
   },
   {
     eventId: "8d3c9f41-6b72-4c8e-a6e5-1f9b27d043ac",
@@ -182,6 +186,7 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "decade",
     descriptionPrefix: "Probably in the 990s,",
     label: "Probably the 990s",
+    range: [990, 999],
   },
   {
     eventId: "51cfd1be-6bb3-4187-8004-6de627ded7fc",
@@ -189,6 +194,7 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "century",
     descriptionPrefix: "Between approximately 8000 and 7000 BCE,",
     label: "ca. 8000–7000 BCE",
+    range: [-8000, -7000],
   },
   {
     eventId: "e466350c-db9b-4c1d-9e9e-8016c7377998",
@@ -196,6 +202,7 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "century",
     descriptionPrefix: "Between approximately 3400 and 2900 BCE,",
     label: "ca. 3400–2900 BCE",
+    range: [-3400, -2900],
   },
   {
     eventId: "a4459550-4d30-4523-bc90-c4f67d9d1865",
@@ -203,6 +210,7 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "century",
     descriptionPrefix: "During the Late Classic period, approximately 600–900 CE,",
     label: "ca. 600–900 CE",
+    range: [600, 900],
   },
   {
     eventId: "a4f60659-4ef1-47ee-b4db-96684c848acb",
@@ -210,26 +218,40 @@ const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
     datePrecision: "year",
     descriptionPrefix: "During the fourteenth century,",
     label: "14th century",
+    range: [1301, 1400],
   },
 ];
 
-export function getReviewedEventDateLabel(
+function getReviewedDate(
   event: Pick<TimelineEvent, "id" | "description" | "date_precision">,
   timelineYear: number | null
-): string | undefined {
+): ReviewedEventDate | undefined {
   const period = REVIEWED_PERIOD_DATES.find(
     (date) => date.eventId === event.id && date.timelineYear === timelineYear &&
       date.datePrecision === event.date_precision &&
       event.description?.trimStart().startsWith(date.descriptionPrefix)
   );
-  if (period) return period.label;
+  if (period) return period;
 
   if (event.date_precision !== "year") return undefined;
 
-  const reviewed = REVIEWED_APPROXIMATE_DATES.find(
+  return REVIEWED_APPROXIMATE_DATES.find(
     (date) => date.eventId === event.id && date.timelineYear === timelineYear &&
       event.description?.trimStart().startsWith(date.descriptionPrefix)
   );
+}
 
-  return reviewed ? `${APPROXIMATE_DATE_PREFIX} ${reviewed.label}` : undefined;
+export function getReviewedEventDateLabel(
+  event: Pick<TimelineEvent, "id" | "description" | "date_precision">,
+  timelineYear: number | null
+): string | undefined {
+  const date = getReviewedDate(event, timelineYear);
+  if (!date) return undefined;
+  return "datePrecision" in date ? date.label : `${APPROXIMATE_DATE_PREFIX} ${date.label}`;
+}
+
+export function getReviewedDateRange(event: TimelineEvent, year: number) {
+  const date = getReviewedDate(event, year);
+  // A single "ca." year does not establish a span, even on a coarse record.
+  return date ? date.range ?? [year, year] as const : undefined;
 }

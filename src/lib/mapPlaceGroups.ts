@@ -1,6 +1,6 @@
 import type { MapLocation } from "@/lib/mapLocations";
 import { compareEventsChronologicallyDescending } from "@/components/timelineUtils";
-import { normalizeSearchText } from "@/lib/searchText";
+import { normalizeSearchText, searchSpellings } from "@/lib/searchText";
 
 export type MapPlaceGroup = {
   placeId: string;
@@ -46,19 +46,51 @@ export function buildMapPlaceGroups(
     );
 }
 
+// Match only whole place components. In particular "UK" is not a fragment
+// of "Ukraine", and "New South Wales, Australia" is not in the UK.
+const aliases = new Map([
+  ["us", "united states"], ["usa", "united states"],
+  ["united states of america", "united states"],
+  ["uk", "united kingdom"], ["gb", "united kingdom"],
+  ["britain", "united kingdom"], ["great britain", "united kingdom"],
+  ["deutschland", "germany"], ["czech republic", "czechia"],
+  ["turkiye", "turkey"], ["munchen", "munich"], ["muenchen", "munich"],
+  ["koln", "cologne"], ["koeln", "cologne"], ["plzen", "pilsen"],
+  ["praha", "prague"], ["wien", "vienna"], ["gent", "ghent"],
+  ["brussel", "brussels"], ["bruxelles", "brussels"],
+]);
+
+function placeKey(value: string) {
+  const name = normalizeSearchText(value);
+  return aliases.get(name) ?? name;
+}
+
 export function findMapPlaceGroups(
   groups: readonly MapPlaceGroup[],
   query: string
 ): MapPlaceGroup[] {
-  const normalizedQuery = normalizeSearchText(query);
-  if (!normalizedQuery) return [];
+  const needle = placeKey(query);
+  if (!needle) return [];
 
-  const exactMatches = groups.filter(
-    (group) => normalizeSearchText(group.placeName) === normalizedQuery
-  );
-  if (exactMatches.length > 0) return exactMatches;
+  // A country marker represents only country-level evidence. Offer it
+  // alongside the named locations in that country, even on an exact match.
+  const countryMatches = groups.filter((group) => {
+    const country = placeKey(group.placeName.split(",").at(-1)!);
+    return country === needle ||
+      (group.precision === "country" && placeKey(group.placeName.split(",")[0]) === needle) ||
+      (needle === "united kingdom" &&
+        ["england", "scotland", "wales", "northern ireland"].includes(country));
+  });
+  if (countryMatches.length) {
+    return countryMatches.sort((a, b) =>
+      Number(placeKey(b.placeName) === needle) - Number(placeKey(a.placeName) === needle)
+    );
+  }
+  if (["united kingdom", "united states"].includes(needle)) return [];
 
+  const exactMatches = groups.filter((group) => placeKey(group.placeName) === needle);
+  if (exactMatches.length) return exactMatches;
   return groups.filter((group) =>
-    normalizeSearchText(group.placeName).includes(normalizedQuery)
+    searchSpellings(group.placeName).some((name) => name.includes(needle))
   );
 }

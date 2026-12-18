@@ -4,7 +4,7 @@
 import { useState, useEffect, useId, useRef, useMemo } from "react";
 import YearRangeSlider from "./YearRangeSlider";
 import type { Tag } from "@/lib/types";
-import { normalizeSearchText } from "@/lib/searchText";
+import { normalizeSearchText, searchSpellings } from "@/lib/searchText";
 import type { TagFilterMode } from "./timelineFiltering";
 
 const CATEGORIES = [
@@ -104,8 +104,8 @@ export function TimelineFilters({
 
   const tagSearchTokens = normalizeSearchText(tagSearchQuery).split(/\s+/).filter(Boolean);
   const matchingTags = tagSearchTokens.length === 0 ? dropdownTags : urlTags.filter((tag) => {
-    const name = normalizeSearchText(tag.name);
-    return tagSearchTokens.every((token) => name.includes(token));
+    const names = searchSpellings(tag.name);
+    return tagSearchTokens.every((token) => names.some((name) => name.includes(token)));
   });
 
   useEffect(() => {

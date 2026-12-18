@@ -100,3 +100,53 @@ test("preview tag IDs resolve for search and respect filters and chronological o
   assert.deepEqual(filterTimelineEvents({ ...query, selectedTagIds: ["other"] }), []);
   assert.deepEqual(filterTimelineEvents({ ...query, activeCategory: "Laws" }), []);
 });
+
+test("initialisms match as words even when dotted, without scattering initials", () => {
+  for (const [dotted, plain] of [["I.P.A.", "IPA"], ["U.S.A.", "USA"], ["E.S.B", "ESB"]]) {
+    assert.ok(matches(dotted, plain));
+    assert.ok(matches(plain, dotted));
+    assert.ok(matches(dotted, "Fixture", "", [plain]));
+    assert.ok(!matches(dotted, "In public an early brewer started using unusual ales"));
+  }
+  assert.ok(matches("IPA festival", "I.P.A. Festival"));
+  assert.ok(!matches("I.P.A.", "municipal participation"));
+});
+
+test("alternate spellings match without changing source text or broadening ordinary oe", () => {
+  for (const [query, name] of [
+    ["Nogne O", "Nøgne Ø"], ["Sorensen", "Sørensen"], ["Strassenbrau", "Straßenbräu"],
+    ["Strassenbraeu", "Straßenbräu"], ["Koelsch", "Kölsch"], ["KOLSCH", "Kölsch"],
+  ]) {
+    assert.ok(matches(query, name));
+    assert.ok(matches(query, "Fixture", name));
+    assert.ok(matches(query, "Fixture", "", [name]));
+  }
+  assert.ok(!matches("poet", "pot"));
+});
+
+test("timeline filters intersect displayed periods including BCE and expire revised ranges", () => {
+  const hits = (event: Partial<TimelineEvent>, startYear: number, endYear: number) =>
+    filterTimelineEvents({ ...options, events: [{...events[0], ...event}], startYear, endYear }).length;
+  const decade = { historical_year: 1910, date_precision: "decade" } as const;
+  assert.equal(hits(decade, 1914, 1918), 1);
+  assert.equal(hits(decade, 1920, 1921), 0);
+  const century = { event_date: "1500-01-01", historical_year: null, date_precision: "century" } as const;
+  assert.equal(hits(century, 1501, 1550), 1);
+  assert.equal(hits(century, 1600, 1600), 1);
+  assert.equal(hits(century, 1601, 1602), 0);
+  const hildegard = {
+    id: "9d9bd659-d8bd-4990-950c-c4d83352e542", historical_year: 1158, date_precision: "year",
+    description: "Between about 1151 and 1158, ...",
+  } as const;
+  assert.equal(hits(hildegard, 1151, 1157), 1);
+  assert.equal(hits(hildegard, 1150, 1150), 0);
+  assert.equal(hits({ ...hildegard, description: "Revised" }, 1151, 1157), 0);
+  const bce = {
+    id: "e466350c-db9b-4c1d-9e9e-8016c7377998", historical_year: -3200, date_precision: "century",
+    description: "Between approximately 3400 and 2900 BCE, ...",
+  } as const;
+  assert.equal(hits(bce, -3400, -3300), 1);
+  assert.equal(hits(bce, -2900, -2900), 1);
+  assert.equal(hits(bce, -2899, -2890), 0);
+  assert.equal(hits({ ...bce, date_precision: "year" }, -3400, -3300), 0);
+});

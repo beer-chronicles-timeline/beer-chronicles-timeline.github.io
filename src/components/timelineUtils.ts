@@ -1,7 +1,7 @@
 // components/timelineUtils.ts
 import type { TimelineEvent } from "@/lib/types";
 import { getConnectedEvents } from "@/lib/eventConnections";
-import { APPROXIMATE_DATE_PREFIX, getReviewedEventDateLabel } from "@/lib/eventDateDisplay";
+import { APPROXIMATE_DATE_PREFIX, getReviewedDateRange, getReviewedEventDateLabel } from "@/lib/eventDateDisplay";
 
 export const urlRegex = /\b(https?:\/\/[^\s)]+|www\.[^\s)]+)\b/gi;
 
@@ -192,6 +192,28 @@ export function getEventTimelineYear(
   }
 
   return getTimelineYearFromDate(event.event_date);
+}
+
+/** Inclusive years for discovery only. Sorting and histogram counts use the anchor. */
+export function getEventYearRange(event: TimelineEvent): readonly [number, number] | null {
+  const year = getEventTimelineYear(event);
+  if (year === null) return null;
+  const reviewed = getReviewedDateRange(event, year);
+  if (reviewed) return reviewed;
+
+  if (event.date_precision === "century") {
+    const century = event.historical_year
+      ? getHistoricalCenturyNumber(year)
+      : getDateCenturyNumber(Math.abs(year), year < 0);
+    const last = century * 100;
+    if (year < 0 && century >= 100) return [year, year];
+    return year < 0 ? [-last, -last + 99] : [last - 99, last];
+  }
+  if (event.date_precision === "decade") {
+    const decade = getHistoricalDecadeStart(year);
+    return year < 0 ? [-decade - 9, -decade] : [decade, decade + 9];
+  }
+  return [year, year];
 }
 
 export function getEventChronologicalSortValue(

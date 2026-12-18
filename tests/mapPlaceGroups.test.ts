@@ -235,3 +235,26 @@ test("maps the four reviewed location-tag entries with supported precision", () 
     ]
   );
 });
+
+test("country searches include the national marker and reviewed places without substring collisions", () => {
+  const groups = [
+    "Boston, United States", "Morris Plains, New Jersey, USA", "United States",
+    "London, England", "Edinburgh, Scotland", "United Kingdom", "Kyiv, Ukraine",
+    "Milwaukee, Wisconsin, United States", "New South Wales, Australia", "Germany",
+    "Munich, Germany", "Cologne, Germany", "Pilsen, Czechia", "Czechia",
+  ].map((placeName, index) => ({
+    ...buildMapPlaceGroups(locations)[0], placeId: String(index), placeName,
+  }));
+  const places = (query: string) => findMapPlaceGroups(groups, query).map(g => Number(g.placeId));
+  for (const q of ["usa", "U.S.", "United States", "U.S.A."]) {
+    assert.deepEqual(places(q), [2, 0, 1, 7]);
+  }
+  for (const q of ["uk", "U.K.", "United Kingdom"]) assert.deepEqual(places(q), [5, 3, 4]);
+  assert.deepEqual(places("Germany"), [9, 10, 11]);
+  assert.deepEqual(places("Czech Republic"), [13, 12]);
+  assert.deepEqual(places("Plzeň"), [12]);
+  assert.deepEqual(places("Köln"), [11]);
+  assert.deepEqual(places("München"), [10]);
+  assert.deepEqual(places("Muenchen"), [10]);
+  assert.deepEqual(findMapPlaceGroups([groups[6]], "UK"), []);
+});

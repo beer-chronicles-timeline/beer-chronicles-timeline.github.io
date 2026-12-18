@@ -261,6 +261,9 @@ export default function MapExplorer({ locations }: MapExplorerProps) {
                   className="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-left text-sm text-stone-900 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
                 >
                   {group.placeName}
+                  {group.precision === "country" && (
+                    <span className="block text-xs text-stone-600">Country-level entries only</span>
+                  )}
                 </button>
               </li>
             ))}
@@ -346,9 +349,8 @@ export default function MapExplorer({ locations }: MapExplorerProps) {
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-stone-600">
                   Search for a reviewed place or choose a single-place marker
-                  to see its entries, location role, and precision. Markers
-                  containing multiple places zoom the map instead of opening a
-                  very large result list.
+                  to see its entries, location role, and precision. Grouped markers
+                  zoom in or let you choose between nearby places.
                 </p>
                 <div className="mt-6 border-t border-stone-200 pt-5 text-sm leading-6 text-stone-600">
                   Approximate regional locations use a dashed marker so they

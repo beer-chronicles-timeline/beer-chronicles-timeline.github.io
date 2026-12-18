@@ -68,12 +68,18 @@ export default function MapCanvas({
   focusedPlaceId,
   onSelectPlace,
 }: MapCanvasProps) {
+  const chooserRef = useRef<HTMLDialogElement | null>(null);
+  const [nearby, setNearby] = useState<MapPlaceGroup[]>([]);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const engineRef = useRef<MapLibreEngine | null>(null);
   const markersRef = useRef<Marker[]>([]);
   const [mapReady, setMapReady] = useState(false);
   const [mapUnavailable, setMapUnavailable] = useState(false);
+
+  useEffect(() => {
+    if (nearby.length) chooserRef.current?.showModal();
+  }, [nearby]);
 
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
@@ -143,8 +149,10 @@ export default function MapCanvas({
             .map((group) => group.placeName)
             .join(", ");
           const isCluster = markerGroup.placeGroups.length > 1;
+          // Close sites can remain clustered even at the maximum zoom.
+          const needsChoice = isCluster && map.getZoom() >= 9;
           const markerLabel = isCluster
-            ? `Zoom to ${markerGroup.placeGroups.length} nearby places with ${entryCount} entries`
+            ? `${needsChoice ? "Choose from" : "Zoom to"} ${markerGroup.placeGroups.length} nearby places with ${entryCount} entries`
             : `${placeNames}: ${entryCount} ${
                 entryCount === 1 ? "entry" : "entries"
               }`;
@@ -157,10 +165,14 @@ export default function MapCanvas({
           button.textContent = String(entryCount);
           button.setAttribute("aria-label", markerLabel);
           button.addEventListener("click", () => {
+            if (needsChoice) {
+              setNearby(markerGroup.placeGroups);
+              return;
+            }
             if (isCluster) {
               map.easeTo({
                 center: [markerGroup.longitude, markerGroup.latitude],
-                zoom: Math.min(map.getZoom() + 2, 9),
+                zoom: Math.min(map.getZoom() + 2, map.getMaxZoom()),
                 duration: 500,
               });
               return;
@@ -205,6 +217,39 @@ export default function MapCanvas({
         className={styles.mapCanvas}
         aria-label="World map of Beer Chronicles entries"
       />
+      <dialog
+        ref={chooserRef}
+        aria-labelledby="nearby-heading"
+        onClose={() => setNearby([])}
+        className="m-auto max-h-[80dvh] w-96 max-w-[90vw] overflow-auto rounded-2xl bg-white p-5 text-stone-900 shadow-xl backdrop:bg-black/40"
+      >
+        <h3 id="nearby-heading" className="font-serif text-xl font-semibold">
+          Choose a nearby place
+        </h3>
+        <ul className="my-4 space-y-2">
+          {nearby.map((group) => (
+            <li key={group.placeId}>
+              <button
+                type="button"
+                className="min-h-11 w-full rounded-lg border border-stone-300 px-3 py-2 text-left hover:bg-stone-100"
+                onClick={() => {
+                  chooserRef.current?.close();
+                  onSelectPlace(group.placeId);
+                }}
+              >
+                {group.placeName}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className="min-h-11 rounded-lg bg-stone-900 px-4 text-white"
+          onClick={() => chooserRef.current?.close()}
+        >
+          Close
+        </button>
+      </dialog>
       {!mapReady && !mapUnavailable && (
         <div className={styles.mapLoading} role="status">
           Loading interactive map…

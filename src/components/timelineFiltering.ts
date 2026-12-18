@@ -2,10 +2,10 @@
 import {
   compareEventsChronologicallyAscending,
   compareEventsChronologicallyDescending,
-  getEventTimelineYear,
+  getEventYearRange,
 } from "./timelineUtils";
 import type { Tag, TimelineEvent } from "@/lib/types";
-import { normalizeSearchText } from "@/lib/searchText";
+import { normalizeSearchText, searchSpellings } from "@/lib/searchText";
 import { doesEventMatchStoryline } from "@/lib/eventStorylines";
 import { getStorylineBySlug } from "@/lib/storylines";
 
@@ -16,7 +16,7 @@ export type TagFilterMode = "all" | "any";
 const wholeWordTerms = new Set(["ale", "ipa", "esb", "usa"]);
 
 function searchWords(text: string): string[] {
-  return normalizeSearchText(text).match(/[\p{L}\p{N}]+/gu) ?? [];
+  return text.match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 function matchesWord(words: string[], token: string): boolean {
@@ -27,7 +27,7 @@ function matchesWord(words: string[], token: string): boolean {
 }
 
 function createTimelineSearch(query: string, tagNamesById: Map<string, string>) {
-  const tokens = searchWords(query);
+  const tokens = searchWords(normalizeSearchText(query));
   if (!tokens.length) {
     // A symbol-only query such as "&" should still search for that literal.
     const literal = query.trim();
@@ -43,15 +43,17 @@ function createTimelineSearch(query: string, tagNamesById: Map<string, string>) 
     const name = tag.name || tagNamesById.get(tag.id) || "";
     let words = matchingTagWords.get(name);
     if (!words) {
-      const parts = searchWords(name);
-      words = phrase.includes(` ${parts.join(" ")} `) ? parts : [];
+      words = searchSpellings(name).flatMap((spelling) => {
+        const parts = searchWords(spelling);
+        return phrase.includes(` ${parts.join(" ")} `) ? parts : [];
+      });
       matchingTagWords.set(name, words);
     }
     return words.includes(token);
   }
 
   return (event: TimelineEvent) => {
-    const words = searchWords(`${event.title} ${event.description ?? ""}`);
+    const words = searchSpellings(`${event.title} ${event.description ?? ""}`).flatMap(searchWords);
     return tokens.every((token) =>
       matchesWord(words, token) || event.tags?.some((tag) => tagMatches(tag, token))
     );
@@ -105,13 +107,8 @@ export function filterTimelineEvents({
       return false;
     }
 
-    const eventYear = getEventTimelineYear(event);
-
-    if (
-      eventYear === null ||
-      eventYear < startYear ||
-      eventYear > endYear
-    ) {
+    const range = getEventYearRange(event);
+    if (!range || range[1] < startYear || range[0] > endYear) {
       return false;
     }
 
