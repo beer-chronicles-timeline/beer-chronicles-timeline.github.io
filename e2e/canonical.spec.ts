@@ -3,6 +3,24 @@ import { test, expect } from "./fixtures";
 const homeCanonical = "https://beer-chronicles.org/";
 const eventPath = "/events/fc252325-4204-4381-b718-234fa91110dc/the-bavarian-beer-regulation-of-1516-is-issued";
 const storylinePath = "/storylines/yeast";
+
+for (const [path, destination] of [
+  ["/events", "/"],
+  ["/start-here", "/start-here/beer-history-in-six-stops"],
+]) {
+  test(`short address ${path} serves HTML and forwards to its canonical page @journey`, async ({ page, request }) => {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`rel="canonical" href="https://beer-chronicles.org${destination}"`);
+    expect(html).toContain(`href="${destination}">Continue to`);
+    const suffix = "?tags=Yeast#main-content";
+    await page.goto(path + suffix);
+    await expect(page).toHaveURL(destination + suffix);
+    await expect(page.locator("main h1")).toHaveCount(1);
+  });
+}
+
 const homePaths = [
   "/",
   "/?tags=Carlsberg",

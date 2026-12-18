@@ -1,4 +1,30 @@
 import { expect, test } from "./fixtures";
+import type { TimelineTransport } from "../src/lib/timelineTransport";
+
+test("tag search includes infrequent tags without expanding the default list @journey", async ({ page, request }) => {
+  const index: TimelineTransport = await (await request.get("/timeline-index.json")).json();
+  const rareTag = index.tags.find((_, i) =>
+    !index.visibleTags.includes(i) && index.events.some(event => event.tags.includes(i))
+  );
+  if (!rareTag) throw new Error("Expected an infrequent tag in the timeline fixture");
+  await page.goto("/");
+  await page.getByRole("button", { name: /^Tags/ }).click();
+  const search = page.getByRole("searchbox", { name: "Search tags" });
+  const checkbox = page.locator("label").filter({
+    has: page.getByText(rareTag.name, { exact: true }),
+  }).getByRole("checkbox");
+  await search.fill("   ");
+  await expect(checkbox).toHaveCount(0);
+  await search.fill(rareTag.name.toLowerCase());
+  await checkbox.check();
+  await expect(page).toHaveURL(url => url.searchParams.get("tags") === rareTag.name);
+  await search.fill("");
+  await expect(checkbox).toBeChecked();
+  // Deselecting the tag removes the checkbox immediately from the default list.
+  await checkbox.click();
+  await expect(checkbox).toHaveCount(0);
+  await expect(page).toHaveURL(url => !url.searchParams.has("tags"));
+});
 
 test("tag search matches accents and preserves selected filters @journey", async ({ page }) => {
   await page.goto("/");

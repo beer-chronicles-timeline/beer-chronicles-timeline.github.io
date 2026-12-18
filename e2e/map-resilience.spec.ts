@@ -1,5 +1,34 @@
 import { expect, test } from "./fixtures";
 import { version } from "maplibre-gl/package.json";
+import { buildMapLocations } from "../src/lib/mapLocations";
+import { buildMapPlaceGroups } from "../src/lib/mapPlaceGroups";
+import { decodeTimelineData } from "../src/lib/timelineTransport";
+
+test.describe("Static place index", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("@journey all mapped entries are linked and older entries open without JavaScript", async ({ page, request }) => {
+    const { events } = decodeTimelineData(await (await request.get("/timeline-index.json")).json());
+    const groups = buildMapPlaceGroups(buildMapLocations(events));
+    await page.goto("/map");
+    const index = page.getByRole("region", { name: "Browse reviewed places" });
+    const links = await index.locator("ul > li").evaluateAll(items =>
+      items.map(item => Array.from(item.querySelectorAll("a"), link => link.getAttribute("href")))
+    );
+    expect(links).toEqual(groups.map(group => group.locations.map(entry => entry.eventHref)));
+
+    await index.locator(":scope > details > summary").press("Enter");
+    const place = index.locator("li > details").first();
+    await place.locator("summary").press("Enter");
+    const older = place.getByRole("link").last();
+    await expect(older).toBeVisible();
+    const destination = await older.getAttribute("href");
+    await page.setViewportSize({ width: 320, height: 740 });
+    expect(await index.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await older.press("Enter");
+    await expect(page).toHaveURL(destination!);
+  });
+});
 
 test("@journey map modules are exported and the place index survives unavailable WebGL", async ({ page, request }) => {
   for (const file of ["maplibre-gl.mjs", "maplibre-gl-worker.mjs", "maplibre-gl-shared.mjs"]) {
@@ -20,7 +49,7 @@ test("@journey map modules are exported and the place index survives unavailable
   await expect(page.getByRole("status").filter({ hasText: "Interactive map unavailable" })).toBeVisible();
   const index = page.getByRole("region", { name: "Browse reviewed places" });
   await expect(index).toBeVisible();
-  await index.locator("summary").click();
+  await index.locator(":scope > details > summary").click();
   await expect(index.getByRole("link").first()).toHaveAttribute("href", /^\/events\//);
   expect(errors).toEqual([]);
 });
@@ -55,7 +84,7 @@ test("@journey a failed map engine leaves search and the place index usable", as
   await page.getByRole("button", { name: "Show place", exact: true }).click();
   await expect(page.getByRole("complementary", { name: "Selected map entry" })).toContainText("Žatec");
   const index = page.getByRole("region", { name: "Browse reviewed places" });
-  await index.locator("summary").click();
+  await index.locator(":scope > details > summary").click();
   await expect(index.getByRole("link").first()).toHaveAttribute("href", /^\/events\//);
   expect(errors).toEqual([]);
 });

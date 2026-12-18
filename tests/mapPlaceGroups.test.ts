@@ -105,8 +105,26 @@ test("map groups and the fallback index use full event dates within a year", () 
   assert.deepEqual(mapped, before);
 
   const html = renderToStaticMarkup(createElement(MapPlaceIndex, { locations: mapped }));
-  assert.ok(html.includes(`href="${group.locations[0].eventHref}"`));
-  assert.ok(!html.includes(`href="${group.locations[1].eventHref}"`));
+  assert.deepEqual(
+    [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+    group.locations.map((location) => location.eventHref)
+  );
+  for (const entry of group.locations) {
+    assert.ok(html.includes(entry.eventDateLabel));
+    assert.ok(html.includes(entry.eventTitle));
+  }
+});
+
+test("the static index keeps direct links for single entries and lists shared events under each place", () => {
+  const shared = { ...locations[1], id: "newer-other", placeId: "other", placeName: "Other Place" };
+  const html = renderToStaticMarkup(createElement(MapPlaceIndex, { locations: [...locations, shared] }));
+  assert.deepEqual(
+    [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+    [locations[2].eventHref, locations[1].eventHref, locations[0].eventHref, shared.eventHref]
+  );
+  assert.match(html, /<a [^>]*>Alpha Place/);
+  assert.match(html, /<summary[^>]*>Example Place.*?2 entries<\/span><\/summary>/);
+  assert.match(html, /<a [^>]*>Other Place/);
 });
 
 test("map chronology preserves day precision, historical years, BCE order, and undated entries", () => {

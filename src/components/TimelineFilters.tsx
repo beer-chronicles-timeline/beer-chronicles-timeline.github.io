@@ -29,7 +29,7 @@ type TimelineFiltersProps = {
   // Tags normally displayed in the manual dropdown
   allTags: Tag[];
 
-  // Complete tag list used to resolve direct URL links
+  // Complete tag list for search and direct URL links
   urlTags?: Tag[];
 
   selectedTagIds: string[];
@@ -102,7 +102,7 @@ export function TimelineFilters({
   }, [allTags, urlTags, selectedTagIds]);
 
   const tagSearchTokens = normalizeSearchText(tagSearchQuery).split(/\s+/).filter(Boolean);
-  const matchingTags = dropdownTags.filter((tag) => {
+  const matchingTags = tagSearchTokens.length === 0 ? dropdownTags : urlTags.filter((tag) => {
     const name = normalizeSearchText(tag.name);
     return tagSearchTokens.every((token) => name.includes(token));
   });
@@ -239,7 +239,7 @@ ${isActive ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100"}`}
               <div className="max-h-64 overflow-auto py-2">
                 {matchingTags.length === 0 && (
                   <div className="px-3 py-2 text-xs text-gray-500">
-                    {dropdownTags.length === 0
+                    {urlTags.length === 0
                       ? "No tags available"
                       : "No tags match your search."}
                   </div>

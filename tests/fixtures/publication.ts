@@ -31,5 +31,9 @@ export function createPublicationFixture(count = 750): PublicationRows {
     return tags.filter((tag, tagIndex) => featured.includes(tag.name) || tagIndex === index % tags.length || (tag.name === "Modern Craft Beer" && index % 5 === 0))
       .map((tag) => ({ event_id: event.id, tag_id: tag.id }));
   });
+  // Exercise search for a tag below the default dropdown's visibility threshold.
+  const rareTag = { id: "fixture-rare-tag", name: "Rare fixture tag" };
+  tags.push(rareTag);
+  eventTags.push({ event_id: events[0].id, tag_id: rareTag.id });
   return { events, tags, eventTags };
 }

@@ -12,6 +12,9 @@ export async function prepareReleaseManifest() {
   for (const path of ["/", "/map", "/bjcp-coverage", "/histogram", "/storylines", "/submit", READING_ROUTE_HREF]) {
     routes.set(path, { path, canonical: PUBLIC_ORIGIN + path });
   }
+  for (const [path, continueTo] of [["/events", "/"], ["/start-here", READING_ROUTE_HREF]]) {
+    routes.set(path, { path, canonical: PUBLIC_ORIGIN + continueTo, continueTo });
+  }
   const events = new Map(snapshot.events.map((event) => [event.id, event]));
   for (const { id, slug } of getEventRouteParams(snapshot.events)) {
     const event = events.get(id)!;
