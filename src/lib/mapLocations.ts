@@ -48,6 +48,16 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Locality coordinates from https://en.wikipedia.org/wiki/Lembeek (December 18, 2026).
+  lembeek: { name: "Lembeek, Belgium", latitude: 50.717, longitude: 4.217, precision: "city", locationRole: "Village where Boon brewed its first lambic" },
+  // Locality coordinates from https://en.wikipedia.org/wiki/Grimstad_(town) (December 18, 2026).
+  grimstad: { name: "Grimstad, Norway", latitude: 58.3405, longitude: 8.5934, precision: "city", locationRole: "Town where Nøgne Ø started in a garage" },
+  // Locality coordinates from https://en.wikipedia.org/wiki/Breda (December 18, 2026).
+  breda: { name: "Breda, Netherlands", latitude: 51.58889, longitude: 4.77583, precision: "city", locationRole: "City where Frontaal began at STEK" },
+  // Locality coordinates from https://en.wikipedia.org/wiki/Vaumort (December 18, 2026).
+  vaumort: { name: "Vaumort, France", latitude: 48.1553, longitude: 3.44, precision: "city", locationRole: "Village of the brewery at the time of its name change" },
+  // Locality coordinates from https://en.wikipedia.org/wiki/Groede (December 18, 2026).
+  groede: { name: "Groede, Netherlands", latitude: 51.37889, longitude: 3.50694, precision: "city", locationRole: "Home village of the brewery behind the award-winning beer" },
   // OpenStreetMap node 1599870196 via https://mapcarta.com/17995286 (December 17, 2026).
   sulzbach_an_der_murr: { name: "Sulzbach an der Murr, Germany", latitude: 49.00421, longitude: 9.49992, precision: "city", locationRole: "Town where Daniel Singh leased brewing equipment for SinghBräu" },
   // OpenStreetMap node 26032499 via https://mapcarta.com/fr/17920504 (December 17, 2026).
@@ -704,6 +714,11 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "476be491-f981-474d-b3c4-4e0c0521374b", placeId: "lembeek" },
+  { eventId: "2c07d11c-0cf4-4539-8022-048a20aa9da1", placeId: "grimstad" },
+  { eventId: "c523e693-7757-45b0-87c2-49ee25d39a70", placeId: "breda" },
+  { eventId: "3491a41a-522b-4a7b-b0b4-d0a0c3b4612c", placeId: "vaumort" },
+  { eventId: "8cdbf395-2ed5-468a-9b72-5a2704ff3972", placeId: "groede" },
   { eventId: "6ce5b1d2-372a-45f0-8a03-d01395ed4c2e", placeId: "spalt", locationRole: "Town that took over and operated the former Lammsbrauerei" },
   { eventId: "7dddffb0-d5de-4864-9fd4-4972a5aa4793", placeId: "sulzbach_an_der_murr" },
   { eventId: "2cc4f6f2-4dc1-4070-9d68-bedde7d5ccea", placeId: "saint_gilles_brussels" },
