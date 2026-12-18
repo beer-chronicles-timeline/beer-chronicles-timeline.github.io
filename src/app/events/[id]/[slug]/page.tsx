@@ -32,7 +32,7 @@ import {
 import { getEventRouteParams, isKnownEventSlug } from "@/lib/eventAliases";
 import EventAliasRedirect from "@/components/EventAliasRedirect";
 import ReadingRouteNavigation from "@/components/ReadingRouteNavigation";
-import { getReadingRouteStops } from "@/lib/readingRoute";
+import { getReadingRouteStops, READING_ROUTE_HREF, READING_ROUTE_TITLE } from "@/lib/readingRoute";
 
 const BASE_URL = "https://beer-chronicles.org";
 const DEFAULT_SOCIAL_IMAGE =
@@ -152,7 +152,9 @@ export default async function EventPage({
   const relatedEvents = getRelatedEvents(event, events);
   const routeStops = getReadingRouteStops(events);
   const routeLinks = routeStops.map(({ id, title, href }) => ({ id, title, href }));
-  const isRouteStop = routeLinks.some((stop) => stop.id === event.id);
+  const routeIndex = routeLinks.findIndex((stop) => stop.id === event.id);
+  const isRouteStop = routeIndex >= 0;
+  const nextStop = routeLinks[routeIndex + 1];
   const connectedEvents = getConnectedEvents(event, events);
   const socialImage = event.image_url ?? DEFAULT_SOCIAL_IMAGE;
   const absoluteSocialImageUrl = new URL(
@@ -227,7 +229,18 @@ export default async function EventPage({
         </article>
 
         {isRouteStop && (
-          <Suspense fallback={null}>
+          <Suspense fallback={
+            <nav aria-label="Guided reading" className="mt-6 flex flex-wrap justify-center gap-x-6 text-sm text-stone-700">
+              <Link className="py-3 underline underline-offset-2" href={READING_ROUTE_HREF}>
+                {READING_ROUTE_TITLE}
+              </Link>
+              {nextStop && (
+                <Link className="py-3 underline underline-offset-2" href={nextStop.href}>
+                  Next stop: {nextStop.title} →
+                </Link>
+              )}
+            </nav>
+          }>
             <ReadingRouteNavigation eventId={event.id} stops={routeLinks} />
           </Suspense>
         )}

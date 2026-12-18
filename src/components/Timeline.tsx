@@ -123,11 +123,15 @@ export default function Timeline({
   maxYear,
 }: TimelineProps) {
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  const resultCountRef = useRef<HTMLDivElement>(null);
+  const [filterRevision, setFilterRevision] = useState(0);
+  const [yearRevision, setYearRevision] = useState(0);
   const copyFeedbackTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
-  const [randomEvent, setRandomEvent] =
-    useState<TimelineEvent | null>(null);
+  const [selection, setSelection] = useState<{
+    id: string;
+    origin: "timeline" | "related" | "random";
+  } | null>(null);
   const [completeEvents, setCompleteEvents] = useState<TimelineEvent[] | null>(
     null
   );
@@ -197,6 +201,8 @@ export default function Timeline({
   const timelineEvents = completeEvents ?? events;
 
   const applyUrlState = useCallback((state: TimelineUrlState) => {
+    // Discard pending search and year drafts when replacing the whole view.
+    setFilterRevision((revision) => revision + 1);
     setActiveCategory(state.activeCategory);
     setStartYear(state.startYear);
     setEndYear(state.endYear);
@@ -417,26 +423,51 @@ export default function Timeline({
     return () => window.clearTimeout(timeoutId);
   }, [renderWindowKey, showingCount, totalEvents, areResultsIncomplete]);
 
-  const hasActiveFilters =
-    activeStoryline !== undefined ||
-    activeCategory !== null ||
-    startYear !== minYear ||
-    endYear !== maxYear ||
-    selectedTagIds.length > 0 ||
-    searchQuery.trim() !== "";
+  const activeFilters: { key: string; label: string; remove: () => void }[] = [];
+  if (activeCategory) {
+    activeFilters.push({
+      key: "category", label: activeCategory, remove: () => setActiveCategory(null),
+    });
+  }
+  for (const id of selectedTagIds) {
+    const tag = urlTags.find((candidate) => candidate.id === id);
+    if (!tag) continue;
+    activeFilters.push({
+      key: `tag-${id}`, label: `Tag: ${tag.name}`,
+      remove: () => {
+        setSelectedTagIds(selectedTagIds.filter((selected) => selected !== id));
+        if (selectedTagIds.length === 1) setTagFilterMode("all");
+      },
+    });
+  }
+  if (startYear !== minYear || endYear !== maxYear) {
+    const yearLabel = (year: number) => year < 0 ? `${-year} BCE` : String(year);
+    activeFilters.push({
+      key: "years", label: `${yearLabel(startYear)}–${yearLabel(endYear)}`,
+      remove: () => {
+        setStartYear(minYear);
+        setEndYear(maxYear);
+        setYearRevision((revision) => revision + 1);
+      },
+    });
+  }
+  if (searchQuery.trim()) {
+    activeFilters.push({
+      key: "search", label: `Search: ${searchQuery.trim()}`, remove: () => setSearchQuery(""),
+    });
+  }
+  const hasActiveFilters = !!activeStoryline || activeFilters.length > 0;
 
   const completeEventById = useMemo(
     () => new Map(completeEvents?.map((event) => [event.id, event]) ?? []),
     [completeEvents]
   );
-  const selectedEvent = selectedEventId
-    ? completeEventById.get(selectedEventId) ?? null
-    : null;
-  const selectedEventIndex = selectedEventId === null ? -1
-    : filteredEvents.findIndex((event) => event.id === selectedEventId);
-
-  const modalEvent = randomEvent ?? selectedEvent;
-  const isRandomDiscovery = randomEvent !== null;
+  const modalEvent = selection ? completeEventById.get(selection.id) : null;
+  // Suggestions may fall outside the current filters. Only offer neighbors
+  // when the entry has a position in the reader's current timeline.
+  const selectedEventIndex = selection && selection.origin !== "random"
+    ? filteredEvents.findIndex((event) => event.id === selection.id)
+    : -1;
   const relatedEvents = modalEvent
     ? getRelatedEvents(modalEvent, timelineEvents)
     : [];
@@ -445,10 +476,9 @@ export default function Timeline({
     : [];
 
   const handleOpenModal = async (event: TimelineEvent) => {
-    setRandomEvent(null);
     try {
       await loadCompleteEvents();
-      setSelectedEventId(event.id);
+      setSelection({ id: event.id, origin: "timeline" });
     } catch {
       window.location.assign(getEventPath(
         event.id,
@@ -458,13 +488,11 @@ export default function Timeline({
   };
 
   const handleOpenRelatedEvent = (event: TimelineEvent) => {
-    setRandomEvent(event);
-    setSelectedEventId(null);
+    setSelection({ id: event.id, origin: "related" });
   };
 
   const handleCloseModal = () => {
-    setSelectedEventId(null);
-    setRandomEvent(null);
+    setSelection(null);
   };
 
   const handleOpenFilterLink = (href: string) => {
@@ -477,35 +505,11 @@ export default function Timeline({
     window.history.pushState(null, "", href);
   };
 
-  const handleNextEvent = useCallback(() => {
-    if (randomEvent) {
-      return;
-    }
-
-    setSelectedEventId((currentId) => {
-      const currentIndex = filteredEvents.findIndex(
-        (event) => event.id === currentId
-      );
-      return currentIndex >= 0 && currentIndex < filteredEvents.length - 1
-        ? filteredEvents[currentIndex + 1].id
-        : currentId;
-    });
-  }, [randomEvent, filteredEvents]);
-
-  const handlePrevEvent = useCallback(() => {
-    if (randomEvent) {
-      return;
-    }
-
-    setSelectedEventId((currentId) => {
-      const currentIndex = filteredEvents.findIndex(
-        (event) => event.id === currentId
-      );
-      return currentIndex > 0
-        ? filteredEvents[currentIndex - 1].id
-        : currentId;
-    });
-  }, [randomEvent, filteredEvents]);
+  const openNeighbor = (offset: -1 | 1) => {
+    if (selectedEventIndex < 0) return;
+    const neighbor = filteredEvents[selectedEventIndex + offset];
+    if (neighbor) setSelection({ id: neighbor.id, origin: "timeline" });
+  };
 
   const handleRandomEvent = () => {
     if (timelineEvents.length === 0 || isRollingRandom) {
@@ -527,8 +531,7 @@ export default function Timeline({
         Math.random() * discoveryEvents.length
       );
 
-      setSelectedEventId(null);
-      setRandomEvent(discoveryEvents[randomIndex]);
+      setSelection({ id: discoveryEvents[randomIndex].id, origin: "random" });
       setIsRollingRandom(false);
     }, 350);
   };
@@ -588,6 +591,7 @@ export default function Timeline({
       </noscript>
 
       <section
+        id="timeline-controls"
         aria-label="Timeline exploration controls"
         data-timeline-ready={hasRestoredUrlState ? "true" : "false"}
         className="timeline-interactive-control mx-auto mb-4 w-full max-w-4xl border-y border-stone-200 py-2"
@@ -615,7 +619,10 @@ export default function Timeline({
               </span>
               <button
                 type="button"
-                onClick={() => setStorylineSlug(null)}
+                onClick={() => {
+                  setStorylineSlug(null);
+                  resultCountRef.current?.focus();
+                }}
                 className="min-h-11 rounded-full border border-stone-300 px-3 text-sm hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
               >
                 Clear Storyline
@@ -623,6 +630,7 @@ export default function Timeline({
             </div>
           )}
           <TimelineFiltersWrapper
+            key={`${filterRevision}-${yearRevision}`}
             activeCategory={activeCategory}
             setActiveCategory={setActiveCategory}
             startYear={startYear}
@@ -642,7 +650,11 @@ export default function Timeline({
 
           <div className="mt-3 flex flex-col items-center justify-center gap-2 border-t border-stone-200 pt-3 md:flex-row md:gap-3">
             <div className="flex w-full justify-center md:w-auto">
-              <div className="whitespace-nowrap rounded-full bg-stone-100 px-4 py-1 text-sm text-stone-700">
+              <div
+                ref={resultCountRef}
+                tabIndex={-1}
+                className="whitespace-nowrap rounded-full bg-stone-100 px-4 py-1 text-sm text-stone-700 focus-visible:outline-2 focus-visible:outline-stone-500"
+              >
                 {hasActiveFilters || areResultsIncomplete ? (
                   <>
                     {areResultsIncomplete
@@ -670,6 +682,7 @@ export default function Timeline({
 
             <div className="flex flex-wrap items-center justify-center gap-2">
               <TimelineSearch
+                key={filterRevision}
                 value={searchQuery}
                 onChange={setSearchQuery}
               />
@@ -725,6 +738,40 @@ export default function Timeline({
               {copyFeedback}
             </span>
           </div>
+          {hasActiveFilters && (
+            <div role="group" aria-label="Active filters" className="mt-2 flex flex-wrap items-center justify-center gap-2">
+              {activeFilters.map((filter) => (
+                <button
+                  key={filter.key}
+                  type="button"
+                  aria-label={`Remove filter: ${filter.label}`}
+                  onClick={(event) => {
+                    const next = event.currentTarget.nextElementSibling;
+                    if (next instanceof HTMLButtonElement && (activeFilters.length > 1 || activeStoryline)) {
+                      next.focus();
+                    } else {
+                      resultCountRef.current?.focus();
+                    }
+                    filter.remove();
+                  }}
+                  className="inline-flex min-h-10 max-w-full items-center gap-2 rounded-full bg-stone-100 px-3 py-1 text-left text-sm text-stone-800 hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
+                >
+                  <span className="min-w-0 wrap-anywhere">{filter.label}</span>
+                  <span aria-hidden="true">×</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  applyUrlState({ ...readUrlState(""), isOldestFirst });
+                  resultCountRef.current?.focus();
+                }}
+                className="min-h-10 rounded-full px-3 text-sm font-medium text-stone-700 underline underline-offset-2 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500"
+              >
+                Clear all filters
+              </button>
+            </div>
+          )}
         </fieldset>
       </section>
 
@@ -848,19 +895,11 @@ export default function Timeline({
           onOpenRelatedEvent={handleOpenRelatedEvent}
           onOpenFilterLink={handleOpenFilterLink}
           onClose={handleCloseModal}
-          onNext={handleNextEvent}
-          onPrev={handlePrevEvent}
-          hasNext={
-            !isRandomDiscovery &&
-            selectedEventIndex >= 0 &&
-            selectedEventIndex <
-              filteredEvents.length - 1
-          }
-          hasPrev={
-            !isRandomDiscovery &&
-            selectedEventIndex > 0
-          }
-          isRandomDiscovery={isRandomDiscovery}
+          onNext={() => openNeighbor(1)}
+          onPrev={() => openNeighbor(-1)}
+          hasNext={selectedEventIndex >= 0 && selectedEventIndex < filteredEvents.length - 1}
+          hasPrev={selectedEventIndex > 0}
+          isRandomDiscovery={selection?.origin === "random"}
         />
       )}
     </>

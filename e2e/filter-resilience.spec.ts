@@ -1,5 +1,46 @@
 import { expect, test } from "./fixtures";
 
+test("@journey scroll-to-top stays clear of the mobile timeline controls", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/?tags=Gose&tags=Hops&tagMode=any");
+  const filters = page.getByRole("group", { name: "Active filters" });
+  await expect(filters).toBeVisible();
+  const top = page.getByRole("button", { name: "Scroll to top" });
+  const controls = page.getByRole("region", { name: "Timeline exploration controls" });
+  await controls.evaluate(element => window.scrollBy(0, element.getBoundingClientRect().bottom + 10));
+  await expect(top).toBeVisible();
+  await filters.evaluate(element => element.scrollIntoView({ block: "end" }));
+  await expect(top).toBeHidden();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  expect(await filters.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
+test("@journey active filters can be removed separately or cleared without losing sort and attribution", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/?ref=test&category=Laws&from=-500&to=1900&tags=Gose&tags=Hops&tagMode=any&order=oldest&string=beer&storyline=early-beer-history#main-content");
+  const filters = page.getByRole("group", { name: "Active filters" });
+  const remove = (label: string) => filters.getByRole("button", { name: "Remove filter: " + label, exact: true });
+  await expect(remove("500 BCE–1900")).toBeVisible();
+  await expect(remove("Laws")).toBeVisible();
+  await expect(remove("Search: beer")).toBeVisible();
+  await remove("Tag: Gose").press("Enter");
+  await expect(remove("Tag: Hops")).toBeFocused();
+  await expect(page).toHaveURL(url => url.searchParams.getAll("tags").join() === "Hops");
+  await remove("Tag: Hops").click();
+  await expect(page).toHaveURL(url => !url.searchParams.has("tagMode") && url.searchParams.get("category") === "Laws");
+  const from = page.getByRole("textbox", { name: "Start year" });
+  await from.fill("invalid");
+  await filters.getByRole("button", { name: "Clear all filters" }).click();
+  await expect(filters).toHaveCount(0);
+  await expect(page).toHaveURL("/?ref=test&order=oldest#main-content");
+  await expect(from).toHaveAttribute("aria-invalid", "false");
+  await expect(page.getByRole("textbox", { name: "Search timeline" })).toHaveValue("");
+  await expect(page.getByRole("region", { name: "Timeline exploration controls" })
+    .getByText(/events in total/)).toBeFocused();
+  await page.getByRole("button", { name: /^Tags/ }).click();
+  await expect(page.getByText("Counts cover the full timeline.")).toBeVisible();
+});
+
 test("@journey rapid timeline drags do not fetch routes or navigate", async ({ page }) => {
   const routeRequests: string[] = [];
   await page.route("**/index.txt*", async (route) => {

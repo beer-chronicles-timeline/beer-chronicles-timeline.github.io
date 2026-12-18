@@ -198,7 +198,7 @@ ${isActive ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100"}`}
               setIsTagDropdownOpen((open) => !open);
             }}
             aria-expanded={isTagDropdownOpen}
-            aria-controls={tagDropdownId}
+            aria-controls={isTagDropdownOpen ? tagDropdownId : undefined}
             className="inline-flex min-h-10 items-center gap-2 rounded-full border bg-white px-3 py-1 text-sm transition hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
           >
             <span>Tags</span>
@@ -231,6 +231,9 @@ ${isActive ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100"}`}
                   placeholder="Search tags…"
                   className="h-10 w-full rounded-md border border-gray-300 px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 md:text-sm"
                 />
+                {tagCounts && (
+                  <p className="mt-2 text-xs text-stone-600">Counts cover the full timeline.</p>
+                )}
                 <p role="status" className="mt-1 text-xs text-gray-600">
                   {tagSearchTokens.length > 0
                     ? `${matchingTags.length} matching ${matchingTags.length === 1 ? "tag" : "tags"}`

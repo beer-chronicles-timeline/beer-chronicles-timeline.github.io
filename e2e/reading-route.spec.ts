@@ -1,5 +1,28 @@
 import { expect, test } from "./fixtures";
 
+test.describe("Static reading route", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("all six stops remain connected without JavaScript @journey", async ({ page }) => {
+    const overview = "/start-here/beer-history-in-six-stops";
+    await page.goto(overview);
+    const stops = page.getByRole("list", { name: "Reading route stops" });
+    const titles = await stops.getByRole("heading", { level: 3 }).allTextContents();
+    expect(titles).toHaveLength(6);
+    await page.getByRole("link", { name: "Begin with stop 1" }).click();
+    const links = page.getByRole("navigation", { name: "Guided reading" });
+    for (const [index, title] of titles.entries()) {
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      await expect(links.getByRole("link", { name: "Beer history in six stops" })).toHaveAttribute("href", overview);
+      const next = links.getByRole("link", { name: /^Next stop/ });
+      if (index < titles.length - 1) await next.click();
+      else await expect(next).toHaveCount(0);
+    }
+    await links.getByRole("link", { name: "Beer history in six stops" }).click();
+    await expect(stops.getByRole("listitem")).toHaveCount(6);
+  });
+});
+
 test("a newcomer can follow all six selected entries and return to the route @journey", async ({ page }) => {
   await page.goto("/");
   const card = page.getByRole("region", { name: "Start here", exact: true });

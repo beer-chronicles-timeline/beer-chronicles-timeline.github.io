@@ -12,6 +12,24 @@ async function openFirstModal(page: Page) {
   return { dialog, opener, originalUrl: page.url() };
 }
 
+test("@journey dialog controls follow the current results and distinguish random discovery", async ({ page }) => {
+  const { dialog } = await openFirstModal(page);
+  const title = dialog.locator("#timeline-modal-title");
+  const initial = await title.innerText();
+  const previous = dialog.getByRole("button", { name: /Previous/ });
+  const next = dialog.getByRole("button", { name: /Next/ });
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect(title).not.toHaveText(initial);
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+  await previous.click();
+  await expect(title).toHaveText(initial);
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: /Surprise Me/ }).click();
+  await expect(dialog.getByText(/Random Discovery/)).toBeVisible();
+  await expect(next).toHaveCount(0);
+});
+
 test("@journey related-entry navigation preserves keyboard focus", async ({ page, browserName }) => {
   const { dialog, opener, originalUrl } = await openFirstModal(page);
   const title = dialog.locator("#timeline-modal-title");
@@ -23,6 +41,8 @@ test("@journey related-entry navigation preserves keyboard focus", async ({ page
   await related.focus();
   await related.press("Enter");
   await expect(title).not.toHaveText(originalTitle);
+  await expect(dialog.getByText(/Random Discovery/)).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: /Previous/ })).toBeEnabled();
   expect(relatedText).toContain(await title.innerText());
   await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
   await expect(page).toHaveURL(originalUrl);

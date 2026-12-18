@@ -4,22 +4,24 @@
 import { useState, useEffect } from "react";
 import { prefersReducedMotion } from "@/lib/motionPreferences";
 
-export default function ScrollToTop() {
+export default function ScrollToTop({ afterId }: { afterId?: string }) {
   const [isVisible, setIsVisible] = useState(false);
 
-  // Show button when page is scrolled down 300px
+  // Keep the floating button clear of controls that wrap on small screens.
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
+    const controls = afterId ? document.getElementById(afterId) : null;
+    if (controls && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        setIsVisible(entry.boundingClientRect.bottom <= 0);
+      });
+      observer.observe(controls);
+      return () => observer.disconnect();
+    }
 
+    const toggleVisibility = () => setIsVisible(window.scrollY > 300);
     window.addEventListener("scroll", toggleVisibility);
     return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
+  }, [afterId]);
 
   const scrollToTop = () => {
     window.scrollTo({

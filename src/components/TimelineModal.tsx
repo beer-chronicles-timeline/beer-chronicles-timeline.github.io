@@ -60,7 +60,6 @@ export default function TimelineModal({
     }
 
     dialog.showModal();
-    closeButtonRef.current?.focus();
 
     return () => {
       if (dialog.open) {
@@ -101,6 +100,8 @@ export default function TimelineModal({
   }, []);
 
   useEffect(() => {
+    // The previous control may disappear or become disabled on entry changes.
+    closeButtonRef.current?.focus({ preventScroll: true });
     modalContentRef.current?.scrollTo({
       top: 0,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
@@ -208,13 +209,6 @@ export default function TimelineModal({
     onOpenFilterLink(href);
   };
 
-  const handleOpenRelatedEvent = (relatedEvent: TimelineEvent) => {
-    // The activated suggestion disappears when it becomes the current entry.
-    // Keep focus on a control that survives both related and connected changes.
-    closeButtonRef.current?.focus({ preventScroll: true });
-    onOpenRelatedEvent(relatedEvent);
-  };
-
   return (
     <dialog
       ref={dialogRef}
@@ -266,22 +260,22 @@ export default function TimelineModal({
 
         <ConnectedHistory
           connections={connectedEvents}
-          onOpenEvent={handleOpenRelatedEvent}
+          onOpenEvent={onOpenRelatedEvent}
         />
         <RelatedEvents
           relatedEvents={relatedEvents}
-          onOpenRelatedEvent={handleOpenRelatedEvent}
+          onOpenRelatedEvent={onOpenRelatedEvent}
         />
 
-        {!isRandomDiscovery && (
+        {(hasPrev || hasNext) && (
           <>
-            <div className="mt-4 border-t pt-3 md:hidden">
+            <div className="mt-4 border-t border-stone-200 pt-3">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={onPrev}
                   disabled={!hasPrev}
-                  className="min-h-10 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-11 rounded-full border border-stone-300 px-2 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   ← Previous
                 </button>
@@ -290,14 +284,14 @@ export default function TimelineModal({
                   type="button"
                   onClick={onNext}
                   disabled={!hasNext}
-                  className="min-h-10 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-11 rounded-full border border-stone-300 px-2 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next →
                 </button>
               </div>
             </div>
 
-            <div className="mt-4 hidden border-t pt-3 text-center text-xs text-gray-400 md:block">
+            <div className="mt-3 hidden text-center text-xs text-stone-600 md:block">
               ← → arrow keys to navigate
             </div>
           </>

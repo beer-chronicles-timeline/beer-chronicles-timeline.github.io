@@ -283,7 +283,7 @@ test("@mobile timeline reflows at a 320 CSS-pixel viewport", async ({
 test("@webkit core timeline controls and modal work", async ({ page }) => {
   await page.goto("/");
 
-  const lawsFilter = page.getByRole("button", { name: "Laws" });
+  const lawsFilter = page.getByRole("button", { name: "Laws", exact: true });
   await lawsFilter.click();
   await expect(lawsFilter).toHaveAttribute("aria-pressed", "true");
 

@@ -119,7 +119,7 @@ export default async function Home() {
       />
 
       <Footer />
-      <ScrollToTop />
+      <ScrollToTop afterId="timeline-controls" />
     </main>
   );
 }
