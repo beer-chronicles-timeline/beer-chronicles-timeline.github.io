@@ -115,8 +115,6 @@ export default function MapExplorer({ locations }: MapExplorerProps) {
   }, []);
 
   function selectSearchResult(group: MapPlaceGroup) {
-    setPeriod("all");
-    setCategory("all");
     setPlaceQuery(group.placeName);
     handleSelectPlace(group.placeId);
   }

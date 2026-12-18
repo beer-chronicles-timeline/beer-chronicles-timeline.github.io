@@ -137,6 +137,37 @@ test("@journey leaving during module loading allows a clean return to the map", 
   expect(errors).toEqual([]);
 });
 
+test("@journey place search keeps period and category for direct and listed results", async ({ page }) => {
+  await page.goto("/map");
+  const period = page.getByRole("combobox", { name: /^Period/ });
+  const category = page.getByRole("combobox", { name: /^Category/ });
+  const input = page.getByLabel("Find a reviewed place");
+  const panel = page.getByRole("complementary", { name: "Selected map entry" });
+  await period.selectOption("1800-1945");
+  await category.selectOption("Events");
+  await input.fill("Trier");
+  const submit = page.getByRole("button", { name: "Show place", exact: true });
+  await submit.press("Enter");
+  await expect(period).toHaveValue("1800-1945");
+  await expect(category).toHaveValue("Events");
+  await expect(panel).toContainText("Trier, Germany");
+  await expect(panel).toContainText("No entries match the current filters");
+  await expect(page.locator("#place-search-status")).toContainText("No entries match");
+
+  await period.selectOption("all");
+  await expect(panel.getByRole("link").first()).toBeVisible();
+  await expect(page.locator("#place-search-status")).not.toContainText("No entries match");
+
+  await period.selectOption("before-1800");
+  await input.fill("Germany");
+  await submit.click();
+  await page.getByRole("list", { name: "Matching reviewed places" })
+    .getByRole("button", { name: "Munich, Germany", exact: true }).click();
+  await expect(panel).toContainText("Munich, Germany");
+  await expect(period).toHaveValue("before-1800");
+  await expect(category).toHaveValue("Events");
+});
+
 test("@journey country search lists places and offers the national marker separately", async ({ page }) => {
   await page.goto("/map");
   const input = page.getByLabel("Find a reviewed place");
