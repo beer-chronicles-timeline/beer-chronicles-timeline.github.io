@@ -154,7 +154,7 @@ export default function AboutPage() {
             historical uncertainty in the{" "}
             <Link
               href="/editorial-principles"
-              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Editorial Principles
             </Link>
@@ -165,7 +165,7 @@ export default function AboutPage() {
             My interest in beer history also shapes the{" "}
             <Link
               href="/tastings"
-              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               beer tastings I offer
             </Link>
@@ -182,14 +182,14 @@ export default function AboutPage() {
             needs to be included, please{" "}
             <Link
               href="/submit"
-              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               submit a new entry here
             </Link>
             . You can also help investigate unresolved questions on the{" "}
             <Link
               href="/challenges"
-              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Open Challenges page
             </Link>
@@ -230,7 +230,7 @@ export default function AboutPage() {
         <div className="mt-8 pt-4 text-sm text-gray-600">
           <Link
             href="/"
-            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
           >
             ← Back to the Beer History Timeline
           </Link>

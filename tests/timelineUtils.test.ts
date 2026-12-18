@@ -6,6 +6,7 @@ import {
   formatEventDate,
   getEventChronologicalSortValue,
   getEventTimelineYear,
+  getHistogramYear,
   getRelatedEvents,
 } from "../src/components/timelineUtils.ts";
 import type {
@@ -474,4 +475,14 @@ test("date proximity crosses BCE and CE without introducing year zero", () => {
     getRelatedEvents(current, [after, before]).map((event) => event.id),
     ["before", "after"]
   );
+});
+
+test("histogram counts stay inside the displayed century without changing sorting", () => {
+  for (const year of [1100, 1500]) {
+    const event = createEvent({ id: "legacy", eventDate: String(year) + "-01-01", datePrecision: "century" });
+    assert.equal(getHistogramYear(event), year + 1);
+    assert.equal(getEventTimelineYear(event), year);
+  }
+  assert.equal(getHistogramYear(createEvent({ id: "mid", historicalYear: 1750, datePrecision: "century" })), 1750);
+  assert.equal(getHistogramYear(createEvent({ id: "unknown" })), null);
 });

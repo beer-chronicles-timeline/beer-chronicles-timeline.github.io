@@ -130,7 +130,7 @@ export default function ChallengesPage() {
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                 <Link
                   href={challenge.backgroundHref}
-                  className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                  className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                 >
                   Read the background and existing sources
                 </Link>
@@ -138,7 +138,7 @@ export default function ChallengesPage() {
                 {challenge.storylineHref && (
                   <Link
                     href={challenge.storylineHref}
-                    className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                    className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                   >
                     India Pale Ale Storyline
                   </Link>
@@ -160,7 +160,7 @@ export default function ChallengesPage() {
         <div className="mt-8 pt-4 text-sm text-gray-600">
           <Link
             href="/"
-            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
           >
             ← Back to the Beer History Timeline
           </Link>

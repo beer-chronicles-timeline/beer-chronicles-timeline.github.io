@@ -99,7 +99,7 @@ function StorylineCard({
                 featuredEvent.id,
                 featuredEvent.title
               )}
-              className="block font-serif text-base font-semibold leading-5 text-stone-900 underline decoration-transparent underline-offset-2 transition hover:decoration-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
+              className="block font-serif text-base font-semibold leading-5 text-stone-900 underline decoration-transparent underline-offset-2 transition hover:decoration-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
             >
               {featuredEvent.title}
             </Link>
@@ -249,7 +249,7 @@ export default async function StorylinesPage() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="rounded-full border border-stone-300 bg-stone-50 px-3 py-1.5 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
+                className="rounded-full border border-stone-300 bg-stone-50 px-3 py-1.5 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
               >
                 {section.title}
               </a>

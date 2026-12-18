@@ -156,7 +156,7 @@ export default function ImprintPage() {
               available on the{" "}
               <Link
                 href="/privacy"
-                className="rounded-sm underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                className="rounded-sm underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
               >
                 Privacy Information page
               </Link>

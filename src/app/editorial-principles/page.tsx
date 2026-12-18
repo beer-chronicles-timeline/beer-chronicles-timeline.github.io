@@ -119,7 +119,7 @@ export default function EditorialPrinciplesPage() {
               the project is collected on the{" "}
               <Link
                 href="/sources"
-                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
               >
                 Sources page
               </Link>
@@ -244,14 +244,14 @@ export default function EditorialPrinciplesPage() {
               finding through the{" "}
               <Link
                 href="/submit"
-                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
               >
                 Submission page
               </Link>
               . Current unresolved questions are collected on the{" "}
               <Link
                 href="/challenges"
-                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
               >
                 Open Challenges page
               </Link>
@@ -263,7 +263,7 @@ export default function EditorialPrinciplesPage() {
         <div className="mt-8 pt-4 text-sm text-gray-600">
           <Link
             href="/"
-            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
           >
             ← Back to the Beer History Timeline
           </Link>

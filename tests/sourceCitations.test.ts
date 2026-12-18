@@ -139,6 +139,11 @@ test("qualifies disclosed affiliate citations without affecting other references
     'Book catalogue.\nhttps://www.amazon.de/dp/EXAMPLE'
   );
 
+  assert.equal(citations.length, 4);
+  assert.deepEqual(citations[0], {
+    text: ["Book reference.", "(affiliate link)"],
+    urls: ["https://amzn.to/example"],
+  });
   assert.deepEqual(
     citations.flatMap((citation) => citation.urls.map((url) => ({
       url,

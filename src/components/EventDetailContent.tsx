@@ -108,7 +108,7 @@ export default function EventDetailContent({
                   <Link
                     key={storyline.slug}
                     href={getStorylineHref(storyline)}
-                    className="rounded-full border border-stone-300 bg-stone-50 px-3 py-1.5 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
+                    className="rounded-full border border-stone-300 bg-stone-50 px-3 py-1.5 text-sm font-medium text-stone-700 transition hover:border-stone-400 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
                   >
                     {storyline.title}
                   </Link>
@@ -140,7 +140,7 @@ export default function EventDetailContent({
                   <Link
                     key={tag.id}
                     href={`/?tags=${encodeURIComponent(tag.name)}`}
-                    className="rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
+                    className="rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-600 transition hover:bg-stone-200 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
                   >
                     {tag.name}
                   </Link>
@@ -221,7 +221,7 @@ export default function EventDetailContent({
                           title={url}
                           target="_blank"
                           rel={getSourceLinkRel(citation)}
-                          className="break-all rounded-sm text-xs font-medium text-stone-600 underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                          className="break-all rounded-sm text-xs font-medium text-stone-600 underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                         >
                           {getSourceLinkLabel(url)}
                         </a>
@@ -263,7 +263,7 @@ export default function EventDetailContent({
                 event.id,
                 event.title
               )}
-              className={`inline-block text-sm text-stone-500 underline decoration-stone-300 underline-offset-2 transition hover:text-stone-700 hover:decoration-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2 ${
+              className={`inline-block text-sm text-stone-500 underline decoration-stone-300 underline-offset-2 transition hover:text-stone-700 hover:decoration-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2 ${
                 isPermanentPage ? "py-2" : "py-1"
               }`}
             >

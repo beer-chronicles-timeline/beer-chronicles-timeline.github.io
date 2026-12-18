@@ -245,7 +245,7 @@ export default function SourcesPage() {
             uncertainty, see the{" "}
             <Link
               href="/editorial-principles"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Editorial Principles
             </Link>
@@ -283,7 +283,7 @@ export default function SourcesPage() {
                           ? "noopener noreferrer sponsored"
                           : "noopener noreferrer"
                       }
-                      className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                      className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                     >
                       {source.title}
                     </a>
@@ -320,7 +320,7 @@ export default function SourcesPage() {
                   href={timeline.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                  className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                 >
                   {timeline.title}
                 </a>
@@ -342,7 +342,7 @@ export default function SourcesPage() {
               href="https://luppolodimare.it"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Davide Cappannari
             </a>, Jorge Leão da Silva,{" "}
@@ -350,7 +350,7 @@ export default function SourcesPage() {
               href="https://www.instagram.com/bierblogtrier/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Andreas Gniffke
             </a>,
@@ -360,7 +360,7 @@ export default function SourcesPage() {
               href="https://fermentos.beer/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Ben Kirst
             </a>, 
@@ -369,7 +369,7 @@ export default function SourcesPage() {
               href="https://www.instagram.com/bierliebemainz"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Inken Küpper
             </a>, 
@@ -381,7 +381,7 @@ export default function SourcesPage() {
               href="https://www.instagram.com/hopfenjuenger.de/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Johannes Meyer
             </a>,
@@ -390,7 +390,7 @@ export default function SourcesPage() {
               href="https://www.instagram.com/panszpik/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Marcin Ostajewski
             </a>, 
@@ -401,7 +401,7 @@ export default function SourcesPage() {
               href="http://www.brauerstern.de/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Matthias Trum
             </a>{" "}
@@ -409,7 +409,7 @@ export default function SourcesPage() {
               href="http://www.schlenkerla.de/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Schlenkerla
             </a>), and{" "}
@@ -417,7 +417,7 @@ export default function SourcesPage() {
               href="https://www.instagram.com/diebierologin/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+              className="underline hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
             >
               Julia Trunz
             </a>
@@ -429,7 +429,7 @@ export default function SourcesPage() {
         <div className="mt-8 pt-4 text-sm text-gray-600">
           <Link
             href="/"
-            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
           >
             ← Back to the Beer History Timeline
           </Link>

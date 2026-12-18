@@ -150,3 +150,31 @@ test("timeline filters intersect displayed periods including BCE and expire revi
   assert.equal(hits(bce, -2899, -2890), 0);
   assert.equal(hits({ ...bce, date_precision: "year" }, -3400, -3300), 0);
 });
+
+test("country initials and complete names match text and tags as units", () => {
+  for (const q of ["US", "U.S.", "USA", "U.S.A.", "United States", "United States of America"]) {
+    assert.ok(matches(q, "U.S. patent"));
+    assert.ok(matches(q, "United States"));
+    assert.ok(matches(q + " lager", "New lager", "", ["USA"]));
+    assert.ok(!matches(q, "Tell us about using used barrels"));
+  }
+  for (const q of ["UK", "U.K.", "GB", "United Kingdom"]) {
+    assert.ok(matches(q, "U.K. records"));
+    assert.ok(matches(q, "Brewer", "", ["United Kingdom"]));
+    assert.ok(!matches(q, "Ukraine and the United Kingdom of the Netherlands"));
+  }
+});
+
+test("numeric searches retain decimals, grouped thousands and product numbers", () => {
+  for (const q of ["0.0%", "0,0", "0.0"]) {
+    assert.ok(matches(q, "Guinness 0.0"));
+    assert.ok(!matches(q, "0.5%, 90,000 euros, episode 0, 0.05%"));
+  }
+  assert.ok(matches("8.5%", "8.5 percent"));
+  assert.ok(matches("11000", "11,000 BCE"));
+  assert.ok(matches("#11", "Hopfenreiter #11"));
+  assert.ok(!matches("#11", "117 votes on November 11, #110"));
+  assert.ok(matches("No. 6 porter", "Baltika No. 6 Porter"));
+  assert.ok(!matches("No. 6", "November 6, 60 bottles of No. 65"));
+  assert.ok(!matches("No. 1", "No. 11"));
+});

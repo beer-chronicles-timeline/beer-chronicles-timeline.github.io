@@ -5,7 +5,7 @@ import HeaderMenu from "@/components/HeaderMenu";
 import MainContentStart from "@/components/MainContentStart";
 import ScrollToTop from "@/components/ScrollToTop";
 import HistogramExplorer from "@/components/HistogramExplorer";
-import { getEventTimelineYear } from "@/components/timelineUtils";
+import { getHistogramYear } from "@/components/timelineUtils";
 import { getHomeTimelineData } from "@/lib/homeTimelineData";
 import {
   getOpenGraphImageMetadata,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default async function HistogramPage() {
   const { events } = await getHomeTimelineData();
-  const years = events.map(getEventTimelineYear).filter((year): year is number => year !== null && Number.isSafeInteger(year) && year !== 0);
+  const years = events.map(getHistogramYear).filter((year): year is number => year !== null && Number.isSafeInteger(year) && year !== 0);
 
   return (
     <main id="histogram-top" tabIndex={-1} className="flex min-h-screen flex-col bg-stone-50 p-4 md:p-10">

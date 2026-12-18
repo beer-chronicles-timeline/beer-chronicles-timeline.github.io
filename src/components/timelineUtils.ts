@@ -216,6 +216,15 @@ export function getEventYearRange(event: TimelineEvent): readonly [number, numbe
   return [year, year];
 }
 
+/** Count once, even for broad periods. Legacy century anchors such as
+ * 1500 for the 16th century must fall inside the displayed range. */
+export function getHistogramYear(event: TimelineEvent): number | null {
+  const year = getEventTimelineYear(event);
+  const range = getEventYearRange(event);
+  if (year === null || !range) return null;
+  return Math.max(range[0], Math.min(year, range[1]));
+}
+
 export function getEventChronologicalSortValue(
   event: EventChronology
 ): number {

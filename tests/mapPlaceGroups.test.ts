@@ -258,3 +258,26 @@ test("country searches include the national marker and reviewed places without s
   assert.deepEqual(places("Muenchen"), [10]);
   assert.deepEqual(findMapPlaceGroups([groups[6]], "UK"), []);
 });
+
+test("regional search includes reviewed places and respects compound aliases", () => {
+  const groups = [
+    ["munich", "Munich, Germany"], ["bamberg", "Bamberg, Germany"],
+    ["bavaria", "Bavaria, Germany"], ["aying", "Aying, Bavaria, Germany"],
+    ["trier", "Trier, Germany"], ["pilsen", "Pilsen, Czechia"],
+    ["berlin_maryland", "Berlin, Maryland, United States"], ["london", "London, England"],
+    ["vienna", "Vienna, Austria"], ["cologne", "Cologne, Germany"],
+  ].map(([placeId, placeName]) => ({ ...buildMapPlaceGroups(locations)[0], placeId, placeName }));
+  const places = (query: string) => findMapPlaceGroups(groups, query).map(g => g.placeId);
+  for (const q of ["Bayern", "Bavaria"]) {
+    assert.deepEqual(places(q), ["munich", "bamberg", "bavaria", "aying"]);
+  }
+  for (const [q, id] of [
+    ["München, Germany", "munich"], ["München, Bayern, Deutschland", "munich"],
+    ["Wien, Austria", "vienna"], ["Köln, Germany", "cologne"], ["London, UK", "london"],
+    ["Pilsen, Czech Republic", "pilsen"], ["Berlin, USA", "berlin_maryland"],
+    ["Aying, Germany", "aying"], ["Rheinland-Pfalz", "trier"],
+  ]) assert.deepEqual(places(q), [id], q);
+  assert.deepEqual(places("Munich, UK"), []);
+  assert.deepEqual(places("Bavaria, Germany"), ["bavaria"]);
+  assert.deepEqual(places(",,, "), []);
+});

@@ -129,12 +129,13 @@ export function parseSourceCitations(
     const previous = citations.at(-1);
 
     if (
-      paragraph.text.length === 0 &&
+      paragraph.text.every((line) => /^\(\s*affiliate(?:\s+link)?\s*\)$/i.test(line)) &&
       paragraph.urls.length > 0 &&
       previous &&
       previous.text.length > 0 &&
       previous.urls.length === 0
     ) {
+      previous.text.push(...paragraph.text);
       previous.urls.push(...paragraph.urls);
       return;
     }

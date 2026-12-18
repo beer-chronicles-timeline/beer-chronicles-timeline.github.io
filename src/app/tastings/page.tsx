@@ -258,7 +258,7 @@ export default function TastingsPage() {
               on the{" "}
               <Link
                 href="/about"
-                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
               >
                 About page
               </Link>
@@ -312,7 +312,7 @@ export default function TastingsPage() {
         <div className="mt-8 pt-4 text-sm text-gray-600">
           <Link
             href="/"
-            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+            className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
           >
             ← Back to the Beer History Timeline
           </Link>

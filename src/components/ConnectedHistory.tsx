@@ -18,7 +18,7 @@ export default function ConnectedHistory({
   const Heading = onOpenEvent ? "h3" : "h2";
   const cardClassName = onOpenEvent
     ? "block min-h-11 w-full rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-left transition hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
-    : "block rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 transition hover:border-stone-300 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2";
+    : "block rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 transition hover:border-stone-300 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2";
 
   return (
     <section

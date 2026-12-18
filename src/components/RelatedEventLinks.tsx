@@ -40,7 +40,7 @@ export default function RelatedEventLinks({
               relatedEvent.id,
               relatedEvent.title
             )}
-            className="block rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 transition hover:border-stone-300 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
+            className="block rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 transition hover:border-stone-300 hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-500 focus:ring-offset-2"
           >
             <div className="text-xs text-stone-500">
               {formatEventDate(relatedEvent)}

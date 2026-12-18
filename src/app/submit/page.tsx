@@ -353,7 +353,7 @@ export default function SubmitPage() {
             <p className="mt-2">
               <Link
                 href={`/challenges#${challenge.id}`}
-                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                className="underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
               >
                 View this challenge and its research starting points
               </Link>
@@ -669,7 +669,7 @@ export default function SubmitPage() {
                   receiving your consent. Read the site&apos;s{" "}
                   <Link
                     href="/privacy"
-                    className="rounded-sm underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                    className="rounded-sm underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                   >
                     privacy information
                   </Link>{" "}
@@ -678,7 +678,7 @@ export default function SubmitPage() {
                     href="https://formspree.io/security/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-sm underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2"
+                    className="rounded-sm underline decoration-stone-300 underline-offset-2 transition hover:text-stone-900 hover:decoration-stone-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 focus-visible:ring-offset-2"
                   >
                     privacy and security information
                   </a>

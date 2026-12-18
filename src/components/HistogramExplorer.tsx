@@ -190,7 +190,7 @@ export default function HistogramExplorer({ years, currentYear, undatedCount }: 
         <p id="histogram-instructions" className="mt-3 text-xs leading-5 text-stone-500">Hover or tap the chart to inspect a bin. With the chart focused, use the left and right arrow keys; Home and End jump to the first and last bins.</p>
       </div>
 
-      <p className="mt-4 text-sm leading-6 text-stone-600">Each entry is counted once at the year used on the timeline, including entries dated approximately. The first and last bins are clipped to your selected range. There is no year zero. These counts describe the coverage of Beer Chronicles.</p>
+      <p className="mt-4 text-sm leading-6 text-stone-600">Each entry is counted once. For a date range, the chart uses the timeline’s sorting year or the nearest year within that range. The first and last bins are clipped to your selected range. There is no year zero. These counts describe the coverage of Beer Chronicles.</p>
       {undatedCount > 0 && <p className="mt-2 text-sm text-stone-600">{undatedCount} {undatedCount === 1 ? "entry has" : "entries have"} no usable timeline year and {undatedCount === 1 ? "is" : "are"} excluded.</p>}
       <details className="mt-5 rounded-lg border border-stone-200 bg-white">
         <summary className="cursor-pointer rounded-lg px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500">Entry counts as a table</summary>

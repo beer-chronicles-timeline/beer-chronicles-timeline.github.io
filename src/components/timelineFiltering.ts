@@ -11,17 +11,26 @@ import { getStorylineBySlug } from "@/lib/storylines";
 
 export type TagFilterMode = "all" | "any";
 
-// Keep ordinary prefixes useful while typing, but avoid "ale" in "Alex"
-// and "USA" in "usage". Match plurals of the beer terms as well.
-const wholeWordTerms = new Set(["ale", "ipa", "esb", "usa"]);
+const beerTerms = new Set(["ale", "ipa", "esb"]);
 
 function searchWords(text: string): string[] {
-  return text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  // Keep decimal values and product numbers intact. In particular, "0.0"
+  // must not match the zeros in "90,000", or "No. 6" a day in November.
+  const normalized = text
+    .replace(/\bunited\s+states(?:\s+of\s+america)?\b|\bus\b/gu, "usa")
+    .replace(/\bunited\s+kingdom\b(?!\s+of\s+the\s+netherlands)|\bgreat\s+britain\b|\bgb\b/gu, "uk")
+    .replace(/(?:\bno\.\s*|#\s*)(?=\d)/gu, "#")
+    .replace(/\b\d{1,3}(?:,\d{3})+\b/g, (value) => value.replaceAll(",", ""))
+    .replace(/(\d),(?=\d)/g, "$1.");
+  return normalized.match(/#?\d+(?:\.\d+)?(?![\p{L}\p{N}])|[\p{L}\p{N}]+/gu) ?? [];
 }
 
 function matchesWord(words: string[], token: string): boolean {
-  if (wholeWordTerms.has(token)) {
-    return words.includes(token) || (token !== "usa" && words.includes(token + "s"));
+  if (token === "usa" || token === "uk" || /^[#\d]/.test(token)) {
+    return words.includes(token);
+  }
+  if (beerTerms.has(token)) {
+    return words.includes(token) || words.includes(token + "s");
   }
   return words.some((word) => word.startsWith(token));
 }
@@ -53,7 +62,9 @@ function createTimelineSearch(query: string, tagNamesById: Map<string, string>) 
   }
 
   return (event: TimelineEvent) => {
-    const words = searchSpellings(`${event.title} ${event.description ?? ""}`).flatMap(searchWords);
+    // Exclude the English pronoun before case-folding the abbreviation.
+    const text = `${event.title} ${event.description ?? ""}`.replace(/\b(?:us|Us)\b/g, " ");
+    const words = searchSpellings(text).flatMap(searchWords);
     return tokens.every((token) =>
       matchesWord(words, token) || event.tags?.some((tag) => tagMatches(tag, token))
     );
