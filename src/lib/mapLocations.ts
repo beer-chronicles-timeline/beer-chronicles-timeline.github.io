@@ -48,6 +48,8 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // City coordinates from https://www.geonames.org/2945024/braunschweig.html (December 18, 2026).
+  braunschweig: { name: "Braunschweig, Germany", latitude: 52.26594, longitude: 10.52673, precision: "city", locationRole: "City whose records contain the earliest known mention of Mumme" },
   // Locality reference from https://mapcarta.com/de/18040140 (December 18, 2026).
   riedenburg: { name: "Riedenburg, Bavaria, Germany", latitude: 48.96228, longitude: 11.6836, precision: "city", locationRole: "Town of Riedenburger Brauhaus" },
   // Regional reference from https://mapcarta.com/Cornwall (December 18, 2026).
@@ -718,6 +720,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "566f0c2b-33c0-48a4-92c1-9c2c18a03c3d", placeId: "braunschweig" },
   { eventId: "af3a2d74-b7c3-47c9-a8c3-fc415d1074f1", placeId: "chico", locationRole: "City where Sierra Nevada brewed its first batch" },
   { eventId: "1bc4006a-ffff-43de-bc51-10d09a946365", placeId: "riedenburg", locationRole: "Town where the brewery completed its conversion to organic production" },
   { eventId: "c2f3c08e-928c-4cbc-b48d-e0354c51a43c", placeId: "cornwall", locationRole: "Region where Verdant began near Falmouth" },
