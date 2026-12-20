@@ -48,6 +48,11 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // GeoNames populated places, checked 2026-12-20. City references only.
+  ribe: { name: "Ribe, Denmark", latitude: 55.33051, longitude: 8.76966, precision: "city", locationRole: "Town or city stated in entry" }, // GeoNames 2614813
+  hornbaek: { name: "Hornbæk, Denmark", latitude: 56.09027, longitude: 12.45693, precision: "city", locationRole: "Town or city stated in entry" }, // GeoNames 2619807
+  feldafing: { name: "Feldafing, Bavaria, Germany", latitude: 47.94602, longitude: 11.29326, precision: "city", locationRole: "Town or city stated in entry" }, // GeoNames 2927464
+  cape_town: { name: "Cape Town, South Africa", latitude: -33.92584, longitude: 18.42322, precision: "city", locationRole: "Town or city stated in entry" }, // GeoNames 3369157
   // Town coordinates from https://mapcarta.com/17728596 (December 19, 2026).
   molndal: { name: "Mölndal, Sweden", latitude: 57.6565, longitude: 12.0153, precision: "city", locationRole: "Town where Dugges brewed its first batch of Avenyn Ale" },
   // Town coordinates from https://mapcarta.com/17586540 (December 18, 2026).
@@ -724,6 +729,24 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "90b43982-2ae0-5207-bbd8-10dac4223087", placeId: "munich", locationRole: "City whose tax register records Hans Welser" },
+  { eventId: "5faaf7d7-a2f9-5b97-91be-c3c876d2e07c", placeId: "burton", locationRole: "Town of the Wilson brewing business" },
+  { eventId: "b64150a3-5794-59f7-9b2a-b2ba2c3fd987", placeId: "burton", locationRole: "Town where William Bass began brewing" },
+  { eventId: "c0ac34fa-6886-5158-8fa6-a939150ead67", placeId: "london", locationRole: "City where the House of Commons received the report" },
+  { eventId: "9b44bf6c-5650-53e6-9ca0-b6c2ebaae667", placeId: "munich", locationRole: "Birthplace of Gabriel Sedlmayr the Younger" },
+  { eventId: "94ea242f-0571-576d-a843-42e3486bcff5", placeId: "copenhagen", locationRole: "Birthplace of J. C. Jacobsen" },
+  { eventId: "de57ab0b-2add-5767-b827-60f30795962b", placeId: "munich", locationRole: "City of publication of Scharl’s manual" },
+  { eventId: "656917a9-1ac4-5183-950d-2e780b8e2887", placeId: "munich", locationRole: "City of the measurement at Spaten" },
+  { eventId: "abfeb666-82aa-5fc6-af97-0900c2ef4a41", placeId: "ribe", locationRole: "Birthplace of Emil Christian Hansen" },
+  { eventId: "b7a60ead-8dbb-51bb-bb9e-5c8b57c26442", placeId: "philadelphia", locationRole: "City of the directory listings and lager advertisement" },
+  { eventId: "17ba4263-7505-5f0d-902b-f279cdddc6fb", placeId: "munich", locationRole: "City of the Löwenbräu conversion" },
+  { eventId: "3231ddce-4817-5bb8-83b2-96b95c4ca442", placeId: "cape_town", locationRole: "City where brewers sold tickey beer and sought relief" },
+  { eventId: "24ae9e49-1d3c-57e7-a32b-4bfbe5023bdd", placeId: "london", locationRole: "City of the bank arranging the public offering" },
+  { eventId: "091ab3b7-1f20-5ace-b5ee-22a35df17c81", placeId: "rome", locationRole: "City where J. C. Jacobsen died" },
+  { eventId: "95a61b8c-7c51-52bc-a620-0e41f8ba7205", placeId: "feldafing", locationRole: "Place of death of Gabriel Sedlmayr the Younger" },
+  { eventId: "bc9bbc6e-944f-50de-af0b-1b4d81487050", placeId: "london", locationRole: "City of the parliamentary debate" },
+  { eventId: "547f6b5a-aa5d-523f-aa35-aa7a4a2fc2ed", placeId: "hornbaek", locationRole: "Place of death of Emil Christian Hansen" },
+  { eventId: "933c3ae6-8fa6-53d8-a494-b5b574b864ce", placeId: "boston", locationRole: "City of the public debut of Samuel Adams Boston Lager" },
   { eventId: "939764eb-8027-4068-afd2-3e0109084951", placeId: "molndal" },
   { eventId: "c2de8d1e-a5e6-4ebb-8022-b5ea97f8595c", placeId: "herlev" },
   { eventId: "566f0c2b-33c0-48a4-92c1-9c2c18a03c3d", placeId: "braunschweig" },
