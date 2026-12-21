@@ -4,6 +4,12 @@ import { buildMapLocations } from "../src/lib/mapLocations";
 import { buildMapPlaceGroups } from "../src/lib/mapPlaceGroups";
 import { decodeTimelineData } from "../src/lib/timelineTransport";
 
+test.beforeEach(({ browserName }) => {
+  // Firefox can spend about a second per trace snapshot on the full place
+  // index in CI. Keep the snapshots and the usual per-assertion timeout.
+  if (browserName === "firefox") test.setTimeout(60_000);
+});
+
 test.describe("Static place index", () => {
   test.use({ javaScriptEnabled: false });
 
