@@ -48,6 +48,8 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // City coordinates from https://www.geonames.org/3054643/budapest.html (December 21, 2026).
+  budapest: { name: "Budapest, Hungary", latitude: 47.49835, longitude: 19.04045, precision: "city", locationRole: "City where Mad Scientist brewed its first batch in its own brewery" },
   // GeoNames populated places, checked 2026-12-20. City references only.
   ribe: { name: "Ribe, Denmark", latitude: 55.33051, longitude: 8.76966, precision: "city", locationRole: "Town or city stated in entry" }, // GeoNames 2614813
   hornbaek: { name: "Hornbæk, Denmark", latitude: 56.09027, longitude: 12.45693, precision: "city", locationRole: "Town or city stated in entry" }, // GeoNames 2619807
@@ -729,6 +731,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "9b95a3e5-ac1d-4d11-8c70-3a8eb9911db3", placeId: "budapest" },
   { eventId: "90b43982-2ae0-5207-bbd8-10dac4223087", placeId: "munich", locationRole: "City whose tax register records Hans Welser" },
   { eventId: "5faaf7d7-a2f9-5b97-91be-c3c876d2e07c", placeId: "burton", locationRole: "Town of the Wilson brewing business" },
   { eventId: "b64150a3-5794-59f7-9b2a-b2ba2c3fd987", placeId: "burton", locationRole: "Town where William Bass began brewing" },
