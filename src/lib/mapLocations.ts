@@ -93,6 +93,8 @@ const MAP_PLACES = {
   dania_beach: { name: "Dania Beach, Florida, United States", latitude: 26.05778, longitude: -80.1375, precision: "city", locationRole: "City where 3 Sons opened its brewery and tasting room" },
   // City reference from https://en.wikipedia.org/wiki/Caxias_do_Sul (December 14, 2026).
   caxias_do_sul: { name: "Caxias do Sul, Brazil", latitude: -29.16778, longitude: -51.17889, precision: "city", locationRole: "City where Salvador Brewing opened its first brewpub" },
+  // City coordinates from https://en.wikipedia.org/wiki/Lisbon (December 22, 2026).
+  lisbon: { name: "Lisbon, Portugal", latitude: 38.72528, longitude: -9.15, precision: "city", locationRole: "City of the brewery" },
   // City coordinates from https://en.wikipedia.org/wiki/Set%C3%BAbal (December 14, 2026).
   setubal: { name: "Setúbal, Portugal", latitude: 38.524306, longitude: -8.892611, precision: "city", locationRole: "City where Ophiussa Brewing Company launched" },
   // Town coordinates from https://en.wikipedia.org/wiki/Zevenbergen (December 14, 2026).
@@ -778,6 +780,8 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "301caebc-ecea-48bb-9498-1e62d5945cf0", placeId: "purcellville" },
   { eventId: "d1e97865-596d-4bec-95cf-a07fbeff9e30", placeId: "dania_beach" },
   { eventId: "9e72b284-128f-4ad7-8d62-514e4a272467", placeId: "caxias_do_sul" },
+  { eventId: "dfac0fd7-245e-48dc-b73c-fdab3a00d0f2", placeId: "lisbon", locationRole: "City where Dois Corvos opened its Marvila taproom" },
+  { eventId: "4b33f396-c445-451c-b6f2-90ca0d582168", placeId: "lisbon", locationRole: "City where Margaret Orlowski established A.M.O. Brewery" },
   { eventId: "d87d432e-20b0-4786-86fa-c34f531dd20e", placeId: "setubal" },
   { eventId: "fae6a324-d48f-4538-b4dc-6d8bf0aa130a", placeId: "zevenbergen" },
   { eventId: "1f4fc1fa-245e-4848-a7e1-e9df2f433d8e", placeId: "stavanger", locationRole: "City where Salikatt Bryggeri was founded in 2015" },
