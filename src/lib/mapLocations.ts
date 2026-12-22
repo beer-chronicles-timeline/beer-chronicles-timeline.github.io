@@ -48,6 +48,9 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Estate locator, not a reconstruction of the 1924 brewhouse.
+  // https://www.farny.de/geschichte/ and https://events.bwcon.de/locations/hofgut-farny/
+  hofgut_farny: { name: "Hofgut Farny, Dürren, Kißlegg, Germany", latitude: 47.729941, longitude: 9.880198, precision: "exact", locationRole: "Farny brewery estate" },
   // City coordinates from https://www.geonames.org/3054643/budapest.html (December 21, 2026).
   budapest: { name: "Budapest, Hungary", latitude: 47.49835, longitude: 19.04045, precision: "city", locationRole: "City where Mad Scientist brewed its first batch in its own brewery" },
   // GeoNames populated places, checked 2026-12-20. City references only.
@@ -1692,7 +1695,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "1a6d26a3-0dc8-4b35-8e3d-32d7d8dd5d44", placeId: "chico" },
   { eventId: "b869cd62-745d-42c1-97d6-551151c9fd69", placeId: "esen" },
   { eventId: "34ae7857-5111-4bcb-b909-f640c7081bb5", placeId: "trumpington" },
-  { eventId: "e97c6b0a-c6d2-4c78-a1aa-41167695293e", placeId: "dollnitz" },
+  { eventId: "e97c6b0a-c6d2-4c78-a1aa-41167695293e", placeId: "dollnitz", locationRole: "Village of the original estate brewery whose tradition was revived in Leipzig" },
   { eventId: "234e4ec0-c71e-4f15-9083-f9f16a41d1a1", placeId: "worms" },
   { eventId: "2cbe5856-3fcb-46f8-90c0-8ce512e8c529", placeId: "abydos" },
   { eventId: "e7e92153-5bea-41db-bac1-68571a4d7e57", placeId: "northern_great_plains" },
@@ -1776,6 +1779,17 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "cb322b2a-757e-49c7-9db2-e7fa9737d468", placeId: "freising", locationRole: "City containing the Weihenstephan brewery that introduced the alcohol-free wheat beer" },
   { eventId: "fbb1bd3b-1b49-4297-907e-0e9e03a4b3f1", placeId: "freising", locationRole: "City containing the Weihenstephan brewery that first brewed the anniversary Kellerbier" },
   { eventId: "323eebbe-3729-4b3f-81cf-8a3f31dfec5d", placeId: "dublin", locationRole: "City where Shane Kelly launched DOT Brew" },
+  // Wheat beer history. Locations refer to the subjects of the entries.
+  { eventId: "5d728619-33ce-5a5a-8ff2-7590ba9e8283", placeId: "bavaria", locationRole: "Territory covered by the electoral brewing restriction" },
+  { eventId: "acf5384e-b029-5af1-84bc-2354a3778b4c", placeId: "munich", locationRole: "City where the royal Hofbräuhaus brewed the beer Lermer analyzed" },
+  { eventId: "b9535694-5de2-5ada-b95a-53851924e665", placeId: "hofgut_farny", locationRole: "Hofgut Dürren estate where Farny brewed its clear wheat beer" },
+  { eventId: "210ee753-f1e0-52ec-b396-62eaa50dc399", placeId: "erding", locationRole: "Home of the brewery that began exporting wheat beer to Austria" },
+  { eventId: "6a150c10-9f1b-5d84-b428-65fd4bed22d5", placeId: "bayreuth", locationRole: "City where Gebr. Maisel expanded its wheat-beer range" },
+  { eventId: "0d91a8c0-bbe6-5aeb-993a-d0d0fa41816c", placeId: "bavaria", locationRole: "Region covered by the brewery production figures" },
+  { eventId: "9cbad29b-72c9-5a7a-b3eb-ab6cdad3719d", placeId: "freising", locationRole: "Home of the brewery that made the award-winning Vitus" },
+  { eventId: "99b6930e-cfce-5956-b861-92da94d97617", placeId: "freising", locationRole: "City of the Technical University of Munich research center at Weihenstephan" },
+  { eventId: "e97c6b0a-c6d2-4c78-a1aa-41167695293e", placeId: "leipzig", locationRole: "City where Armin Brandt made the commercial trial brew at Zum Kaiser Napoleon" },
+  { eventId: "7c19e5b4-82a6-4f31-b7d8-5e0c96a24371", placeId: "united_states", locationRole: "Country of the American wheat and rye styles covered by the judging guidelines" },
 ];
 
 export function buildMapLocations(

@@ -42,6 +42,42 @@ const REVIEWED_EVENT_CONNECTIONS: readonly ReviewedEventConnection[] = [
     laterLabel: "Later beer rating app",
     sourceUrl: "https://beertoday.co.uk/2025/01/25/ratebeer-closing-0125/",
   },
+  // Documented comparisons and shared histories, without assuming direct descent.
+  {
+    earlierEventId: "acf5384e-b029-5af1-84bc-2354a3778b4c",
+    laterEventId: "9b5802fc-3287-4b18-9546-a70cc951849e",
+    earlierLabel: "Earlier Munich wheat bock",
+    laterLabel: "Schneider’s dark Weizenbock",
+    sourceUrl: "https://dingler.bbaw.de/articles/ar181037.html",
+  },
+  {
+    earlierEventId: "d9d5c688-a620-420b-b038-6a7aa77b1f5b",
+    laterEventId: "9b5802fc-3287-4b18-9546-a70cc951849e",
+    earlierLabel: "The founding of Schneider",
+    laterLabel: "Aventinus joins the range",
+    sourceUrl: "https://web.archive.org/web/20260518004959/http://schneider-weisse.de/en/node/16",
+  },
+  {
+    earlierEventId: "b9535694-5de2-5ada-b95a-53851924e665",
+    laterEventId: "6a150c10-9f1b-5d84-b428-65fd4bed22d5",
+    earlierLabel: "Clear wheat beer at Farny",
+    laterLabel: "Cloudy Hefeweizen at Maisel",
+    sourceUrl: "https://www.bayerisches-bier.de/bier-wissen/weiss-und-weizenbier/",
+  },
+  {
+    earlierEventId: "4ef65a2b-3d91-4c87-b026-7189e54ca631",
+    laterEventId: "0d91a8c0-bbe6-5aeb-993a-d0d0fa41816c",
+    earlierLabel: "The revival begins",
+    laterLabel: "Wheat beer leads Bavarian production",
+    sourceUrl: "https://www.bayerisches-bier.de/bier-wissen/weiss-und-weizenbier/",
+  },
+  {
+    earlierEventId: "9b5802fc-3287-4b18-9546-a70cc951849e",
+    laterEventId: "9cbad29b-72c9-5a7a-b3eb-ab6cdad3719d",
+    earlierLabel: "A dark Weizenbock",
+    laterLabel: "A pale Weizenbock",
+    sourceUrl: "https://www.bjcp.org/style/2021/10/10C/weizenbock/",
+  },
 ];
 
 export function getConnectedEvents(
