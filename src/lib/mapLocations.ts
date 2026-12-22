@@ -130,6 +130,8 @@ const MAP_PLACES = {
   jena: { name: "Jena, Germany", latitude: 50.9281717, longitude: 11.5879359, precision: "city", locationRole: "Documented locality of the Lichtenhainer-history milestone" },
   woellnitz_jena: { name: "Wöllnitz, Jena, Germany", latitude: 50.9046518, longitude: 11.5937697, precision: "city", locationRole: "Documented locality of the Lichtenhainer-history milestone" },
   lichtenhain_jena: { name: "Lichtenhain, Jena, Germany", latitude: 50.9141637, longitude: 11.5482692, precision: "city", locationRole: "Documented locality of the Lichtenhainer-history milestone" },
+  // Southampton Historic Environment Record MSH1901, via Historic England (December 22, 2026).
+  southampton_wool_house: { name: "Wool House, Southampton, England", latitude: 50.897553, longitude: -1.406098, precision: "exact", locationRole: "Site where Dancing Man Brewery opened its brewpub in 2015" },
   // Gravensteen occupation: sql/gravensteen-occupation/gravensteen-research.json.
   // Huis van Alijn and UGentMemorie identify the occupied castle. Visit Gent
   // confirms Sint-Veerleplein 11; OSM Nominatim way 493778720, retrieved
@@ -814,6 +816,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "7deac328-9a11-42d1-bf5d-2cb95db869e9", placeId: "woellnitz_jena", locationRole: "Wöllnitz district where Brauerei Ed. Barfuss Söhne stopped brewing in 1983; locality reference" },
   { eventId: "985eec8a-559f-4680-8b49-a7a59a815245", placeId: "woellnitz_jena", locationRole: "Wöllnitz district where Kai Michael Hoppe resumed Wöllnitzer Weißbier production at the Talschänke in 1997; locality reference" },
   { eventId: "6f3d0167-838b-41f2-8df4-9bf05614b2f3", placeId: "lichtenhain_jena", locationRole: "Lichtenhain district where Lichtenhainer Weisse was presented in April 2022; launch locality, not a production-site pin" },
+  { eventId: "52f489a4-a792-4ea9-816f-e54a5f0fa596", placeId: "southampton_wool_house" },
   // Fixed Gravensteen proposal UUID; absent entries produce no marker.
   { eventId: "947cca8d-9e48-4a4b-b480-6fabf59919bf", placeId: "gravensteen" },
   // Fixed Jutta Knoll proposal UUID; the assignment stays dormant until the
