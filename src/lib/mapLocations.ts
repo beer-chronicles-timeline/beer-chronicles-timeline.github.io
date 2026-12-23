@@ -48,6 +48,13 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Settlement coordinates checked December 22, 2026. GeoNames cities500 except Titting (OpenStreetMap via Mapcarta).
+  cham: { name: "Cham, Germany", latitude: 49.22565, longitude: 12.65501, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2940204
+  nabburg: { name: "Nabburg, Germany", latitude: 49.45347, longitude: 12.17996, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2867262
+  titting: { name: "Titting, Germany", latitude: 48.99625, longitude: 11.21086, precision: "city", locationRole: "Settlement stated in entry" }, // Mapcarta / OpenStreetMap node 240093775
+  haag_in_oberbayern: { name: "Haag in Oberbayern, Germany", latitude: 48.16196, longitude: 12.17942, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2913210
+  murnau_am_staffelsee: { name: "Murnau am Staffelsee, Germany", latitude: 47.68085, longitude: 11.20125, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2867445
+  au_in_der_hallertau: { name: "Au in der Hallertau, Germany", latitude: 48.55838, longitude: 11.74138, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2954088
   // Estate locator, not a reconstruction of the 1924 brewhouse.
   // https://www.farny.de/geschichte/ and https://events.bwcon.de/locations/hofgut-farny/
   hofgut_farny: { name: "Hofgut Farny, Dürren, Kißlegg, Germany", latitude: 47.729941, longitude: 9.880198, precision: "exact", locationRole: "Farny brewery estate" },
@@ -738,6 +745,17 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Weissbier history. Settlement references only. Au marks the bank’s new home in 2010.
+  { eventId: "84208ade-5fe5-5d7a-b877-ad798fff61e7", placeId: "cham", locationRole: "Town where an innkeeper served Weissbier in 1480" },
+  { eventId: "73d5ab45-62ef-5016-a3e0-fe8ed8af9d5e", placeId: "nabburg", locationRole: "Town that issued the opinion opposing wheat beer brewing" },
+  { eventId: "818bf259-0ae5-5ea5-99f3-ae654acd2e23", placeId: "titting", locationRole: "Village where Gutmann brewed its first wheat beer at the castle brewery" },
+  { eventId: "6234b050-c736-5dbb-925a-bacb018e4ad4", placeId: "haag_in_oberbayern", locationRole: "Town where Alois Unertl II brewed his first batch in a sausage kettle" },
+  { eventId: "a7886b7e-6380-5bec-bbb0-985c81e31025", placeId: "munich", locationRole: "Home city of the Spaten-Franziskaner brewery" },
+  { eventId: "a13b1d09-f9a1-51b8-a275-17188df74fff", placeId: "murnau_am_staffelsee", locationRole: "Town where Karg ended lager production to specialize in Weissbier" },
+  { eventId: "1b48eea0-d054-5443-b813-b5bdd59f8f0b", placeId: "munich", locationRole: "Home city of Paulaner when it introduced Waitzinger Weiße" },
+  { eventId: "bd76fe0f-ea66-51b1-84fd-4e499847876a", placeId: "bayreuth", locationRole: "Host city of Maisel’s Weissbierfest" },
+  { eventId: "eee9f118-3324-5d8f-a46d-360009173aef", placeId: "au_in_der_hallertau", locationRole: "Town where the private yeast bank relocated in 2010" },
+  { eventId: "10cac98c-7508-5b1e-9c46-4a6b8850b0e3", placeId: "erding", locationRole: "Home city of the brewery that issued the Weissbier guide" },
   { eventId: "9b95a3e5-ac1d-4d11-8c70-3a8eb9911db3", placeId: "budapest" },
   { eventId: "90b43982-2ae0-5207-bbd8-10dac4223087", placeId: "munich", locationRole: "City whose tax register records Hans Welser" },
   { eventId: "5faaf7d7-a2f9-5b97-91be-c3c876d2e07c", placeId: "burton", locationRole: "Town of the Wilson brewing business" },
