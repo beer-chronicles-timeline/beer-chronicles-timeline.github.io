@@ -4,7 +4,7 @@ import { formatEventDate, getEventChronologicalSortValue, getEventTimelineYear }
 import { getReviewedEventDateLabel } from "../src/lib/eventDateDisplay.ts";
 import type { TimelineEvent } from "../src/lib/types.ts";
 
-// The twenty additional labels reviewed against the published text on 2026-11-15.
+// Reviewed approximate dates must match the text and chronological anchor.
 const reviewedCases = [
   ["2b7e5d25-f9d4-4e55-8bb4-6ab9bf83fa22", "2005-01-01", "Around 2005,", "ca. 2005"],
   ["4ef65a2b-3d91-4c87-b026-7189e54ca631", "1965-01-01", "Around 1965,", "ca. 1965"],
@@ -14,6 +14,7 @@ const reviewedCases = [
   ["af0f72ef-5abc-4a27-80ea-26a9050158d3", "1450-01-01", "Around 1450,", "ca. 1450"],
   ["4e43b51e-40f8-4464-9f28-ef856380d85c", "1300-01-01", "Around 1300,", "ca. 1300"],
   ["c95ae2d3-9f58-46ce-8ce8-f99ab25d0a62", "1266-01-01", "Around 1266,", "ca. 1266"],
+  ["85849ab5-0d26-4983-b1ed-15a901c9d313", "1256-01-01", "Around 1256,", "ca. 1256"],
   ["f39a12cb-5195-4e19-8bc3-acde6e5cb595", "0900-01-01", "Around 900 CE,", "ca. 900"],
   ["0d943876-63b0-431e-9423-f7be93bac315", "0825-01-01", "Around 825 CE,", "ca. 825"],
   ["4ebea445-15c4-4cb1-8df7-f58316cbac52", "0800-01-01", "Around 800 CE,", "ca. 800"],
@@ -28,7 +29,7 @@ const reviewedCases = [
   ["65c93b99-3ee9-4260-a48c-e7675b335658", "3399-01-01 BC", "Around 3400 BCE,", "ca. 3400 BCE"],
 ] as const;
 
-test("all twenty reviewed year labels retain their uncertainty and chronology", () => {
+test("all reviewed year labels retain their uncertainty and chronology", () => {
   for (const [id, event_date, description, expected] of reviewedCases) {
     const event: TimelineEvent = {
       id, title: id, event_date, description, date_precision: "year",

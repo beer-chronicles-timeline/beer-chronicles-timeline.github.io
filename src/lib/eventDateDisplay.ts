@@ -64,6 +64,12 @@ const REVIEWED_APPROXIMATE_DATES: readonly ReviewedEventDate[] = [
     label: "1266",
   },
   {
+    eventId: "85849ab5-0d26-4983-b1ed-15a901c9d313",
+    timelineYear: 1256,
+    descriptionPrefix: "Around 1256,",
+    label: "1256",
+  },
+  {
     eventId: "f39a12cb-5195-4e19-8bc3-acde6e5cb595",
     timelineYear: 900,
     descriptionPrefix: "Around 900 CE,",

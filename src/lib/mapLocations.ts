@@ -48,6 +48,10 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Settlement references. Girsu uses CDLI provenience 88, Sacramento and Istanbul use GeoNames.
+  girsu: { name: "Girsu (Tello), Iraq", latitude: 31.5591, longitude: 46.1776, precision: "city", locationRole: "Ancient city identified as the provenance of the brewing tablet" },
+  constantinople: { name: "Constantinople (Istanbul), Türkiye", latitude: 41.01384, longitude: 28.94966, precision: "city", locationRole: "City where Justinian issued the Digest in 533" }, // GeoNames 745044
+  sacramento: { name: "Sacramento, California, United States", latitude: 38.58157, longitude: -121.4944, precision: "city", locationRole: "Home of Rubicon Brewing Company and its anniversary wheat wine" }, // GeoNames 5389489
   // GeoNames AT, 2026-12-24. Settlement references, not individual brewery buildings.
   mattighofen: { name: "Mattighofen, Austria", latitude: 48.10732, longitude: 13.15081, precision: "city", locationRole: "Town in the Innviertel where the Bavarian duke operated a wheat brewery by 1607" }, // GeoNames 2771814
   salzburg: { name: "Salzburg, Austria", latitude: 47.79941, longitude: 13.04399, precision: "city", locationRole: "City where the brewery now known as Die Weisse was completed in 1901" }, // GeoNames 2766824
@@ -755,6 +759,19 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Wheat beer history. For historical works, distinguish production, provenance and publication.
+  { eventId: "f48d3c01-f6bd-4e40-a529-e719b489d757", placeId: "grodzisk", locationRole: "Town whose brewing methods Schönfeld described in 1902" },
+  { eventId: "2bc165b0-3737-4524-8b1c-de082e21df09", placeId: "grodzisk", locationRole: "Town where the restored brewery released Piwo z Grodziska in 2015" },
+  { eventId: "78820264-dd56-445d-b8fa-36b397be0a3b", placeId: "kansas_city_missouri", locationRole: "City where Boulevard brewed Collaboration No. 2" },
+  { eventId: "78820264-dd56-445d-b8fa-36b397be0a3b", placeId: "bend", locationRole: "City where Deschutes brewed Conflux No. 2" },
+  { eventId: "04afcdda-247f-4d4b-9b07-77415cb61503", placeId: "sacramento" },
+  { eventId: "6d3ca120-b055-45d4-a0dc-9f559ce052c2", placeId: "girsu" },
+  { eventId: "5ec59922-6e8d-4bc6-9cad-25a95daa6591", placeId: "constantinople" },
+  { eventId: "85849ab5-0d26-4983-b1ed-15a901c9d313", placeId: "france", locationRole: "French context of Aldebrandin’s guide to health, without a specific brewing site" },
+  { eventId: "9c8ac2d4-980e-44e7-8ba5-31cc547e66bf", placeId: "leuven", locationRole: "City where brewers made the two wheat beers described by David Booth" },
+  { eventId: "fd193105-ed75-4612-b63c-6fce677118d7", placeId: "hoegaarden", locationRole: "Village whose white beer trade Henri Codvelle described in 1909" },
+  { eventId: "6bc84227-e2fc-4edb-927a-6af9e9bbc55d", placeId: "berlin", locationRole: "City where Stresemann studied the bottled beer trade" },
+  { eventId: "fadc7853-db55-494f-8a27-b55e9a203a22", placeId: "freising", locationRole: "Home of the Weihenstephan brewing research program" },
   // Wheat beer in present-day Austria. Mattighofen belonged to Bavaria in 1607.
   { eventId: "7b09392d-e436-487e-9a0f-b40eeaa0e1fc", placeId: "mattighofen" },
   { eventId: "470d49c7-524c-4885-ae44-f6ea95dd6081", placeId: "salzburg" },
