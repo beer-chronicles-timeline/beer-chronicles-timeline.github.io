@@ -48,6 +48,9 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Hoppy People and Coopération (July 25, 2017, p. 17) place the 2016 launch in Sierre.
+  // OSM Nominatim relation 1685375, retrieved 2026-12-24, gives a town reference.
+  sierre: { name: "Sierre, Valais, Switzerland", latitude: 46.2922522, longitude: 7.5323195, precision: "city", locationRole: "Town where Brighenti and Bonjour launched Hoppy People in 2016" },
   // Settlement coordinates checked December 22, 2026. GeoNames cities500 except Titting (OpenStreetMap via Mapcarta).
   cham: { name: "Cham, Germany", latitude: 49.22565, longitude: 12.65501, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2940204
   nabburg: { name: "Nabburg, Germany", latitude: 49.45347, longitude: 12.17996, precision: "city", locationRole: "Settlement stated in entry" }, // GeoNames 2867262
@@ -745,6 +748,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "cfc47d7f-a3c6-4a71-b62f-6ce45fa84d33", placeId: "sierre" },
   // Weissbier history. Settlement references only. Au marks the bank’s new home in 2010.
   { eventId: "84208ade-5fe5-5d7a-b877-ad798fff61e7", placeId: "cham", locationRole: "Town where an innkeeper served Weissbier in 1480" },
   { eventId: "73d5ab45-62ef-5016-a3e0-fe8ed8af9d5e", placeId: "nabburg", locationRole: "Town that issued the opinion opposing wheat beer brewing" },
@@ -995,6 +999,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "2de0e495-738a-413b-80d7-002af1f2ede9", placeId: "huppendorf", locationRole: "Village where the Grasser family took over brewing around 1750" },
   { eventId: "b6d67169-9c79-46ce-975c-f8ada550ca6d", placeId: "botany_sydney", locationRole: "Sydney suburb where One Drop opened its brewery and taproom" },
   { eventId: "82b83b9d-ceba-4409-829a-ad2fccd15735", placeId: "morris_plains", locationRole: "Town where Autodidact opened its brewery and taproom" },
+  { eventId: "e9d69fac-f878-4506-8443-33c52b230d5f", placeId: "uberlandia", locationRole: "City where Cervejaria Benedith featured Captain Brew’s Tubarão Morfina in October 2015" },
   { eventId: "7008aa66-f868-45ac-a945-84aad5a928fb", placeId: "uberlandia", locationRole: "Home city of the medal-winning brewery; not the competition venue" },
   // Fixed UUIDs for these entries. The 1906 article's subject
   // and drinking community have distinct roles. The remaining milestones use
