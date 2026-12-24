@@ -48,6 +48,9 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // GeoNames CZ place records 3072463 and 3070122, retrieved 2026-12-24. City references only.
+  kutna_hora: { name: "Kutná Hora, Czechia", latitude: 49.94839, longitude: 15.26816, precision: "city", locationRole: "City where the municipal brewery at Lorec brewed Kumperské in 1593" },
+  nachod: { name: "Náchod, Czechia", latitude: 50.4167, longitude: 16.16289, precision: "city", locationRole: "City where the brewery launched Primátor Weizenbier in 2003" },
   // Hoppy People and Coopération (July 25, 2017, p. 17) place the 2016 launch in Sierre.
   // OSM Nominatim relation 1685375, retrieved 2026-12-24, gives a town reference.
   sierre: { name: "Sierre, Valais, Switzerland", latitude: 46.2922522, longitude: 7.5323195, precision: "city", locationRole: "Town where Brighenti and Bonjour launched Hoppy People in 2016" },
@@ -748,6 +751,12 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Bohemian wheat beer. Hájek’s account distinguishes Prague brewing from the Frankfurt imprint.
+  { eventId: "e01997d9-a0a7-44a6-a1a5-c76b9945a5ee", placeId: "ceske_budejovice", locationRole: "City where the council and brewing townspeople agreed on wheat and barley beer rights" },
+  { eventId: "48fe13c7-29e7-472b-8ee7-b21dc5e0cb1b", placeId: "prague", locationRole: "City whose brewing practices Hájek described" },
+  { eventId: "48fe13c7-29e7-472b-8ee7-b21dc5e0cb1b", placeId: "frankfurt", locationRole: "City where Hájek’s Latin treatise on beer was published" },
+  { eventId: "433a025e-2f28-4dd9-b9a0-fb0a29648320", placeId: "kutna_hora" },
+  { eventId: "1c0bbe40-d2f9-4c69-91b5-4f49754fb2da", placeId: "nachod" },
   { eventId: "cfc47d7f-a3c6-4a71-b62f-6ce45fa84d33", placeId: "sierre" },
   // Weissbier history. Settlement references only. Au marks the bank’s new home in 2010.
   { eventId: "84208ade-5fe5-5d7a-b877-ad798fff61e7", placeId: "cham", locationRole: "Town where an innkeeper served Weissbier in 1480" },
