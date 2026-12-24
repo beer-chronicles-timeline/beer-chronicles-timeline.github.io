@@ -48,6 +48,10 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // GeoNames AT, 2026-12-24. Settlement references, not individual brewery buildings.
+  mattighofen: { name: "Mattighofen, Austria", latitude: 48.10732, longitude: 13.15081, precision: "city", locationRole: "Town in the Innviertel where the Bavarian duke operated a wheat brewery by 1607" }, // GeoNames 2771814
+  salzburg: { name: "Salzburg, Austria", latitude: 47.79941, longitude: 13.04399, precision: "city", locationRole: "City where the brewery now known as Die Weisse was completed in 1901" }, // GeoNames 2766824
+  hallein: { name: "Hallein, Austria", latitude: 47.68333, longitude: 13.1, precision: "city", locationRole: "City where Hofbräu Kaltenhausen introduced Edelweiss in 1986" }, // GeoNames 2776951
   // GeoNames CZ place records 3072463 and 3070122, retrieved 2026-12-24. City references only.
   kutna_hora: { name: "Kutná Hora, Czechia", latitude: 49.94839, longitude: 15.26816, precision: "city", locationRole: "City where the municipal brewery at Lorec brewed Kumperské in 1593" },
   nachod: { name: "Náchod, Czechia", latitude: 50.4167, longitude: 16.16289, precision: "city", locationRole: "City where the brewery launched Primátor Weizenbier in 2003" },
@@ -751,6 +755,10 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Wheat beer in present-day Austria. Mattighofen belonged to Bavaria in 1607.
+  { eventId: "7b09392d-e436-487e-9a0f-b40eeaa0e1fc", placeId: "mattighofen" },
+  { eventId: "470d49c7-524c-4885-ae44-f6ea95dd6081", placeId: "salzburg" },
+  { eventId: "09be009e-c26d-44e9-a782-68f7c890fe3f", placeId: "hallein" },
   // Bohemian wheat beer. Hájek’s account distinguishes Prague brewing from the Frankfurt imprint.
   { eventId: "e01997d9-a0a7-44a6-a1a5-c76b9945a5ee", placeId: "ceske_budejovice", locationRole: "City where the council and brewing townspeople agreed on wheat and barley beer rights" },
   { eventId: "48fe13c7-29e7-472b-8ee7-b21dc5e0cb1b", placeId: "prague", locationRole: "City whose brewing practices Hájek described" },
