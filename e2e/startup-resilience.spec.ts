@@ -3,7 +3,9 @@ import { expect, test } from "./fixtures";
 const correctionPath = "/submit?submissionType=correction&eventTitle=Correction%20fixture&eventUrl=https%3A%2F%2Fbeer-chronicles.org%2Fevents%2Ffixture%2Ffixture";
 
 for (const path of ["/", "/map", "/histogram", "/submit", correctionPath]) {
-  test(`@journey controls wait for their handlers during delayed startup: ${path}`, async ({ page }) => {
+  test(`@journey controls wait for their handlers during delayed startup: ${path}`, async ({ page, browserName }) => {
+    // Match map-resilience.spec.ts for Firefox trace snapshots of the full place index.
+    if (path === "/map" && browserName === "firefox") test.setTimeout(60_000);
     let releaseScripts = () => {};
     const scriptsReady = new Promise<void>((resolve) => { releaseScripts = resolve; });
     await page.route("**/*.js*", async (route) => {
