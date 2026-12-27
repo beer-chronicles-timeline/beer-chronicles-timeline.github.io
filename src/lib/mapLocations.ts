@@ -1847,6 +1847,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "99b6930e-cfce-5956-b861-92da94d97617", placeId: "freising", locationRole: "City of the Technical University of Munich research center at Weihenstephan" },
   { eventId: "e97c6b0a-c6d2-4c78-a1aa-41167695293e", placeId: "leipzig", locationRole: "City where Armin Brandt made the commercial trial brew at Zum Kaiser Napoleon" },
   { eventId: "7c19e5b4-82a6-4f31-b7d8-5e0c96a24371", placeId: "united_states", locationRole: "Country of the American wheat and rye styles covered by the judging guidelines" },
+  { eventId: "36ad7c0f-2142-4bb3-a1f2-a642a6b96685", placeId: "leipzig", locationRole: "City where Valentin Lapp made his alcohol-free beer in the Lindenau district" },
 ];
 
 export function buildMapLocations(
