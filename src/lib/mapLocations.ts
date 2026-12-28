@@ -48,6 +48,9 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // HAER, Rhode Island (1978), pp. 60–61. Sanborn 1921, vol. 4, sheet 51,
+  // and RIGIS 1939 and 1951–52 aerials locate the rail-side brewery complex.
+  narragansett_cranston: { name: "Former Narragansett Brewery, Cranston, Rhode Island, United States", latitude: 41.8012, longitude: -71.443, precision: "exact", locationRole: "Original brewery site beside the railroad on New Depot Avenue in Arlington, Cranston" },
   // Settlement references. Girsu uses CDLI provenience 88, Sacramento and Istanbul use GeoNames.
   girsu: { name: "Girsu (Tello), Iraq", latitude: 31.5591, longitude: 46.1776, precision: "city", locationRole: "Ancient city identified as the provenance of the brewing tablet" },
   constantinople: { name: "Constantinople (Istanbul), Türkiye", latitude: 41.01384, longitude: 28.94966, precision: "city", locationRole: "City where Justinian issued the Digest in 533" }, // GeoNames 745044
@@ -759,6 +762,7 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  { eventId: "de67d1a2-17d0-4863-848e-35f5ebe2221f", placeId: "narragansett_cranston" },
   // Wheat beer history. For historical works, distinguish production, provenance and publication.
   { eventId: "f48d3c01-f6bd-4e40-a529-e719b489d757", placeId: "grodzisk", locationRole: "Town whose brewing methods Schönfeld described in 1902" },
   { eventId: "2bc165b0-3737-4524-8b1c-de082e21df09", placeId: "grodzisk", locationRole: "Town where the restored brewery released Piwo z Grodziska in 2015" },
