@@ -12,6 +12,7 @@ type TimelineFiltersWrapperProps = {
   endYear: number;
   setStartYear: (year: number) => void;
   setEndYear: (year: number) => void;
+  onYearAdjustingChange: (adjusting: boolean) => void;
 
   // Tags shown in the manual dropdown
   allTags: Tag[];

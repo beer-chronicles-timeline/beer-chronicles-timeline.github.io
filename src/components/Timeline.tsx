@@ -147,6 +147,7 @@ export default function Timeline({
   >(null);
   const [startYear, setStartYear] = useState(minYear);
   const [endYear, setEndYear] = useState(maxYear);
+  const [isAdjustingYears, setIsAdjustingYears] = useState(false);
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>(
     []
   );
@@ -203,6 +204,7 @@ export default function Timeline({
   const applyUrlState = useCallback((state: TimelineUrlState) => {
     // Discard pending search and year drafts when replacing the whole view.
     setFilterRevision((revision) => revision + 1);
+    setIsAdjustingYears(false);
     setActiveCategory(state.activeCategory);
     setStartYear(state.startYear);
     setEndYear(state.endYear);
@@ -237,11 +239,7 @@ export default function Timeline({
     };
   }, [applyUrlState, readUrlState]);
 
-  useEffect(() => {
-    if (!hasRestoredUrlState) {
-      return;
-    }
-
+  const getFilteredUrl = useCallback(() => {
     const queryString = serializeTimelineUrlState(
       {
         activeCategory,
@@ -256,14 +254,7 @@ export default function Timeline({
       window.location.search,
       { minYear, maxYear, urlTags }
     );
-    const newUrl = (queryString ? `/?${queryString}` : "/") + window.location.hash;
-    const currentUrl = window.location.pathname + window.location.search + window.location.hash;
-
-    if (newUrl !== currentUrl) {
-      // These filters use already-loaded data. Router navigation would fetch
-      // an RSC payload on every drag update and can interrupt the gesture.
-      window.history.replaceState(null, "", newUrl);
-    }
+    return (queryString ? `/?${queryString}` : "/") + window.location.hash;
   }, [
     activeCategory,
     startYear,
@@ -273,11 +264,27 @@ export default function Timeline({
     searchQuery,
     isOldestFirst,
     storylineSlug,
-    hasRestoredUrlState,
     minYear,
     maxYear,
     urlTags,
   ]);
+
+  useEffect(() => {
+    // Keep filtering live, but write history only once per drag or held key.
+    // WebKit can reject frequent writes, including the router's own updates.
+    if (!hasRestoredUrlState || isAdjustingYears) return;
+
+    const newUrl = getFilteredUrl();
+    const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+    if (newUrl === currentUrl) return;
+
+    try {
+      window.history.replaceState(null, "", newUrl);
+    } catch (error) {
+      // The timeline and its share link still work if the browser blocks history.
+      if (!(error instanceof DOMException && error.name === "SecurityError")) throw error;
+    }
+  }, [getFilteredUrl, hasRestoredUrlState, isAdjustingYears]);
 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -447,6 +454,7 @@ export default function Timeline({
       remove: () => {
         setStartYear(minYear);
         setEndYear(maxYear);
+        setIsAdjustingYears(false);
         setYearRevision((revision) => revision + 1);
       },
     });
@@ -541,7 +549,7 @@ export default function Timeline({
   };
 
   const copyFilteredView = async () => {
-    const copied = await copyText(window.location.href);
+    const copied = await copyText(new URL(getFilteredUrl(), window.location.origin).href);
     setCopyFeedback(copied ? "Link copied" : "Unable to copy link");
 
     if (copyFeedbackTimerRef.current) {
@@ -637,6 +645,7 @@ export default function Timeline({
             endYear={endYear}
             setStartYear={setStartYear}
             setEndYear={setEndYear}
+            onYearAdjustingChange={setIsAdjustingYears}
             allTags={allTags}
             urlTags={urlTags}
             selectedTagIds={selectedTagIds}

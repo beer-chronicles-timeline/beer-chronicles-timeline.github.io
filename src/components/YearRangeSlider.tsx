@@ -10,6 +10,7 @@ type Props = {
   endYear: number;
   setStartYear: (value: number) => void;
   setEndYear: (value: number) => void;
+  onAdjustingChange?: (adjusting: boolean) => void;
   minYear: number;
   maxYear: number;
 };
@@ -27,6 +28,7 @@ export default function YearRangeSlider({
   endYear,
   setStartYear,
   setEndYear,
+  onAdjustingChange,
   minYear,
   maxYear,
 }: Props) {
@@ -53,6 +55,11 @@ export default function YearRangeSlider({
     return () => observer.disconnect();
   }, []);
   const drag = useRef<{ isStart: boolean; x: number; fraction: number; width: number } | null>(null);
+  const finishDrag = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    onAdjustingChange?.(false);
+  };
   const minimum = historicalYearToSliderValue(minYear);
   const maximum = historicalYearToSliderValue(maxYear);
   const startValue = historicalYearToSliderValue(startYear);
@@ -146,7 +153,7 @@ export default function YearRangeSlider({
         }}
         onPointerDown={(event) => {
           event.preventDefault();
-          if (event.button !== 0) return;
+          if (event.button !== 0 || drag.current) return;
           const root = event.currentTarget;
           const rect = root.getBoundingClientRect();
           const width = Math.max(1, rect.width - 44);
@@ -160,6 +167,7 @@ export default function YearRangeSlider({
             historicalYearToSliderValue(scale.fractionToYear((x - 22) / width)));
           drag.current = { isStart, x: event.clientX, fraction: scale.yearToFraction(sliderValueToHistoricalYear(value)), width };
           root.setPointerCapture(event.pointerId);
+          onAdjustingChange?.(true);
         }}
         onPointerMove={(event) => {
           event.preventDefault();
@@ -169,11 +177,14 @@ export default function YearRangeSlider({
         }}
         onPointerUp={(event) => {
           event.preventDefault();
-          drag.current = null;
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+          if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+          finishDrag();
+          event.currentTarget.releasePointerCapture(event.pointerId);
         }}
-        onPointerCancel={() => { drag.current = null; }}
-        onLostPointerCapture={() => { drag.current = null; }}
+        onPointerCancel={finishDrag}
+        onLostPointerCapture={finishDrag}
+        onKeyUp={() => { if (!drag.current) onAdjustingChange?.(false); }}
+        onBlur={() => { if (!drag.current) onAdjustingChange?.(false); }}
       >
         <Slider.Track className="relative mx-[22px] h-2 grow rounded-full bg-gray-200">
           <span
@@ -201,6 +212,7 @@ export default function YearRangeSlider({
                 const direction = ["ArrowRight", "ArrowUp", "PageUp"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowDown", "PageDown"].includes(event.key) ? -1 : 0;
                 if (!direction && event.key !== "Home" && event.key !== "End") return;
                 event.preventDefault();
+                onAdjustingChange?.(true);
                 const step = event.shiftKey || event.key.startsWith("Page") ? 10 : 1;
                 const next = event.key === "Home" ? (isStart ? minimum : startValue) : event.key === "End" ? (isStart ? endValue : maximum) : historicalYearToSliderValue(year) + direction * step;
                 commitBoundary(isStart, next);

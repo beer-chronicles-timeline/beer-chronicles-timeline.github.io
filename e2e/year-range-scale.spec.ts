@@ -1,5 +1,58 @@
 import { expect, test } from "./fixtures";
 
+test("@journey long timeline drags and held keys save the final range on release", async ({ page }) => {
+  const errors: Error[] = [];
+  page.on("pageerror", error => errors.push(error));
+  await page.goto("/?ref=range#main-content");
+  await expect(page.locator("[data-timeline-ready=true]")).toBeVisible();
+  const original = page.url();
+  const start = page.getByRole("slider", { name: "Start year" });
+  const from = page.getByRole("textbox", { name: "Start year" });
+  const track = page.getByRole("group", { name: "Year range" });
+  await start.scrollIntoViewIfNeeded();
+  const box = (await start.boundingBox())!;
+  const travel = (await track.boundingBox())!.width - box.width;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  // Enough changes to exhaust WebKit's history limit if every move writes.
+  await page.mouse.move(x + travel * 0.85, y, { steps: 165 });
+  await expect(from).toHaveValue(/^19\d\d$/);
+  expect(page.url()).toBe(original);
+  const year = Number(await from.inputValue());
+  await page.mouse.up();
+  await expect(page).toHaveURL(`/?ref=range&from=${year}#main-content`);
+
+  await start.focus();
+  for (let i = 0; i < 10; i++) await page.keyboard.down("ArrowLeft");
+  await expect(from).toHaveValue(String(year - 10));
+  expect(new URL(page.url()).searchParams.get("from")).toBe(String(year));
+  await page.keyboard.up("ArrowLeft");
+  await expect(page).toHaveURL(`/?ref=range&from=${year - 10}#main-content`);
+  await page.reload();
+  await expect(from).toHaveValue(String(year - 10));
+  expect(errors).toEqual([]);
+});
+
+test("@journey a blocked history write leaves the year filter and share link usable", async ({ page }) => {
+  await page.goto("/?ref=range#main-content");
+  await expect(page.locator("[data-timeline-ready=true]")).toBeVisible();
+  await page.evaluate(() => {
+    history.replaceState = () => { throw new DOMException("History rate limit", "SecurityError"); };
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+      writeText: async (value: string) => { Object.assign(window, { copiedUrl: value }); },
+    } });
+  });
+  const from = page.getByRole("textbox", { name: "Start year" });
+  await from.fill("1800");
+  await from.press("Enter");
+  await expect(page.getByRole("slider", { name: "Start year" })).toHaveAttribute("aria-valuetext", "1800 CE");
+  await page.getByRole("button", { name: "Copy filtered view", exact: true }).click();
+  const expected = new URL("/?ref=range&from=1800#main-content", page.url()).href;
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, "copiedUrl"))).toBe(expected);
+});
+
 for (const path of ["/", "/histogram"]) {
   test(`@journey nonlinear year range retains precision and stable positions: ${path}`, async ({ page }) => {
     await page.goto(path);

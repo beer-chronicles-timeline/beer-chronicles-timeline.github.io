@@ -25,6 +25,7 @@ type TimelineFiltersProps = {
   endYear: number;
   setStartYear: (year: number) => void;
   setEndYear: (year: number) => void;
+  onYearAdjustingChange: (adjusting: boolean) => void;
 
   // Tags normally displayed in the manual dropdown
   allTags: Tag[];
@@ -50,6 +51,7 @@ export function TimelineFilters({
   endYear,
   setStartYear,
   setEndYear,
+  onYearAdjustingChange,
   allTags,
   urlTags = allTags,
   selectedTagIds,
@@ -329,6 +331,7 @@ ${isActive ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100"}`}
         endYear={endYear}
         setStartYear={setStartYear}
         setEndYear={setEndYear}
+        onAdjustingChange={onYearAdjustingChange}
         minYear={minYear}
         maxYear={maxYear}
       />
