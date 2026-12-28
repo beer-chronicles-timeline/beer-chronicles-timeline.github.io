@@ -46,6 +46,12 @@ const REVIEWED_APPROXIMATE_DATES: readonly ReviewedEventDate[] = [
     label: "1703",
   },
   {
+    eventId: "ae58743c-16af-5043-b847-67e915751771",
+    timelineYear: 1575,
+    descriptionPrefix: "In a revised edition of his book on brewing printed in Erfurt around 1575,",
+    label: "1575",
+  },
+  {
     eventId: "af0f72ef-5abc-4a27-80ea-26a9050158d3",
     timelineYear: 1450,
     descriptionPrefix: "Around 1450,",

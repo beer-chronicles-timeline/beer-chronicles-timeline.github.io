@@ -11,6 +11,7 @@ const reviewedCases = [
   ["64bc94a8-09c7-4551-9340-ce92eadbb26f", "1935-01-01", "Around 1935,", "ca. 1935"],
   ["b70c5601-1045-4354-8d32-b64d2fb60cdc", "1800-01-01", "Around 1800,", "ca. 1800"],
   ["0d6d02c8-e7df-444a-9e58-5811a08d2c3e", "1703-01-01", "Around 1703,", "ca. 1703"],
+  ["ae58743c-16af-5043-b847-67e915751771", "1575-01-01", "In a revised edition of his book on brewing printed in Erfurt around 1575,", "ca. 1575"],
   ["af0f72ef-5abc-4a27-80ea-26a9050158d3", "1450-01-01", "Around 1450,", "ca. 1450"],
   ["4e43b51e-40f8-4464-9f28-ef856380d85c", "1300-01-01", "Around 1300,", "ca. 1300"],
   ["c95ae2d3-9f58-46ce-8ce8-f99ab25d0a62", "1266-01-01", "Around 1266,", "ca. 1266"],

@@ -48,6 +48,14 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // GeoNames 4671654 (cities15000, 2026-12-28). City reference only.
+  austin_tx: { name: "Austin, Texas, United States", latitude: 30.26715, longitude: -97.74306, precision: "city", locationRole: "City stated in entry" },
+  // GeoNames 4975802 (cities15000, 2026-12-28). City reference only.
+  portland_me: { name: "Portland, Maine, United States", latitude: 43.65737, longitude: -70.2589, precision: "city", locationRole: "City stated in entry" },
+  // GeoNames 5419384 (cities15000, 2026-12-28). City reference only.
+  denver_co: { name: "Denver, Colorado, United States", latitude: 39.73915, longitude: -104.9847, precision: "city", locationRole: "City stated in entry" },
+  // GeoNames 3081368 (cities15000, 2026-12-28). City reference only.
+  wroclaw_pl: { name: "Wrocław, Poland", latitude: 51.10286, longitude: 17.03006, precision: "city", locationRole: "City stated in entry" },
   // HAER, Rhode Island (1978), pp. 60–61. Sanborn 1921, vol. 4, sheet 51,
   // and RIGIS 1939 and 1951–52 aerials locate the rail-side brewery complex.
   narragansett_cranston: { name: "Former Narragansett Brewery, Cranston, Rhode Island, United States", latitude: 41.8012, longitude: -71.443, precision: "exact", locationRole: "Original brewery site beside the railroad on New Depot Avenue in Arlington, Cranston" },
@@ -762,6 +770,15 @@ const MAP_PLACES = {
  * are deliberately excluded.
  */
 const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
+  // Wheat beer history. City markers locate the subjects of the entries.
+  { eventId: "ae58743c-16af-5043-b847-67e915751771", placeId: "hamburg", locationRole: "Port whose wheat beer Knaust compared with the beer of Stade" },
+  { eventId: "ae58743c-16af-5043-b847-67e915751771", placeId: "goslar", locationRole: "Town whose wheat beer Knaust described alongside Hamburg beer" },
+  { eventId: "c3f6ad06-83cb-5f80-8524-001a5af5f5bd", placeId: "austin_tx", locationRole: "City where Pierre Celis opened Celis Brewery" },
+  { eventId: "d9dd1572-bee0-57e1-b15b-09db763fac53", placeId: "portland_me", locationRole: "City where Rob Tod opened Allagash with a single witbier" },
+  { eventId: "d9dd1572-bee0-57e1-b15b-09db763fac53", placeId: "denver_co", locationRole: "City where Keith Villa brewed Bellyslide Wit at Coors Field" },
+  { eventId: "652bd126-c215-53a2-b535-e71f11cc1ac9", placeId: "kelheim", locationRole: "Home of Schneider’s brewery and its Aventinus Eisbock" },
+  { eventId: "ff5ffa34-da78-599a-a797-e4d55005db07", placeId: "wroclaw_pl", locationRole: "City where Browar Stu Mostów presented its interpretation of Schöps" },
+  { eventId: "b006006b-73bf-5070-ac15-181d62a43b16", placeId: "munich", locationRole: "City studied in the 2023 hypothesis, not a confirmed site of hybridization" },
   { eventId: "de67d1a2-17d0-4863-848e-35f5ebe2221f", placeId: "narragansett_cranston" },
   // Wheat beer history. For historical works, distinguish production, provenance and publication.
   { eventId: "f48d3c01-f6bd-4e40-a529-e719b489d757", placeId: "grodzisk", locationRole: "Town whose brewing methods Schönfeld described in 1902" },
