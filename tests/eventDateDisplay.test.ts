@@ -46,6 +46,24 @@ test("all reviewed year labels retain their uncertainty and chronology", () => {
 
 const reviewedPeriods = [
   {
+    id: "bab53528-6e19-4bfc-aff3-a9a9f097acaa",
+    historical_year: -1650, event_date: null, date_precision: "year",
+    description: "Around 1650 BCE,",
+    expected: "ca. 1650 BCE", year: -1650,
+  },
+  {
+    id: "7dcbe236-0020-488b-b56e-ea1c25fe6915",
+    historical_year: -550, event_date: null, date_precision: "year",
+    description: "Around 550 BCE,",
+    expected: "ca. 550 BCE", year: -550,
+  },
+  {
+    id: "fc8a0853-2dd0-4d20-b4d7-72508fcb93c5",
+    historical_year: null, event_date: "1640-01-01", date_precision: "decade",
+    description: "Maltsters in Derby appear to have begun drying malt with coke in place of straw around the 1640s.",
+    expected: "ca. 1640s", year: 1640,
+  },
+  {
     id: "30c2c88a-a0af-4ddb-9c92-61726dd04126",
     historical_year: -9600, event_date: null, date_precision: "century",
     description: "During excavations at Göbekli Tepe in southeastern Anatolia, in modern-day Turkey, archaeologists uncovered six large limestone vessels",

@@ -761,6 +761,14 @@ const MAP_PLACES = {
   aphrodisias: { name: "Aphrodisias, Türkiye", latitude: 37.7087832, longitude: 28.7238131, precision: "exact", locationRole: "Named archaeological site stated in entry" },
   apalachicola: { name: "Apalachicola, Florida, United States", latitude: 29.7255084, longitude: -84.9827725, precision: "city", locationRole: "City stated in entry" },
   abydos: { name: "Abydos, Egypt", latitude: 26.1833333, longitude: 31.9166667, precision: "region", locationRole: "Named archaeological area stated in entry" },
+  // Municipal reference points, checked December 28, 2026.
+  // https://en.wikipedia.org/wiki/Pombia and https://en.wikipedia.org/wiki/Delft
+  pombia: { name: "Pombia, Italy", latitude: 45.65, longitude: 8.633, precision: "city", locationRole: "Municipality of the archaeological find" },
+  delft: { name: "Delft, Netherlands", latitude: 52.01167, longitude: 4.35917, precision: "city", locationRole: "City of the observation" },
+  // https://en.wikipedia.org/wiki/Bobo-Dioulasso and https://en.wikipedia.org/wiki/Ouagadougou
+  // These cities identify the centers of the two survey areas, which included nearby villages.
+  bobo_dioulasso: { name: "Bobo-Dioulasso, Burkina Faso", latitude: 11.183, longitude: -4.283, precision: "city", locationRole: "City at the center of the survey area" },
+  ouagadougou: { name: "Ouagadougou, Burkina Faso", latitude: 12.36861, longitude: -1.5275, precision: "city", locationRole: "City at the center of the survey area" },
 } satisfies Record<string, MapPlace>;
 
 /**
@@ -1869,6 +1877,16 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "e97c6b0a-c6d2-4c78-a1aa-41167695293e", placeId: "leipzig", locationRole: "City where Armin Brandt made the commercial trial brew at Zum Kaiser Napoleon" },
   { eventId: "7c19e5b4-82a6-4f31-b7d8-5e0c96a24371", placeId: "united_states", locationRole: "Country of the American wheat and rye styles covered by the judging guidelines" },
   { eventId: "36ad7c0f-2142-4bb3-a1f2-a642a6b96685", placeId: "leipzig", locationRole: "City where Valentin Lapp made his alcohol-free beer in the Lindenau district" },
+  { eventId: "bab53528-6e19-4bfc-aff3-a9a9f097acaa", placeId: "iraq", locationRole: "Modern country of the tablet’s reported findspots. The precise provenance is uncertain." },
+  { eventId: "7dcbe236-0020-488b-b56e-ea1c25fe6915", placeId: "pombia", locationRole: "Municipality of the Baù burial ground where the cup was found" },
+  { eventId: "52411de6-e4ea-4c94-9d25-9316484587d9", placeId: "delft", locationRole: "City where Leeuwenhoek observed yeast in beer" },
+  { eventId: "f3468d4f-f162-4a85-920d-5df559d7ef37", placeId: "london", locationRole: "City where Baverstock presented his findings to brewers" },
+  { eventId: "139fec1f-1cb5-46ac-987d-829c09d7c9a4", placeId: "london", locationRole: "City of Goodwyn’s Red Lion Brewery in East Smithfield" },
+  { eventId: "7d7a2e31-1996-4779-b1d2-73b9d4d7a7c6", placeId: "london", locationRole: "City of Whitbread’s Chiswell Street brewery" },
+  { eventId: "e17dbe63-398b-46df-b036-46b12e2857c2", placeId: "munich", locationRole: "City where Spaten hosted Linde’s experimental ice machine" },
+  { eventId: "807452b3-8e14-4de2-aa11-ece317069293", placeId: "san_francisco", locationRole: "City of the 1971 Anchor Steam bottling" },
+  { eventId: "1b6469ff-4a1b-4cd8-a396-fe443045d394", placeId: "bobo_dioulasso", locationRole: "Center of the western survey area including surrounding villages" },
+  { eventId: "1b6469ff-4a1b-4cd8-a396-fe443045d394", placeId: "ouagadougou", locationRole: "Center of the survey area around the capital including surrounding villages" },
 ];
 
 export function buildMapLocations(

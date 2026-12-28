@@ -167,6 +167,28 @@ const REVIEWED_APPROXIMATE_DATES: readonly ReviewedEventDate[] = [
 const REVIEWED_PERIOD_DATES: readonly (ReviewedEventDate & {
   datePrecision: DatePrecision;
 })[] = [
+  {
+    eventId: "bab53528-6e19-4bfc-aff3-a9a9f097acaa",
+    timelineYear: -1650,
+    datePrecision: "year",
+    descriptionPrefix: "Around 1650 BCE,",
+    label: "ca. 1650 BCE",
+  },
+  {
+    eventId: "7dcbe236-0020-488b-b56e-ea1c25fe6915",
+    timelineYear: -550,
+    datePrecision: "year",
+    descriptionPrefix: "Around 550 BCE,",
+    label: "ca. 550 BCE",
+  },
+  {
+    eventId: "fc8a0853-2dd0-4d20-b4d7-72508fcb93c5",
+    timelineYear: 1640,
+    datePrecision: "decade",
+    descriptionPrefix: "Maltsters in Derby appear to have begun drying malt with coke in place of straw around the 1640s.",
+    label: "ca. 1640s",
+    range: [1640, 1649],
+  },
   // Dietrich et al. (2019), doi:10.1371/journal.pone.0215214, date the
   // cereal-processing context to these millennia. Brewing remains uncertain.
   {
