@@ -109,6 +109,24 @@ export default function SourcesPage() {
       affiliate: true,
     },
     {
+      title: "Randy Mosher: Tasting Beer",
+      description:
+        "Mosher explains how to recognize the aromas and flavors of different beer styles. The timeline draws on the second edition for its account of how scientists came to understand the role of yeast in fermentation.",
+      imageUrl: "/images/tasting-beer.png",
+      showFullCover: true,
+      link: "https://www.hachettebookgroup.com/titles/randy-mosher/tasting-beer-2nd-edition/9781612127774/",
+      affiliate: false,
+    },
+    {
+      title: "Malcolm F. Purinton: Globalization in a Glass",
+      description:
+        "How did pilsner become the world’s most popular beer style? Purinton draws on archival sources from Europe, the Americas, and sub-Saharan Africa to explore how brewing technology, imperial trade, and changing tastes shaped its spread.",
+      imageUrl: "/images/globalization-in-a-glass.jpg",
+      showFullCover: true,
+      link: "https://www.bloomsbury.com/us/globalization-in-a-glass-9781350324374/",
+      affiliate: false,
+    },
+    {
       title: "Craft Beer & Brewing: The Oxford Companion to Beer",
       description:
         "An essential reference work covering all aspects of beer and brewing, from historical developments to technical brewing terms. The dictionary entries provided valuable context for many historical events and brewing concepts featured in this timeline.",
@@ -267,7 +285,9 @@ export default function SourcesPage() {
                       src={source.imageUrl}
                       alt={source.title}
                       fill
-                      className="object-cover"
+                      className={
+                        source.showFullCover ? "object-contain" : "object-cover"
+                      }
                       sizes="(max-width: 768px) 128px, 33vw"
                     />
                   </div>
