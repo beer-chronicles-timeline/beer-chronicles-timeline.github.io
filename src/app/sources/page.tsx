@@ -113,7 +113,6 @@ export default function SourcesPage() {
       description:
         "Mosher explains how to recognize the aromas and flavors of different beer styles. The timeline draws on the second edition for its account of how scientists came to understand the role of yeast in fermentation.",
       imageUrl: "/images/tasting-beer.png",
-      showFullCover: true,
       link: "https://www.hachettebookgroup.com/titles/randy-mosher/tasting-beer-2nd-edition/9781612127774/",
       affiliate: false,
     },
@@ -122,7 +121,6 @@ export default function SourcesPage() {
       description:
         "How did pilsner become the world’s most popular beer style? Purinton draws on archival sources from Europe, the Americas, and sub-Saharan Africa to explore how brewing technology, imperial trade, and changing tastes shaped its spread.",
       imageUrl: "/images/globalization-in-a-glass.jpg",
-      showFullCover: true,
       link: "https://www.bloomsbury.com/us/globalization-in-a-glass-9781350324374/",
       affiliate: false,
     },
@@ -285,9 +283,7 @@ export default function SourcesPage() {
                       src={source.imageUrl}
                       alt={source.title}
                       fill
-                      className={
-                        source.showFullCover ? "object-contain" : "object-cover"
-                      }
+                      className="object-contain"
                       sizes="(max-width: 768px) 128px, 33vw"
                     />
                   </div>
