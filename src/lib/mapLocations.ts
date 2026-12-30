@@ -48,6 +48,9 @@ type MapLocationAssignment = {
  * area; they do not assert an exact site.
  */
 const MAP_PLACES = {
+  // Milwaukee Sanborn (1910), vol. 7, sheet 724. Brewery grounds south
+  // of today's W. State Street, east of the former rail spur.
+  miller_valley: { name: "Fred Miller Brewing Company, Miller Valley, Milwaukee, Wisconsin, United States", latitude: 43.0419, longitude: -87.9634, precision: "exact", locationRole: "Historic brewery site on the Milwaukee and Watertown Plank Road, now West State Street" },
   // GeoNames 4671654 (cities15000, 2026-12-28). City reference only.
   austin_tx: { name: "Austin, Texas, United States", latitude: 30.26715, longitude: -97.74306, precision: "city", locationRole: "City stated in entry" },
   // GeoNames 4975802 (cities15000, 2026-12-28). City reference only.
@@ -1887,6 +1890,7 @@ const MAP_LOCATION_ASSIGNMENTS: readonly MapLocationAssignment[] = [
   { eventId: "807452b3-8e14-4de2-aa11-ece317069293", placeId: "san_francisco", locationRole: "City of the 1971 Anchor Steam bottling" },
   { eventId: "1b6469ff-4a1b-4cd8-a396-fe443045d394", placeId: "bobo_dioulasso", locationRole: "Center of the western survey area including surrounding villages" },
   { eventId: "1b6469ff-4a1b-4cd8-a396-fe443045d394", placeId: "ouagadougou", locationRole: "Center of the survey area around the capital including surrounding villages" },
+  { eventId: "f66bb094-44ac-4bc3-9409-b9e265bfe0a6", placeId: "miller_valley" },
 ];
 
 export function buildMapLocations(
